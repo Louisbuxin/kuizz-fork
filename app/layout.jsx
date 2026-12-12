@@ -1,4 +1,5 @@
 import "./globals.css";
+import ClientLogger from "./components/ClientLogger.jsx";
 
 export const metadata = {
   title: "Kuizz",
@@ -8,7 +9,10 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <ClientLogger />
+        {children}
+      </body>
     </html>
   );
 }

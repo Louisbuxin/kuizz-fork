@@ -39,7 +39,7 @@ export default function PlayerPad() {
   }, [state, user]);
 
   useEffect(() => {
-    if (!user || !state || state.phase !== "lobby") return;
+    if (!user || !state || state.phase !== "lobby" || state.mode !== "party") return;
     if (state.players.some((p) => p.name === user)) return;
     api("/api/party/join", { code });
   }, [user, state, code]);
@@ -68,9 +68,13 @@ export default function PlayerPad() {
     <main>
       <h1 style={{ fontSize: "1.6rem" }}>🎮 {state.code} · {user}</h1>
 
-      {state.phase === "lobby" && state.mode === "party" && (
+      {state.phase === "lobby" && (
         <div className="card">
-          <h2>Pick your theme {me?.theme ? "" : "(or random)"}</h2>
+          <h2>
+            {state.mode === "duel"
+              ? `⚔️ Duel${state.players.find((p) => p.name !== user) ? ` vs ${state.players.find((p) => p.name !== user).name}` : ""}`
+              : `Pick your theme ${me?.theme ? "" : "(or random)"}`}
+          </h2>
           {!me && <p className="tagline">Joining room…</p>}
           <div className="theme-grid">
             {themes.map((t) => (
@@ -91,16 +95,27 @@ export default function PlayerPad() {
               Random
             </button>
           </div>
-          <p className="tagline">Waiting for the host to start…</p>
+          {state.mode === "duel" ? (
+            <div className="row" style={{ marginTop: 12 }}>
+              <button onClick={() => api("/api/duel/start", { code })}>⚔️ Start the duel</button>
+              <span className="tagline">Each player answers {Math.ceil(state.numQuestions / 2)} questions from their theme.</span>
+            </div>
+          ) : (
+            <p className="tagline">Waiting for the host to start…</p>
+          )}
         </div>
       )}
-
-      {state.phase === "lobby" && state.mode === "duel" && <p>⚔️ Duel starting…</p>}
 
       {(state.phase === "question" || state.phase === "reveal" || state.phase === "paused") && q && (
         <div className="card question-wrap">
           <div className="owner-tag">{q.owner ? `${q.owner}'s question` : q.theme} · {state.qIndex + 1}/{state.numQuestions}</div>
-          <QuestionVisual type={q.type} visual={q.visual} silent />
+          <QuestionVisual
+            type={q.type}
+            visual={q.visual}
+            silent={state.mode === "party"}
+            autoplay={state.mode === "duel"}
+            stop={state.phase === "reveal" || state.paused}
+          />
           <div className="prompt">{q.prompt}</div>
           <TimerBar deadline={q.deadline} total={q.total} paused={state.paused} />
           {state.paused && <p className="notice">⏸ Paused by the host…</p>}

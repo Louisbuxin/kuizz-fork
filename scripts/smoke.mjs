@@ -173,6 +173,17 @@ try {
   check("duel accepted with code", Boolean(resp.code));
   const dcode = resp.code;
 
+  s = await state(dcode);
+  check("duel waits in a lobby for theme picks", s.phase === "lobby" && s.players.length === 2);
+  check("duel lobby hides the answer flow", s.question === undefined);
+  check("duel theme pick works", (await api("/api/party/pick-theme", { code: dcode, theme: "history" }, "alice")).ok);
+  check("duel rejects a bad theme", !(await api("/api/party/pick-theme", { code: dcode, theme: "nope" }, "bob")).ok);
+  check("duel cannot be started by a stranger", !(await api("/api/duel/start", { code: dcode }, "carol")).ok);
+  check("either duelist can start", (await api("/api/duel/start", { code: dcode }, "bob")).ok);
+
+  s = await waitPhase(dcode, "question");
+  check("duel queue alternates owners with picked themes", s.question.owner === "alice" && s.question.theme === "history");
+
   for (let i = 0; i < 10; i++) {
     await waitPhase(dcode, "question");
     await api("/api/answer", { code: dcode, answer: 0 }, "alice");
