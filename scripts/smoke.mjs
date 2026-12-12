@@ -173,6 +173,17 @@ try {
   check("duel accepted with code", Boolean(resp.code));
   const dcode = resp.code;
 
+  s = await state(dcode);
+  check("duel waits in a lobby for theme picks", s.phase === "lobby" && s.players.length === 2);
+  check("duel lobby hides the answer flow", s.question === undefined);
+  check("duel theme pick works", (await api("/api/party/pick-theme", { code: dcode, theme: "history" }, "alice")).ok);
+  check("duel rejects a bad theme", !(await api("/api/party/pick-theme", { code: dcode, theme: "nope" }, "bob")).ok);
+  check("duel cannot be started by a stranger", !(await api("/api/duel/start", { code: dcode }, "carol")).ok);
+  check("either duelist can start", (await api("/api/duel/start", { code: dcode }, "bob")).ok);
+
+  s = await waitPhase(dcode, "question");
+  check("duel queue alternates owners with picked themes", s.question.owner === "alice" && s.question.theme === "history");
+
   for (let i = 0; i < 10; i++) {
     await waitPhase(dcode, "question");
     await api("/api/answer", { code: dcode, answer: 0 }, "alice");
@@ -196,9 +207,32 @@ try {
   check("store is a sqlite file", existsSync(path.join(root, DATA_DIR, "kuizz.db")));
   const before = (await api("/api/leaderboard")).players.find((p) => p.name === "alice");
 
+  const persistParty = await api("/api/party/create", { numQuestions: 3, questionMs: 6000 }, "alice");
+  check("party created for the restart test", Boolean(persistParty.code));
+  check("bob joins the persisted party", Boolean((await api("/api/party/join", { code: persistParty.code }, "bob")).code));
+  check(
+    "themes picked before the restart",
+    (await api("/api/party/pick-theme", { code: persistParty.code, theme: "geography" }, "alice")).ok &&
+      (await api("/api/party/pick-theme", { code: persistParty.code, theme: "science" }, "bob")).ok
+  );
+  await new Promise((r) => setTimeout(r, 2500));
+
   await stopServer();
   startServer();
   await waitUp();
+
+  s = await waitPhase(persistParty.code, "lobby");
+  check("room survives a restart", s.players.length === 2 && s.host === "alice");
+  check("picked themes survive a restart", s.players.find((p) => p.name === "alice")?.theme === "geography" && s.players.find((p) => p.name === "bob")?.theme === "science");
+  const goneRoom = await state(dcode);
+  check("ended rooms are not resurrected", !goneRoom || !goneRoom.final);
+  check("host starts the restored room", (await api("/api/party/start", { code: persistParty.code }, "alice")).ok);
+  s = await waitPhase(persistParty.code, "question");
+  check("restored room plays questions", Boolean(s.question?.options?.length));
+  await api("/api/answer", { code: persistParty.code, answer: 0 }, "alice");
+  await api("/api/answer", { code: persistParty.code, answer: 1 }, "bob");
+  s = await waitPhase(persistParty.code, "reveal");
+  check("revived timers reveal answers", Number.isInteger(s.question?.answer));
 
   const after = (await api("/api/leaderboard")).players.find((p) => p.name === "alice");
   check("accounts and elo survive a restart", before && after && after.elo === before.elo && after.wins === before.wins && after.draws === before.draws);

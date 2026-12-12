@@ -26,14 +26,19 @@ export function useRoomState(code) {
   useEffect(() => {
     if (!code) return;
     let alive = true;
-    fetch(`/api/state?code=${encodeURIComponent(code)}`)
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => {
-        if (alive && d) setState(d.state);
-      })
-      .catch(() => {});
+    const load = () => {
+      fetch(`/api/state?code=${encodeURIComponent(code)}`)
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {
+          if (alive && d) setState(d.state);
+        })
+        .catch(() => {});
+    };
+    load();
+    const t = setInterval(load, 5000);
     return () => {
       alive = false;
+      clearInterval(t);
     };
   }, [code]);
   useEvents({

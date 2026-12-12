@@ -101,7 +101,8 @@ export default function Home() {
       <p className="tagline">
         Signed in as <b>{user}</b> ·{" "}
         <button className="ghost" onClick={logout}>log out</button> ·{" "}
-        <a href="/gallery">🧪 Question gallery</a>
+        <a href="/gallery">🧪 Question gallery</a> ·{" "}
+        <a href="/logs">🧾 Frontend logs</a>
       </p>
 
       {incoming && (
