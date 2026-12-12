@@ -207,9 +207,32 @@ try {
   check("store is a sqlite file", existsSync(path.join(root, DATA_DIR, "kuizz.db")));
   const before = (await api("/api/leaderboard")).players.find((p) => p.name === "alice");
 
+  const persistParty = await api("/api/party/create", { numQuestions: 3, questionMs: 6000 }, "alice");
+  check("party created for the restart test", Boolean(persistParty.code));
+  check("bob joins the persisted party", Boolean((await api("/api/party/join", { code: persistParty.code }, "bob")).code));
+  check(
+    "themes picked before the restart",
+    (await api("/api/party/pick-theme", { code: persistParty.code, theme: "geography" }, "alice")).ok &&
+      (await api("/api/party/pick-theme", { code: persistParty.code, theme: "science" }, "bob")).ok
+  );
+  await new Promise((r) => setTimeout(r, 2500));
+
   await stopServer();
   startServer();
   await waitUp();
+
+  s = await waitPhase(persistParty.code, "lobby");
+  check("room survives a restart", s.players.length === 2 && s.host === "alice");
+  check("picked themes survive a restart", s.players.find((p) => p.name === "alice")?.theme === "geography" && s.players.find((p) => p.name === "bob")?.theme === "science");
+  const goneRoom = await state(dcode);
+  check("ended rooms are not resurrected", !goneRoom || !goneRoom.final);
+  check("host starts the restored room", (await api("/api/party/start", { code: persistParty.code }, "alice")).ok);
+  s = await waitPhase(persistParty.code, "question");
+  check("restored room plays questions", Boolean(s.question?.options?.length));
+  await api("/api/answer", { code: persistParty.code, answer: 0 }, "alice");
+  await api("/api/answer", { code: persistParty.code, answer: 1 }, "bob");
+  s = await waitPhase(persistParty.code, "reveal");
+  check("revived timers reveal answers", Number.isInteger(s.question?.answer));
 
   const after = (await api("/api/leaderboard")).players.find((p) => p.name === "alice");
   check("accounts and elo survive a restart", before && after && after.elo === before.elo && after.wins === before.wins && after.draws === before.draws);
