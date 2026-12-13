@@ -24,12 +24,12 @@ export default function LogsPage() {
 
   return (
     <main style={{ maxWidth: 900, margin: "0 auto", padding: 16 }}>
-      <h1>🧾 Frontend logs</h1>
+      <h1>🧾 Logs frontend</h1>
       <p className="tagline">
-        Errors captured in players&apos; browsers (window errors, unhandled rejections, console.error). Newer first.
+        Erreurs capturées dans les navigateurs des joueurs (erreurs window, promesses non gérées, console.error). Plus récentes en premier.
       </p>
-      <button className="ghost" onClick={clear}>Clear</button>
-      {!logs.length && <p className="tagline">No logs captured yet.</p>}
+      <button className="ghost" onClick={clear}>Effacer</button>
+      {!logs.length && <p className="tagline">Aucun log pour l'instant.</p>}
       {logs.map((l, i) => (
         <div key={i} className="card" style={{ marginTop: 10, wordBreak: "break-word" }}>
           <div>

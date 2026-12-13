@@ -28,8 +28,8 @@ export default function TvScreen() {
       .catch(() => setMe(null));
   }, []);
 
-  if (!code) return <main><p>Missing room code.</p></main>;
-  if (!state) return <main className="tv"><h1>Kuizz</h1><p>Loading room {code}…</p></main>;
+  if (!code) return <main><p>Code de salle manquant.</p></main>;
+  if (!state) return <main className="tv"><h1>Kuizz</h1><p>Chargement de la salle {code}…</p></main>;
 
   const isHost = Boolean(me && state.host === me);
 
@@ -37,8 +37,8 @@ export default function TvScreen() {
     <main className="tv">
       {state.phase === "lobby" && (
         <div className="question-wrap">
-          <h1>🎉 Kuizz party</h1>
-          <p>Join on your phone at <b>{typeof window !== "undefined" ? window.location.origin : ""}/play</b> with code</p>
+          <h1>🎉 Soirée Kuizz</h1>
+          <p>Rejoins sur ton téléphone via <b>{typeof window !== "undefined" ? window.location.origin : ""}/play</b> avec le code</p>
           <div className="code-big">{state.code}</div>
           <div className="chips" style={{ justifyContent: "center" }}>
             {state.players.map((p) => (
@@ -49,12 +49,12 @@ export default function TvScreen() {
           </div>
           {isHost && (
             <button onClick={() => api("/api/party/start", { code: state.code })} style={{ fontSize: "1.3rem", padding: "16px 28px" }}>
-              ▶ Start ({state.numQuestions} questions)
+              ▶ Lancer ({state.numQuestions} questions)
             </button>
           )}
           {!isHost && (
             <p className="tagline">
-              {me ? "Waiting for the host to start…" : "Sign in on this device as the host to control the party."}
+              {me ? "En attente du lancement par l'hôte…" : "Connecte-toi sur cet appareil en tant qu'hôte pour piloter la soirée."}
             </p>
           )}
         </div>
@@ -64,7 +64,7 @@ export default function TvScreen() {
         <div className="question-wrap">
           <div className="owner-tag">
             Question {state.qIndex + 1}/{state.numQuestions}
-            {state.question.owner ? ` · ${state.question.owner}'s pick (${state.question.theme})` : ` · ${state.question.theme}`}
+            {state.question.owner ? ` · choix de ${state.question.owner} (${state.question.theme})` : ` · ${state.question.theme}`}
           </div>
           <QuestionVisual
             type={state.question.type}
@@ -87,13 +87,13 @@ export default function TvScreen() {
           {state.phase === "reveal" && state.question.source && (
             <p className="notice">🎵 {state.question.source}</p>
           )}
-          {state.paused && <div className="paused-banner">⏸ Paused</div>}
-          <p className="tagline">{state.question.answered.length}/{state.players.length} answered</p>
+          {state.paused && <div className="paused-banner">⏸ Pause</div>}
+          <p className="tagline">{state.question.answered.length}/{state.players.length} ont répondu</p>
           {isHost && (
             <div className="row" style={{ justifyContent: "center", marginTop: 12 }}>
               {state.paused ? (
                 <button onClick={() => api("/api/party/resume", { code: state.code })} style={{ fontSize: "1.3rem", padding: "16px 28px" }}>
-                  ▶ Resume
+                  ▶ Reprendre
                 </button>
               ) : (
                 <button className="ghost" onClick={() => api("/api/party/pause", { code: state.code })} style={{ fontSize: "1.1rem", padding: "12px 22px" }}>
@@ -102,7 +102,7 @@ export default function TvScreen() {
               )}
               {state.phase === "reveal" && (
                 <button onClick={() => api("/api/party/next", { code: state.code })} style={{ fontSize: "1.3rem", padding: "16px 28px" }}>
-                  Next ▶
+                  Suivant ▶
                 </button>
               )}
             </div>
@@ -118,7 +118,7 @@ export default function TvScreen() {
               <div key={p.name} className="score-row">
                 <span>{p.name}</span>
                 <span>
-                  {r && r.correct ? <span className="gain">+{r.gained} ✅</span> : r && r.answered ? <span className="miss">✗</span> : <span className="miss">no answer</span>}
+                  {r && r.correct ? <span className="gain">+{r.gained} ✅</span> : r && r.answered ? <span className="miss">✗</span> : <span className="miss">pas de réponse</span>}
                   {" · "}<b>{p.score}</b>
                 </span>
               </div>
@@ -129,7 +129,7 @@ export default function TvScreen() {
 
       {state.phase === "ended" && state.final && (
         <div className="podium">
-          <h1>{state.mode === "duel" ? "⚔️ Duel over" : "🏁 Game over"}</h1>
+          <h1>{state.mode === "duel" ? "⚔️ Fin du duel" : "🏁 Fin de partie"}</h1>
           <div className="winner">🏆 {state.final.winner}</div>
           {state.final.elo && (
             <div className="chips" style={{ justifyContent: "center" }}>

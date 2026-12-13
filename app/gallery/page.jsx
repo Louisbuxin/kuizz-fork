@@ -1,7 +1,7 @@
 import Gallery from "../components/Gallery.jsx";
 
 export const metadata = {
-  title: "Kuizz — question gallery",
+  title: "Kuizz — galerie des questions",
 };
 
 export default function Page() {
