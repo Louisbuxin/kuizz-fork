@@ -1,113 +1,5608 @@
 {
   "themes": [
-    { "id": "geography", "name": "Geography", "icon": "🌍" },
-    { "id": "science", "name": "Science", "icon": "🔬" },
-    { "id": "history", "name": "History", "icon": "🏛️" },
-    { "id": "movies", "name": "Movies", "icon": "🎬" },
-    { "id": "music", "name": "Music", "icon": "🎵" },
-    { "id": "sports", "name": "Sports", "icon": "🏆" },
-    { "id": "food", "name": "Food", "icon": "🍕" },
-    { "id": "animals", "name": "Animals", "icon": "🦁" }
+    {
+      "id": "geography",
+      "name": "Géographie",
+      "icon": "🌍"
+    },
+    {
+      "id": "science",
+      "name": "Sciences",
+      "icon": "🔬"
+    },
+    {
+      "id": "history",
+      "name": "Histoire",
+      "icon": "🏛️"
+    },
+    {
+      "id": "movies",
+      "name": "Cinéma",
+      "icon": "🎬"
+    },
+    {
+      "id": "music",
+      "name": "Musique",
+      "icon": "🎵"
+    },
+    {
+      "id": "sports",
+      "name": "Sports",
+      "icon": "🏆"
+    },
+    {
+      "id": "food",
+      "name": "Cuisine",
+      "icon": "🍕"
+    },
+    {
+      "id": "animals",
+      "name": "Animaux",
+      "icon": "🦁"
+    },
+    {
+      "id": "arts",
+      "name": "Arts & Littérature",
+      "icon": "🎨"
+    }
   ],
   "questions": [
-    { "theme": "geography", "type": "flag", "prompt": "Which country is this flag?", "visual": "🇫🇷", "options": ["France", "Italy", "Spain", "Portugal"], "answer": 0 },
-    { "theme": "geography", "type": "map", "prompt": "Which country is this silhouette?", "visual": "france", "options": ["France", "Germany", "Poland", "Belgium"], "answer": 0 },
-    { "theme": "geography", "type": "flag", "prompt": "Which country is this flag?", "visual": "🇯🇵", "options": ["China", "South Korea", "Japan", "Vietnam"], "answer": 2 },
-    { "theme": "geography", "type": "map", "prompt": "Which country is this silhouette?", "visual": "japan", "options": ["Japan", "Indonesia", "Philippines", "Madagascar"], "answer": 0 },
-    { "theme": "geography", "type": "flag", "prompt": "Which country is this flag?", "visual": "🇧🇷", "options": ["Argentina", "Mexico", "Brazil", "Colombia"], "answer": 2 },
-    { "theme": "geography", "type": "map", "prompt": "Which country is this silhouette?", "visual": "brazil", "options": ["Brazil", "Argentina", "Peru", "Chile"], "answer": 0 },
-    { "theme": "geography", "type": "flag", "prompt": "Which country is this flag?", "visual": "🇪🇬", "options": ["Morocco", "Egypt", "Jordan", "Iraq"], "answer": 1 },
-    { "theme": "geography", "type": "map", "prompt": "Which country is this silhouette?", "visual": "australia", "options": ["New Zealand", "Australia", "South Africa", "Madagascar"], "answer": 1 },
-    { "theme": "geography", "type": "flag", "prompt": "Which country is this flag?", "visual": "🇳🇴", "options": ["Sweden", "Finland", "Norway", "Denmark"], "answer": 2 },
-    { "theme": "geography", "type": "text", "prompt": "What is the capital of Canada?", "options": ["Toronto", "Vancouver", "Ottawa", "Montreal"], "answer": 2 },
-    { "theme": "geography", "type": "text", "prompt": "Which is the longest river in the world?", "options": ["Amazon", "Nile", "Yangtze", "Mississippi"], "answer": 1 },
-    { "theme": "geography", "type": "emoji", "prompt": "Which desert is the largest hot desert on Earth?", "visual": "🏜️", "options": ["Gobi", "Sahara", "Mojave", "Kalahari"], "answer": 1 },
-
-    { "theme": "science", "type": "text", "prompt": "Which planet is known as the Red Planet?", "options": ["Venus", "Jupiter", "Mars", "Mercury"], "answer": 2 },
-    { "theme": "science", "type": "emoji", "prompt": "Which gas do plants absorb from the air for photosynthesis?", "visual": "🌱", "options": ["Oxygen", "Nitrogen", "Carbon dioxide", "Hydrogen"], "answer": 2 },
-    { "theme": "science", "type": "text", "prompt": "What is H2O commonly known as?", "options": ["Salt", "Water", "Hydrogen peroxide", "Vinegar"], "answer": 1 },
-    { "theme": "science", "type": "text", "prompt": "Which planet is famous for its prominent rings?", "options": ["Mars", "Saturn", "Neptune", "Venus"], "answer": 1 },
-    { "theme": "science", "type": "text", "prompt": "Which force keeps us on the ground?", "options": ["Magnetism", "Friction", "Gravity", "Inertia"], "answer": 2 },
-    { "theme": "science", "type": "text", "prompt": "Roughly how fast does light travel?", "options": ["300 km/s", "300,000 km/s", "3,000 km/s", "30,000 km/s"], "answer": 1 },
-    { "theme": "science", "type": "text", "prompt": "Which organ pumps blood through the body?", "options": ["Liver", "Lungs", "Heart", "Kidney"], "answer": 2 },
-    { "theme": "science", "type": "truefalse", "prompt": "Sound travels faster in water than in air.", "options": ["True", "False"], "answer": 0 },
-
-    { "theme": "history", "type": "text", "prompt": "In which year did World War II end?", "options": ["1943", "1945", "1950", "1939"], "answer": 1 },
-    { "theme": "history", "type": "text", "prompt": "Who was the first President of the United States?", "options": ["Thomas Jefferson", "George Washington", "Abraham Lincoln", "John Adams"], "answer": 1 },
-    { "theme": "history", "type": "text", "prompt": "The Great Pyramids were built in which country?", "options": ["Mexico", "Egypt", "Greece", "Peru"], "answer": 1 },
-    { "theme": "history", "type": "text", "prompt": "Which ancient city was buried by the eruption of Mount Vesuvius?", "options": ["Athens", "Pompeii", "Rome", "Carthage"], "answer": 1 },
-    { "theme": "history", "type": "text", "prompt": "In which year did the Berlin Wall fall?", "options": ["1987", "1989", "1991", "1985"], "answer": 1 },
-    { "theme": "history", "type": "text", "prompt": "Who painted the Mona Lisa?", "options": ["Vincent van Gogh", "Pablo Picasso", "Leonardo da Vinci", "Michelangelo"], "answer": 2 },
-    { "theme": "history", "type": "emoji", "prompt": "The Renaissance began in which country?", "visual": "🎨", "options": ["France", "England", "Italy", "Spain"], "answer": 2 },
-
-    { "theme": "movies", "type": "emoji", "prompt": "Which saga features the quote 'May the Force be with you'?", "visual": "⚔️", "options": ["Star Trek", "Star Wars", "Dune", "Avatar"], "answer": 1 },
-    { "theme": "movies", "type": "text", "prompt": "Who directed the movie Jaws?", "options": ["James Cameron", "Steven Spielberg", "Ridley Scott", "George Lucas"], "answer": 1 },
-    { "theme": "movies", "type": "text", "prompt": "In Finding Nemo, what kind of fish is Nemo?", "options": ["Clownfish", "Angelfish", "Guppy", "Tang"], "answer": 0 },
-    { "theme": "movies", "type": "text", "prompt": "Which Disney movie features the song 'Let It Go'?", "options": ["Moana", "Tangled", "Frozen", "Brave"], "answer": 2 },
-    { "theme": "movies", "type": "text", "prompt": "Who played Jack in Titanic?", "options": ["Brad Pitt", "Leonardo DiCaprio", "Matt Damon", "Tom Cruise"], "answer": 1 },
-    { "theme": "movies", "type": "text", "prompt": "Which is the highest-grossing film of all time?", "options": ["Titanic", "Avengers: Endgame", "Avatar", "Star Wars"], "answer": 2 },
-    { "theme": "movies", "type": "emoji", "prompt": "In The Lion King, who is Simba's father?", "visual": "🦁", "options": ["Scar", "Mufasa", "Rafiki", "Timon"], "answer": 1 },
-
-    { "theme": "music", "type": "text", "prompt": "How many keys does a standard piano have?", "options": ["66", "88", "108", "76"], "answer": 1 },
-    { "theme": "music", "type": "text", "prompt": "Which band performed 'Bohemian Rhapsody'?", "options": ["The Beatles", "Queen", "Led Zeppelin", "Pink Floyd"], "answer": 1 },
-    { "theme": "music", "type": "emoji", "prompt": "Which instrument typically has 6 strings?", "visual": "🎸", "options": ["Violin", "Guitar", "Cello", "Harp"], "answer": 1 },
-    { "theme": "music", "type": "text", "prompt": "Who is known as the King of Pop?", "options": ["Elvis Presley", "Michael Jackson", "Prince", "Freddie Mercury"], "answer": 1 },
-    { "theme": "music", "type": "text", "prompt": "How many strings does a violin have?", "options": ["4", "5", "6", "3"], "answer": 0 },
-    { "theme": "music", "type": "text", "prompt": "Which singer is known as 'Queen B'?", "options": ["Rihanna", "Beyoncé", "Adele", "Taylor Swift"], "answer": 1 },
-    { "theme": "music", "type": "truefalse", "prompt": "'BPM' in music stands for 'beats per minute'.", "options": ["True", "False"], "answer": 0 },
-
-    { "theme": "sports", "type": "text", "prompt": "How many players does a soccer team have on the field?", "options": ["9", "10", "11", "12"], "answer": 2 },
-    { "theme": "sports", "type": "text", "prompt": "In which sport do you perform a slam dunk?", "options": ["Volleyball", "Basketball", "Tennis", "Hockey"], "answer": 1 },
-    { "theme": "sports", "type": "text", "prompt": "How often are the Summer Olympic Games held?", "options": ["Every 2 years", "Every 3 years", "Every 4 years", "Every 5 years"], "answer": 2 },
-    { "theme": "sports", "type": "text", "prompt": "Which country won the 2018 FIFA World Cup?", "options": ["Germany", "Brazil", "France", "Argentina"], "answer": 2 },
-    { "theme": "sports", "type": "text", "prompt": "In tennis, what is a score of zero called?", "options": ["Nil", "Love", "Duck", "Zero"], "answer": 1 },
-    { "theme": "sports", "type": "text", "prompt": "How many holes are in a standard round of golf?", "options": ["9", "12", "18", "27"], "answer": 2 },
-    { "theme": "sports", "type": "emoji", "prompt": "Which sport uses a shuttlecock?", "visual": "🏸", "options": ["Squash", "Badminton", "Table tennis", "Pickleball"], "answer": 1 },
-
-    { "theme": "food", "type": "emoji", "prompt": "Which country is pizza originally from?", "visual": "🍕", "options": ["USA", "France", "Italy", "Greece"], "answer": 2 },
-    { "theme": "food", "type": "text", "prompt": "What is the main ingredient of guacamole?", "options": ["Tomato", "Avocado", "Onion", "Pepper"], "answer": 1 },
-    { "theme": "food", "type": "text", "prompt": "Which fruit has its seeds on the outside?", "options": ["Banana", "Strawberry", "Apple", "Grape"], "answer": 1 },
-    { "theme": "food", "type": "text", "prompt": "What is sushi traditionally wrapped in?", "options": ["Rice paper", "Seaweed", "Tortilla", "Cabbage"], "answer": 1 },
-    { "theme": "food", "type": "text", "prompt": "Which country is famous for croissants?", "options": ["Italy", "France", "Spain", "Belgium"], "answer": 1 },
-    { "theme": "food", "type": "emoji", "prompt": "What do bees produce?", "visual": "🐝", "options": ["Milk", "Honey", "Jam", "Syrup"], "answer": 1 },
-    { "theme": "food", "type": "text", "prompt": "Wine is made from fermented...?", "options": ["Apples", "Potatoes", "Grapes", "Barley"], "answer": 2 },
-
-    { "theme": "animals", "type": "emoji", "prompt": "Which is the largest land animal?", "visual": "🐘", "options": ["Rhino", "Hippo", "African elephant", "Giraffe"], "answer": 2 },
-    { "theme": "animals", "type": "text", "prompt": "What is a group of lions called?", "options": ["A pack", "A herd", "A pride", "A flock"], "answer": 2 },
-    { "theme": "animals", "type": "text", "prompt": "Which of these birds cannot fly?", "options": ["Eagle", "Parrot", "Penguin", "Sparrow"], "answer": 2 },
-    { "theme": "animals", "type": "text", "prompt": "How many legs does a spider have?", "options": ["6", "8", "10", "12"], "answer": 1 },
-    { "theme": "animals", "type": "emoji", "prompt": "Which animal is traditionally called the king of the jungle?", "visual": "🦁", "options": ["Tiger", "Lion", "Leopard", "Gorilla"], "answer": 1 },
-    { "theme": "animals", "type": "text", "prompt": "What does a caterpillar eventually become?", "options": ["A moth only", "A butterfly", "A beetle", "A bee"], "answer": 1 },
-    { "theme": "animals", "type": "truefalse", "prompt": "The bat is the only mammal capable of sustained flight.", "options": ["True", "False"], "answer": 0 },
-
-    {"theme": "music", "type": "audio", "prompt": "Which artist performs this track?", "visual": "3135553", "source": "Daft Punk — One More Time", "options": ["Justice", "Daft Punk", "Air", "The Chemical Brothers"], "answer": 1},
-    {"theme": "music", "type": "audio", "prompt": "Which artist performs this track?", "visual": "13791930", "source": "Nirvana — Smells Like Teen Spirit", "options": ["Pearl Jam", "Soundgarden", "Nirvana", "Alice in Chains"], "answer": 2},
-    {"theme": "music", "type": "audio", "prompt": "Which artist performs this track?", "visual": "4603408", "source": "Michael Jackson — Billie Jean", "options": ["Prince", "Stevie Wonder", "Michael Jackson", "Lionel Richie"], "answer": 2},
-    {"theme": "music", "type": "audio", "prompt": "Which artist performs this track?", "visual": "884025", "source": "ABBA — Dancing Queen", "options": ["ABBA", "Bee Gees", "Boney M.", "Chic"], "answer": 0},
-    {"theme": "music", "type": "audio", "prompt": "Which artist performs this track?", "visual": "4091937401", "source": "Queen — Bohemian Rhapsody", "options": ["Led Zeppelin", "The Who", "Queen", "Deep Purple"], "answer": 2},
-    {"theme": "music", "type": "audio", "prompt": "Which artist performs this track?", "visual": "2542703", "source": "Bob Marley & The Wailers — Could You Be Loved", "options": ["Jimmy Cliff", "Bob Marley & The Wailers", "Toots and the Maytals", "Peter Tosh"], "answer": 1},
-    {"theme": "music", "type": "audio", "prompt": "Which artist performs this track?", "visual": "1109731", "source": "Eminem — Lose Yourself", "options": ["Dr. Dre", "50 Cent", "Eminem", "Jay-Z"], "answer": 2},
-    {"theme": "music", "type": "audio", "prompt": "Which artist performs this track?", "visual": "116348452", "source": "The Beatles — Come Together", "options": ["The Rolling Stones", "The Kinks", "The Doors", "The Beatles"], "answer": 3},
-    {"theme": "music", "type": "audio", "prompt": "Which artist performs this track?", "visual": "6297555", "source": "Stromae — Alors on danse", "options": ["Stromae", "Maître Gims", "Soprano", "Jul"], "answer": 0},
-    {"theme": "music", "type": "audio", "prompt": "Which artist performs this track?", "visual": "1124841682", "source": "Dua Lipa — Levitating", "options": ["Ariana Grande", "Doja Cat", "Dua Lipa", "Rosalía"], "answer": 2},
-    {"theme": "music", "type": "audio", "prompt": "Which artist performs this track?", "visual": "3129926", "source": "Édith Piaf — La Vie en rose", "options": ["Juliette Gréco", "Édith Piaf", "Barbara", "Dalida"], "answer": 1},
-    {"theme": "music", "type": "audio", "prompt": "Which artist performs this track?", "visual": "3129407", "source": "Gorillaz — Feel Good Inc.", "options": ["Blur", "Massive Attack", "Gorillaz", "Portishead"], "answer": 2},
-    {"theme": "music", "type": "audio", "prompt": "Which artist performs this track?", "visual": "908604612", "source": "The Weeknd — Blinding Lights", "options": ["Drake", "Post Malone", "Bruno Mars", "The Weeknd"], "answer": 3},
-    {"theme": "music", "type": "audio", "prompt": "Which artist performs this track?", "visual": "92720046", "source": "AC/DC — Back In Black", "options": ["Metallica", "AC/DC", "Guns N' Roses", "Motörhead"], "answer": 1},
-
-    {"theme": "movies", "type": "audio", "prompt": "Which film is this music from?", "visual": "897455", "source": "Star Wars: A New Hope (1977) — Main Theme, John Williams", "options": ["Star Trek: The Motion Picture", "Star Wars: A New Hope", "Battlestar Galactica", "Dune"], "answer": 1},
-    {"theme": "movies", "type": "audio", "prompt": "Which film is this music from?", "visual": "661779", "source": "Harry Potter and the Sorcerer's Stone (2001) — Hedwig's Theme, John Williams", "options": ["The Lord of the Rings", "Harry Potter and the Sorcerer's Stone", "The Chronicles of Narnia", "The Golden Compass"], "answer": 1},
-    {"theme": "movies", "type": "audio", "prompt": "Which film is this music from?", "visual": "2296192", "source": "Jurassic Park (1993) — Main Theme, John Williams", "options": ["Jurassic Park", "King Kong", "Jaws", "Godzilla"], "answer": 0},
-    {"theme": "movies", "type": "audio", "prompt": "Which film is this music from?", "visual": "3040776", "source": "The Godfather (1972) — The Godfather Waltz, Nino Rota", "options": ["Once Upon a Time in America", "Goodfellas", "The Godfather", "Scarface"], "answer": 2},
-    {"theme": "movies", "type": "audio", "prompt": "Which film is this music from?", "visual": "876476", "source": "Mission: Impossible (1996) — Main Theme, Lalo Schifrin", "options": ["Goldfinger", "The Bourne Identity", "Ocean's Eleven", "Mission: Impossible"], "answer": 3},
-    {"theme": "movies", "type": "audio", "prompt": "Which film is this music from?", "visual": "24206451", "source": "Pirates of the Caribbean (2003) — He's a Pirate, Klaus Badelt", "options": ["Pirates of the Caribbean", "Master and Commander", "Cutthroat Island", "Waterworld"], "answer": 0},
-    {"theme": "movies", "type": "audio", "prompt": "Which film is this music from?", "visual": "6524423", "source": "Inception (2010) — Time, Hans Zimmer", "options": ["Interstellar", "The Dark Knight", "Inception", "Blade Runner 2049"], "answer": 2},
-    {"theme": "movies", "type": "audio", "prompt": "Which film is this music from?", "visual": "1412033732", "source": "Amélie (2001) — Comptine d'un autre été, Yann Tiersen", "options": ["The Intouchables", "Amélie", "Chocolat", "Midnight in Paris"], "answer": 1},
-    {"theme": "movies", "type": "audio", "prompt": "Which film is this music from?", "visual": "3089012", "source": "The Good, the Bad and the Ugly (1966) — Main Theme, Ennio Morricone", "options": ["Once Upon a Time in the West", "A Fistful of Dollars", "The Good, the Bad and the Ugly", "Django Unchained"], "answer": 2},
-    {"theme": "movies", "type": "audio", "prompt": "Which film is this music from?", "visual": "99127208", "source": "Rocky (1976) — Gonna Fly Now, Bill Conti", "options": ["Rocky", "Rambo", "Top Gun", "The Karate Kid"], "answer": 0},
-    {"theme": "movies", "type": "audio", "prompt": "Which film is this music from?", "visual": "14552280", "source": "Titanic (1997) — My Heart Will Go On, Céline Dion", "options": ["Pearl Harbor", "The Notebook", "Titanic", "Moulin Rouge"], "answer": 2},
-    {"theme": "movies", "type": "audio", "prompt": "Which film is this music from?", "visual": "41319291", "source": "Chariots of Fire (1981) — Main Theme, Vangelis", "options": ["Chariots of Fire", "Blade Runner", "Amadeus", "The Right Stuff"], "answer": 0},
-    {"theme": "movies", "type": "audio", "prompt": "Which film is this music from?", "visual": "3148811", "source": "Pulp Fiction (1994) — Misirlou, Dick Dale", "options": ["Pulp Fiction", "Kill Bill", "Reservoir Dogs", "Jackie Brown"], "answer": 0},
-    {"theme": "movies", "type": "audio", "prompt": "Which film is this music from?", "visual": "1137370842", "source": "Interstellar (2014) — Cornfield Chase, Hans Zimmer", "options": ["Gravity", "Interstellar", "Arrival", "The Martian"], "answer": 1}
+    {
+      "theme": "geography",
+      "level": "easy",
+      "type": "flag",
+      "prompt": "Quel pays est représenté par ce drapeau ?",
+      "visual": "🇫🇷",
+      "options": [
+        "France",
+        "Italie",
+        "Espagne",
+        "Portugal"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "geography",
+      "level": "easy",
+      "type": "map",
+      "prompt": "Quel pays correspond à cette silhouette ?",
+      "visual": "france",
+      "options": [
+        "France",
+        "Allemagne",
+        "Pologne",
+        "Belgique"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "geography",
+      "level": "easy",
+      "type": "flag",
+      "prompt": "Quel pays est représenté par ce drapeau ?",
+      "visual": "🇯🇵",
+      "options": [
+        "Chine",
+        "Corée du Sud",
+        "Japon",
+        "Vietnam"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "geography",
+      "level": "easy",
+      "type": "map",
+      "prompt": "Quel pays correspond à cette silhouette ?",
+      "visual": "japan",
+      "options": [
+        "Japon",
+        "Indonésie",
+        "Philippines",
+        "Madagascar"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "geography",
+      "level": "easy",
+      "type": "flag",
+      "prompt": "Quel pays est représenté par ce drapeau ?",
+      "visual": "🇧🇷",
+      "options": [
+        "Argentine",
+        "Mexique",
+        "Brésil",
+        "Colombie"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "geography",
+      "level": "easy",
+      "type": "map",
+      "prompt": "Quel pays correspond à cette silhouette ?",
+      "visual": "brazil",
+      "options": [
+        "Brésil",
+        "Argentine",
+        "Pérou",
+        "Chili"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "geography",
+      "level": "easy",
+      "type": "flag",
+      "prompt": "Quel pays est représenté par ce drapeau ?",
+      "visual": "🇦🇺",
+      "options": [
+        "Nouvelle-Zélande",
+        "Australie",
+        "Autriche",
+        "Afrique du Sud"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle est la capitale de la France ?",
+      "options": [
+        "Lyon",
+        "Marseille",
+        "Paris",
+        "Bordeaux"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "geography",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel est le plus grand océan du monde ?",
+      "options": [
+        "Atlantique",
+        "Pacifique",
+        "Indien",
+        "Arctique"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "easy",
+      "type": "emoji",
+      "prompt": "Quel est le plus grand désert chaud du monde ?",
+      "visual": "🏜️",
+      "options": [
+        "Gobi",
+        "Sahara",
+        "Mojave",
+        "Kalahari"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Sur quel continent se trouve l'Égypte ?",
+      "options": [
+        "Asie",
+        "Afrique",
+        "Europe",
+        "Océanie"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel pays a la forme d'une botte ?",
+      "options": [
+        "Grèce",
+        "Espagne",
+        "Italie",
+        "Portugal"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "geography",
+      "level": "easy",
+      "type": "truefalse",
+      "prompt": "Le Nil coule en Afrique.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "geography",
+      "level": "medium",
+      "type": "map",
+      "prompt": "Quel pays correspond à cette silhouette ?",
+      "visual": "australia",
+      "options": [
+        "Nouvelle-Zélande",
+        "Australie",
+        "Afrique du Sud",
+        "Madagascar"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "medium",
+      "type": "flag",
+      "prompt": "Quel pays est représenté par ce drapeau ?",
+      "visual": "🇳🇴",
+      "options": [
+        "Suède",
+        "Finlande",
+        "Norvège",
+        "Danemark"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "geography",
+      "level": "medium",
+      "type": "flag",
+      "prompt": "Quel pays est représenté par ce drapeau ?",
+      "visual": "🇨🇭",
+      "options": [
+        "Danemark",
+        "Suisse",
+        "Pays-Bas",
+        "Autriche"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle est la capitale du Canada ?",
+      "options": [
+        "Toronto",
+        "Vancouver",
+        "Ottawa",
+        "Montréal"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "geography",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle est la capitale de l'Australie ?",
+      "options": [
+        "Sydney",
+        "Canberra",
+        "Melbourne",
+        "Perth"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle est la plus grande île du monde ?",
+      "options": [
+        "Madagascar",
+        "Bornéo",
+        "Groenland",
+        "Nouvelle-Guinée"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "geography",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle mer sépare l'Europe de l'Afrique ?",
+      "options": [
+        "Mer Rouge",
+        "Mer Méditerranée",
+        "Mer Noire",
+        "Mer Caspienne"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel est le plus grand État des États-Unis ?",
+      "options": [
+        "Texas",
+        "Californie",
+        "Alaska",
+        "Montana"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "geography",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Dans quel pays se trouve le désert de l'Atacama ?",
+      "options": [
+        "Pérou",
+        "Chili",
+        "Argentine",
+        "Bolivie"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel fleuve traverse Vienne, Budapest et Belgrade ?",
+      "options": [
+        "Rhin",
+        "Danube",
+        "Volga",
+        "Loire"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "medium",
+      "type": "truefalse",
+      "prompt": "L'Équateur passe par le Brésil.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "geography",
+      "level": "medium",
+      "type": "emoji",
+      "prompt": "Dans quel pays se trouve ce monument ? (mont Fuji)",
+      "visual": "🗻",
+      "options": [
+        "Chine",
+        "Japon",
+        "Corée du Sud",
+        "Indonésie"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle est la capitale du Kazakhstan ?",
+      "options": [
+        "Almaty",
+        "Astana",
+        "Tachkent",
+        "Bichkek"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel est le plus petit pays du monde ?",
+      "options": [
+        "Monaco",
+        "Nauru",
+        "Le Vatican",
+        "Saint-Marin"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "geography",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle est la capitale de la Nouvelle-Zélande ?",
+      "options": [
+        "Auckland",
+        "Wellington",
+        "Christchurch",
+        "Hamilton"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle est la capitale officielle des Pays-Bas ?",
+      "options": [
+        "Amsterdam",
+        "La Haye",
+        "Rotterdam",
+        "Utrecht"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "geography",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel pays possède le plus grand nombre de fuseaux horaires ?",
+      "options": [
+        "Russie",
+        "États-Unis",
+        "France",
+        "Chine"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "geography",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel détroit sépare l'Asie de l'Amérique du Nord ?",
+      "options": [
+        "Détroit de Gibraltar",
+        "Détroit de Béring",
+        "Détroit de Magellan",
+        "Détroit d'Ormuz"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel est le plus haut sommet d'Europe occidentale ?",
+      "options": [
+        "Matterhorn",
+        "Mont Blanc",
+        "Eiger",
+        "Pic du Midi"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Dans quel océan se trouve la fosse des Mariannes ?",
+      "options": [
+        "Atlantique",
+        "Indien",
+        "Pacifique",
+        "Austral"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "geography",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle est la capitale de la Bolivie, selon la constitution ?",
+      "options": [
+        "La Paz",
+        "Sucre",
+        "Santa Cruz",
+        "Cochabamba"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "hard",
+      "type": "truefalse",
+      "prompt": "Le lac Baïkal est le lac le plus profond du monde.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "geography",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel pays est enclavé (sans accès à la mer) ?",
+      "options": [
+        "Chili",
+        "Équateur",
+        "Bolivie",
+        "Colombie"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "science",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle planète est connue comme la planète rouge ?",
+      "options": [
+        "Vénus",
+        "Jupiter",
+        "Mars",
+        "Mercure"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "science",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Que signifie le H dans la formule H₂O ?",
+      "options": [
+        "Hélium",
+        "Hydrogène",
+        "Halogène",
+        "Hafnium"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "science",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel organe pompe le sang dans le corps ?",
+      "options": [
+        "Le foie",
+        "Les poumons",
+        "Le cœur",
+        "Les reins"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "science",
+      "level": "easy",
+      "type": "emoji",
+      "prompt": "Quel gaz les plantes absorbent-elles pour la photosynthèse ?",
+      "visual": "🌱",
+      "options": [
+        "L'oxygène",
+        "L'azote",
+        "Le dioxyde de carbone",
+        "L'hydrogène"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "science",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Combien de pattes a une araignée ?",
+      "options": [
+        "6",
+        "8",
+        "10",
+        "12"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "science",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle force nous maintient-elle au sol ?",
+      "options": [
+        "Le magnétisme",
+        "La friction",
+        "La gravité",
+        "L'inertie"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "science",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel est l'os le plus long du corps humain ?",
+      "options": [
+        "Le fémur",
+        "Le crâne",
+        "L'os du tibia",
+        "La clavicule"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "science",
+      "level": "easy",
+      "type": "truefalse",
+      "prompt": "Le Soleil est une étoile.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "science",
+      "level": "easy",
+      "type": "emoji",
+      "prompt": "Quel astre voit-on sur ce visuel ?",
+      "visual": "🌙",
+      "options": [
+        "Le Soleil",
+        "La Lune",
+        "Mars",
+        "Europe"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "science",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel est le symbole chimique de l'or ?",
+      "options": [
+        "Ag",
+        "Au",
+        "Or",
+        "Fe"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "science",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle planète est célèbre pour ses anneaux ?",
+      "options": [
+        "Mars",
+        "Saturne",
+        "Neptune",
+        "Vénus"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "science",
+      "level": "medium",
+      "type": "text",
+      "prompt": "À quelle vitesse approximative la lumière voyage-t-elle dans le vide ?",
+      "options": [
+        "300 km/s",
+        "300 000 km/s",
+        "3 000 km/s",
+        "30 000 km/s"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "science",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel est l'élément le plus abondant de l'Univers ?",
+      "options": [
+        "L'oxygène",
+        "L'hydrogène",
+        "L'hélium",
+        "Le carbone"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "science",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel scientifique a proposé la théorie de la relativité ?",
+      "options": [
+        "Isaac Newton",
+        "Albert Einstein",
+        "Galilée",
+        "Niels Bohr"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "science",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Combien d'os compte le corps humain adulte ?",
+      "options": [
+        "186",
+        "206",
+        "226",
+        "246"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "science",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel gaz compose environ 78 % de l'air que nous respirons ?",
+      "options": [
+        "L'oxygène",
+        "L'azote",
+        "Le dioxyde de carbone",
+        "L'argon"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "science",
+      "level": "medium",
+      "type": "truefalse",
+      "prompt": "Le son voyage plus vite dans l'eau que dans l'air.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "science",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle est la plus grande planète du système solaire ?",
+      "options": [
+        "Saturne",
+        "Jupiter",
+        "Neptune",
+        "Uranus"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "science",
+      "level": "medium",
+      "type": "emoji",
+      "prompt": "Quel phénomène naturel est représenté sur ce visuel ?",
+      "visual": "🌪️",
+      "options": [
+        "Un ouragan",
+        "Une tornade",
+        "Un tsunami",
+        "Une tempête de sable"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "science",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel est le symbole chimique du fer ?",
+      "options": [
+        "Fe",
+        "Ir",
+        "Fr",
+        "F"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "science",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle particule porte une charge négative ?",
+      "options": [
+        "Le proton",
+        "Le neutron",
+        "L'électron",
+        "Le positron"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "science",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle est la température théorique du zéro absolu ?",
+      "options": [
+        "−100 °C",
+        "−273,15 °C",
+        "−300 °C",
+        "−459,14 °C"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "science",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel scientifique a formulé les trois lois du mouvement ?",
+      "options": [
+        "Isaac Newton",
+        "Albert Einstein",
+        "Kepler",
+        "Lagrange"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "science",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel est l'acide présent dans l'estomac humain ?",
+      "options": [
+        "Acide citrique",
+        "Acide chlorhydrique",
+        "Acide sulfurique",
+        "Acide acétique"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "science",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel est le nom de la galaxie la plus proche de la Voie lactée ?",
+      "options": [
+        "Andromède",
+        "Triangle",
+        "Grand Nuage de Magellan",
+        "Whirlpool"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "science",
+      "level": "hard",
+      "type": "truefalse",
+      "prompt": "Les bananes sont radioactives à très faible dose.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "science",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle est la plus petite unité de la matière vivante capable de se reproduire ?",
+      "options": [
+        "L'atome",
+        "La molécule",
+        "La cellule",
+        "Le virus"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "science",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel type de rayonnement possède la longueur d'onde la plus courte ?",
+      "options": [
+        "Les ondes radio",
+        "Les rayons X",
+        "Les rayons gamma",
+        "La lumière visible"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "science",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Qui a découvert la pénicilline ?",
+      "options": [
+        "Louis Pasteur",
+        "Alexander Fleming",
+        "Robert Koch",
+        "Marie Curie"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "science",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Combien de chromosomes compte une cellule humaine normale ?",
+      "options": [
+        "42",
+        "44",
+        "46",
+        "48"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "history",
+      "level": "easy",
+      "type": "text",
+      "prompt": "En quelle année la Seconde Guerre mondiale a-t-elle pris fin ?",
+      "options": [
+        "1943",
+        "1945",
+        "1950",
+        "1939"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "history",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Qui a peint la Joconde ?",
+      "options": [
+        "Vincent van Gogh",
+        "Pablo Picasso",
+        "Léonard de Vinci",
+        "Michel-Ange"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "history",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Dans quel pays se trouvent les pyramides de Gizeh ?",
+      "options": [
+        "Mexique",
+        "Égypte",
+        "Grèce",
+        "Pérou"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "history",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Qui a été le premier président des États-Unis ?",
+      "options": [
+        "Thomas Jefferson",
+        "George Washington",
+        "Abraham Lincoln",
+        "John Adams"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "history",
+      "level": "easy",
+      "type": "emoji",
+      "prompt": "Quelle reine de France a été guillotinée en 1793 ?",
+      "visual": "👑",
+      "options": [
+        "Marie-Antoinette",
+        "Catherine de Médicis",
+        "Anne d'Autriche",
+        "Élisabeth II"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "history",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel empire a construit le Colisée ?",
+      "options": [
+        "L'Empire grec",
+        "L'Empire romain",
+        "L'Empire ottoman",
+        "L'Empire perse"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "history",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel mur célèbre est tombé en 1989 ?",
+      "options": [
+        "Le mur de Berlin",
+        "La Grande Muraille",
+        "Le mur d'Hadrien",
+        "Le mur des Lamentations"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "history",
+      "level": "easy",
+      "type": "truefalse",
+      "prompt": "Napoléon Bonaparte a été empereur des Français.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "history",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel grand bateau a coulé en 1912 ?",
+      "options": [
+        "Le Britannic",
+        "Le Titanic",
+        "Le Lusitania",
+        "Le Normandie"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "history",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Qui était Cléopâtre ?",
+      "options": [
+        "Une reine d'Égypte",
+        "Une impératrice de Rome",
+        "Une reine de Grèce",
+        "Une grande prêtresse grecque"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "history",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle ancienne ville a été ensevelie par l'éruption du Vésuve ?",
+      "options": [
+        "Athènes",
+        "Pompéi",
+        "Rome",
+        "Carthage"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "history",
+      "level": "medium",
+      "type": "text",
+      "prompt": "En quelle année a eu lieu la prise de la Bastille ?",
+      "options": [
+        "1776",
+        "1789",
+        "1793",
+        "1804"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "history",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui a dirigé l'URSS pendant la Seconde Guerre mondiale ?",
+      "options": [
+        "Lénine",
+        "Staline",
+        "Khrouchtchev",
+        "Trotski"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "history",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel continent possédait les cités-États comme Sparte et Athènes ?",
+      "options": [
+        "L'Asie",
+        "L'Europe",
+        "L'Afrique",
+        "L'Amérique"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "history",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel inventeur a déposé le brevet du téléphone ?",
+      "options": [
+        "Thomas Edison",
+        "Alexander Graham Bell",
+        "Nikola Tesla",
+        "Guglielmo Marconi"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "history",
+      "level": "medium",
+      "type": "emoji",
+      "prompt": "Dans quel pays la Renaissance a-t-elle débuté ?",
+      "visual": "🎨",
+      "options": [
+        "France",
+        "Angleterre",
+        "Italie",
+        "Espagne"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "history",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel général a été battu à Waterloo en 1815 ?",
+      "options": [
+        "Wellington",
+        "Blücher",
+        "Napoléon",
+        "Murat"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "history",
+      "level": "medium",
+      "type": "truefalse",
+      "prompt": "La Guerre de Cent Ans a duré exactement cent ans.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "history",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui fut le premier homme à marcher sur la Lune ?",
+      "options": [
+        "Youri Gagarine",
+        "Buzz Aldrin",
+        "Neil Armstrong",
+        "Michael Collins"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "history",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel peuple a envahi l'Angleterre en 1066 ?",
+      "options": [
+        "Les Vikings",
+        "Les Normands",
+        "Les Saxons",
+        "Les Romains"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "history",
+      "level": "hard",
+      "type": "text",
+      "prompt": "En quelle année l'Empire romain d'Occident est-il tombé ?",
+      "options": [
+        "395",
+        "410",
+        "476",
+        "493"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "history",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Qui était le premier empereur romain ?",
+      "options": [
+        "Jules César",
+        "Auguste",
+        "Néron",
+        "Trajan"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "history",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel traité a mis fin à la Première Guerre mondiale en 1919 ?",
+      "options": [
+        "Le traité de Vienne",
+        "Le traité de Versailles",
+        "Le traité de Tordesillas",
+        "Le traité de Paris"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "history",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle dynastie a construit la Grande Muraille telle qu'on la connaît ?",
+      "options": [
+        "Les Han",
+        "Les Ming",
+        "Les Song",
+        "Les Qing"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "history",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Qui a écrit 'Le Prince', traité de politique de la Renaissance ?",
+      "options": [
+        "Dante",
+        "Machiavel",
+        "Érasme",
+        "Boccace"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "history",
+      "level": "hard",
+      "type": "truefalse",
+      "prompt": "La guerre d'Algérie a duré plus de sept ans.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "history",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle bataille de 732 a arrêté l'avancée arabe en Gaule ?",
+      "options": [
+        "Poitiers",
+        "Tours",
+        "Vouillé",
+        "Bouvines"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "history",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel explorateur a atteint le pôle Sud en 1911 ?",
+      "options": [
+        "Robert Falcon Scott",
+        "Roald Amundsen",
+        "Ernest Shackleton",
+        "Fridtjof Nansen"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "history",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel roi de France était surnommé 'le Roi-Soleil' ?",
+      "options": [
+        "Louis XIII",
+        "Louis XIV",
+        "Louis XV",
+        "Henri IV"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "history",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel événement a déclenché la Première Guerre mondiale ?",
+      "options": [
+        "L'assassinat de François-Ferdinand",
+        "L'annexion de l'Alsace",
+        "La bataille du Jutland",
+        "Le blocus de Berlin"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "movies",
+      "level": "easy",
+      "type": "emoji",
+      "prompt": "Quelle saga contient la citation 'Que la Force soit avec toi' ?",
+      "visual": "⚔️",
+      "options": [
+        "Star Trek",
+        "Star Wars",
+        "Dune",
+        "Avatar"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "movies",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel poisson est Nemo dans Le Monde de Nemo ?",
+      "options": [
+        "Un poisson-clown",
+        "Un poisson-ange",
+        "Un guppy",
+        "Un chirurgien"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "movies",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel film Disney met en avant la chanson 'Libérée, délivrée' ?",
+      "options": [
+        "Moana",
+        "Raiponce",
+        "La Reine des neiges",
+        "Rebelle"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "movies",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Qui a joué Jack dans Titanic ?",
+      "options": [
+        "Brad Pitt",
+        "Leonardo DiCaprio",
+        "Matt Damon",
+        "Tom Cruise"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "movies",
+      "level": "easy",
+      "type": "emoji",
+      "prompt": "Dans Le Roi lion, qui est le père de Simba ?",
+      "visual": "🦁",
+      "options": [
+        "Scar",
+        "Mufasa",
+        "Rafiki",
+        "Timon"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "movies",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel super-héros est connu sous le nom de 'l'Homme araignée' en France ?",
+      "options": [
+        "Batman",
+        "Superman",
+        "Spider-Man",
+        "Iron Man"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "movies",
+      "level": "easy",
+      "type": "truefalse",
+      "prompt": "Le film Ratatouille se déroule à Paris.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "movies",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel studio a produit Toy Story ?",
+      "options": [
+        "DreamWorks",
+        "Pixar",
+        "Studio Ghibli",
+        "Illumination"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "movies",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Dans Harry Potter, quelle maison a pour emblème le serpent ?",
+      "options": [
+        "Gryffondor",
+        "Serdaigle",
+        "Serpentard",
+        "Poufsouffle"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "movies",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel film d'animation met en scène un chien nommé Dug et un vieil homme en montgolfière ?",
+      "options": [
+        "Là-haut",
+        "Vice-versa",
+        "Cars",
+        "Coco"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "movies",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui a réalisé Les Dents de la mer ?",
+      "options": [
+        "James Cameron",
+        "Steven Spielberg",
+        "Ridley Scott",
+        "George Lucas"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "movies",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel film français a remporté l'Oscar du meilleur film en 2012 (muet, noir et blanc) ?",
+      "options": [
+        "Intouchables",
+        "The Artist",
+        "Amour",
+        "Le Scaphandre et le Papillon"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "movies",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel film met en scène le personnage de Keyser Söze ?",
+      "options": [
+        "Les Usual Suspects",
+        "Seven",
+        "Fight Club",
+        "Heat"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "movies",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle actrice joue Hermione dans Harry Potter ?",
+      "options": [
+        "Emma Roberts",
+        "Emma Watson",
+        "Kristen Stewart",
+        "Anne Hathaway"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "movies",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel réalisateur japonais a signé 'Les Sept Samouraïs' ?",
+      "options": [
+        "Hayao Miyazaki",
+        "Akira Kurosawa",
+        "Takeshi Kitano",
+        "Hirokazu Kore-eda"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "movies",
+      "level": "medium",
+      "type": "emoji",
+      "prompt": "Quel film de 2019 met en scène un clown ?",
+      "visual": "🃏",
+      "options": [
+        "It",
+        "Joker",
+        "Le Roi lion",
+        "Us"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "movies",
+      "level": "medium",
+      "type": "truefalse",
+      "prompt": "Le film Parasite a remporté l'Oscar du meilleur film en 2020.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "movies",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Dans quel pays se déroule le film 'Coco' ?",
+      "options": [
+        "Brésil",
+        "Mexique",
+        "Espagne",
+        "Cuba"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "movies",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle trilogie de Christopher Nolan met en scène Batman ?",
+      "options": [
+        "Batman begins / Dark Knight / Rises",
+        "Batman 89 / Returns / Forever",
+        "Coffin / Cape / Cowl",
+        "Begins / Returns / Legacy"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "movies",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel film de 1994 suit la vie d'un homme assis sur un banc racontant son histoire ?",
+      "options": [
+        " Forrest Gump",
+        "Big Fish",
+        "Rain Man",
+        "Un monde parfait"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "movies",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel film a remporté la Palme d'or au festival de Cannes 1994 ?",
+      "options": [
+        "Pulp Fiction",
+        "Forrest Gump",
+        "Quatre mariages et un enterrement",
+        "Léon"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "movies",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel réalisateur a signé '2001 : L'Odyssée de l'espace' ?",
+      "options": [
+        "Ridley Scott",
+        "Stanley Kubrick",
+        "Andreï Tarkovski",
+        "George Lucas"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "movies",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel acteur joue le rôle principal dans 'Là-haut' ?",
+      "options": [
+        "Ed Asner",
+        "Tom Hanks",
+        "Michael Caine",
+        "Christopher Plummer"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "movies",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel film français de Luc Besson suit un assassin qui protège une fillette ?",
+      "options": [
+        "Nikita",
+        "Léon",
+        "Le Grand Bleu",
+        "Subway"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "movies",
+      "level": "hard",
+      "type": "truefalse",
+      "prompt": "Le film 'Citizen Kane' a remporté l'Oscar du meilleur film.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "movies",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle actrice a remporté l'Oscar pour 'La Môme' ?",
+      "options": [
+        "Juliette Binoche",
+        "Marion Cotillard",
+        "Audrey Tautou",
+        "Isabelle Huppert"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "movies",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Dans 'Le Seigneur des anneaux', quel est le véritable nom de Gandalf ?",
+      "options": [
+        "Mithrandil",
+        "Olórin",
+        "Aiwendil",
+        "Curumo"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "movies",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel film de Werner Herzog suit un steamboat tiré en haut d'une colline ?",
+      "options": [
+        "Aguirre",
+        "Fitzcarraldo",
+        "Cobra Verde",
+        "Grizzly Man"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "movies",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Qui a réalisé 'Les Ailes du désir' ?",
+      "options": [
+        "Wim Wenders",
+        "Rainer Werner Fassbinder",
+        "Volker Schlöndorff",
+        "Werner Herzog"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "music",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Combien de touches possède un piano droit standard ?",
+      "options": [
+        "66",
+        "88",
+        "108",
+        "76"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "music",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel groupe a interprété 'Bohemian Rhapsody' ?",
+      "options": [
+        "The Beatles",
+        "Queen",
+        "Led Zeppelin",
+        "Pink Floyd"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "music",
+      "level": "easy",
+      "type": "emoji",
+      "prompt": "Quel instrument possède généralement 6 cordes ?",
+      "visual": "🎸",
+      "options": [
+        "Le violon",
+        "La guitare",
+        "Le violoncelle",
+        "La harpe"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "music",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Qui est surnommé le 'Roi de la pop' ?",
+      "options": [
+        "Elvis Presley",
+        "Michael Jackson",
+        "Prince",
+        "Freddie Mercury"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "music",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Combien de cordes possède un violon ?",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "3"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "music",
+      "level": "easy",
+      "type": "truefalse",
+      "prompt": "Le terme 'BPM' signifie 'battements par minute'.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "music",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle chanteuse française a interprété 'La Vie en rose' ?",
+      "options": [
+        "Édith Piaf",
+        "Dalida",
+        "Barbara",
+        "Mireille Mathieu"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "music",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel groupe britannique était composé de John, Paul, George et Ringo ?",
+      "options": [
+        "The Rolling Stones",
+        "The Beatles",
+        "The Who",
+        "Pink Floyd"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "music",
+      "level": "easy",
+      "type": "emoji",
+      "prompt": "Quel instrument est représenté ?",
+      "visual": "🎹",
+      "options": [
+        "Un accordéon",
+        "Un piano",
+        "Un orgue",
+        "Un clavecin"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "music",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle chanteuse est surnommée 'Queen B' ?",
+      "options": [
+        "Rihanna",
+        "Beyoncé",
+        "Adele",
+        "Taylor Swift"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "music",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel groupe français de musique électronique a sorti 'One More Time' ?",
+      "options": [
+        "Justice",
+        "Daft Punk",
+        "Air",
+        "Cassius"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "music",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui a composé les opéras 'Carmen' ?",
+      "options": [
+        "Georges Bizet",
+        "Giuseppe Verdi",
+        "Wolfgang Amadeus Mozart",
+        "Richard Wagner"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "music",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel artiste belge a sorti 'Alors on danse' ?",
+      "options": [
+        "Stromae",
+        "Angèle",
+        "Damso",
+        "Maître Gims"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "music",
+      "level": "medium",
+      "type": "truefalse",
+      "prompt": "Elvis Presley est surnommé 'le Roi du rock'n'roll'.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "music",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel groupe a sorti l'album 'The Dark Side of the Moon' ?",
+      "options": [
+        "Pink Floyd",
+        "Led Zeppelin",
+        "The Beatles",
+        "The Doors"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "music",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Combien de musiciens composent un quatuor ?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "music",
+      "level": "medium",
+      "type": "emoji",
+      "prompt": "De quel pays vient le reggae ?",
+      "visual": "🇯🇲",
+      "options": [
+        "Cuba",
+        "La Jamaïque",
+        "Haïti",
+        "Trinité-et-Tobago"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "music",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel DJ français a composé la musique du film 'Tron : L'Héritage' ?",
+      "options": [
+        "David Guetta",
+        "Daft Punk",
+        "Justice",
+        "Kavinsky"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "music",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel groupe de Seattle a popularisé le grunge avec 'Smells Like Teen Spirit' ?",
+      "options": [
+        "Pearl Jam",
+        "Nirvana",
+        "Soundgarden",
+        "Alice in Chains"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "music",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Qui a composé 'Les Quatre Saisons' ?",
+      "options": [
+        "Bach",
+        "Vivaldi",
+        "Mozart",
+        "Haendel"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "music",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel est le nom du premier album des Beatles, sorti en 1963 ?",
+      "options": [
+        "Please Please Me",
+        "With the Beatles",
+        "A Hard Day's Night",
+        "Help!"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "music",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel mode musical utilise principalement les touches noires du piano ?",
+      "options": [
+        "Le mode majeur",
+        "Le mode mineur",
+        "La gamme pentatonique mineure",
+        "La gamme chromatique"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "music",
+      "level": "hard",
+      "type": "truefalse",
+      "prompt": "La note 'si' correspond au 'B' dans la notation anglo-saxonne.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "music",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle chanteuse a remporté l'Eurovision 1988 pour la Suisse ?",
+      "options": [
+        "Céline Dion",
+        "ABBA",
+        "Lara Fabian",
+        "Patricia Kaas"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "music",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel compositeur est devenu sourd en cours de carrière ?",
+      "options": [
+        "Mozart",
+        "Beethoven",
+        "Chopin",
+        "Debussy"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "music",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel instrument breton accompagne traditionnellement la bombarde ?",
+      "options": [
+        "La bombarde",
+        "Le biniou",
+        "La cornemuse écossaise",
+        "Le hautbois"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "music",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel groupe a sorti 'The Wall' en 1979 ?",
+      "options": [
+        "The Who",
+        "Pink Floyd",
+        "Genesis",
+        "King Crimson"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "music",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Qui a écrit la 'Marseillaise' ?",
+      "options": [
+        "Rouget de Lisle",
+        "Berlioz",
+        "Ravel",
+        "Méhul"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "sports",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Combien de joueurs composent une équipe de football sur le terrain ?",
+      "options": [
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "sports",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Dans quel sport réalise-t-on un 'dunk' ?",
+      "options": [
+        "Le volley-ball",
+        "Le basket",
+        "Le tennis",
+        "Le hockey"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "sports",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Tous les combien d'années ont lieu les Jeux olympiques d'été ?",
+      "options": [
+        "Tous les 2 ans",
+        "Tous les 3 ans",
+        "Tous les 4 ans",
+        "Tous les 5 ans"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "sports",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel pays a remporté la Coupe du monde de football 2018 ?",
+      "options": [
+        "Allemagne",
+        "Brésil",
+        "France",
+        "Argentine"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "sports",
+      "level": "easy",
+      "type": "emoji",
+      "prompt": "Quel sport utilise un volant ?",
+      "visual": "🏸",
+      "options": [
+        "Le squash",
+        "Le badminton",
+        "Le tennis de table",
+        "Le pickleball"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "sports",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Combien de trous compte un parcours de golf standard ?",
+      "options": [
+        "9",
+        "12",
+        "18",
+        "27"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "sports",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Dans quel sport évolue l'équipe des Bleus en 2018 ?",
+      "options": [
+        "Le rugby",
+        "Le football",
+        "Le handball",
+        "Le basket"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "sports",
+      "level": "easy",
+      "type": "truefalse",
+      "prompt": "Le Tour de France est une course cycliste.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "sports",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel sport se joue sur une pelouse avec des raquettes et une balle jaune ?",
+      "options": [
+        "Le cricket",
+        "Le tennis",
+        "Le baseball",
+        "Le golf"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "sports",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel est le surnom de l'équipe de France de football ?",
+      "options": [
+        "Les Bleus",
+        "Les Verts",
+        "Les Rouges",
+        "Les Blancs"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "sports",
+      "level": "medium",
+      "type": "text",
+      "prompt": "En tennis, comment appelle-t-on un score de zéro ?",
+      "options": [
+        "Nul",
+        "Love",
+        "Zéro",
+        "Duck"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "sports",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Combien de temps dure un match de football classique (hors prolongations) ?",
+      "options": [
+        "60 minutes",
+        "80 minutes",
+        "90 minutes",
+        "100 minutes"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "sports",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel pays a accueilli les Jeux olympiques d'été de 2016 ?",
+      "options": [
+        "Chine",
+        "Brésil",
+        "Grande-Bretagne",
+        "Japon"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "sports",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel coureur a remporté le Tour de France sept fois avant d'être déchu de ses titres ?",
+      "options": [
+        "Lance Armstrong",
+        "Miguel Indurain",
+        "Alberto Contador",
+        "Jan Ullrich"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "sports",
+      "level": "medium",
+      "type": "emoji",
+      "prompt": "Quel sport utilise ce type d'engin ?",
+      "visual": "🎽",
+      "options": [
+        "Le cyclisme",
+        "L'athlétisme",
+        "La natation",
+        "L'aviron"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "sports",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle équipe détient le record de victoires en Ligue des champions (au masculin) ?",
+      "options": [
+        "Le Bayern",
+        "Le Real Madrid",
+        "Le Milan AC",
+        "Liverpool"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "sports",
+      "level": "medium",
+      "type": "truefalse",
+      "prompt": "Le marathon olympique mesure environ 42,195 km.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "sports",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel joueur de basket surnommé 'His Airness' a joué aux Chicago Bulls ?",
+      "options": [
+        "Kobe Bryant",
+        "Michael Jordan",
+        "LeBron James",
+        "Scottie Pippen"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "sports",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Combien de points vaut un essai au rugby à XV ?",
+      "options": [
+        "3",
+        "5",
+        "7",
+        "10"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "sports",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel sport pratique Michael Phelps, champion olympique ?",
+      "options": [
+        "La natation",
+        "L'escrime",
+        "L'aviron",
+        "Le triathlon"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "sports",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel pays a remporté la toute première Coupe du monde de football en 1930 ?",
+      "options": [
+        "Brésil",
+        "Uruguay",
+        "Argentine",
+        "Italie"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "sports",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel est le seul joueur à avoir marqué 100 points en un match de NBA ?",
+      "options": [
+        "Kobe Bryant",
+        "Wilt Chamberlain",
+        "Michael Jordan",
+        "Kareem Abdul-Jabbar"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "sports",
+      "level": "hard",
+      "type": "truefalse",
+      "prompt": "Aux échecs, le cavalier peut sauter par-dessus les autres pièces.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "sports",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle nation a remporté le plus de médailles d'or aux Jeux olympiques d'hiver de 2018 ?",
+      "options": [
+        "Norvège",
+        "Allemagne",
+        "États-Unis",
+        "Canada"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "sports",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel pilote a remporté le championnat de Formule 1 2021 lors du dernier tour de la dernière course ?",
+      "options": [
+        "Lewis Hamilton",
+        "Max Verstappen",
+        "Valtteri Bottas",
+        "Sergio Pérez"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "sports",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Combien de joueurs composent une équipe de water-polo ?",
+      "options": [
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "sports",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel joueur a marqué la 'main de Dieu' lors de la Coupe du monde 1986 ?",
+      "options": [
+        "Diego Maradona",
+        "Pelé",
+        "Zinedine Zidane",
+        "Michel Platini"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "sports",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel club français a remporté la Ligue des champions en 1993 ?",
+      "options": [
+        "Le PSG",
+        "L'Olympique de Marseille",
+        "L'AS Monaco",
+        "Les Girondins de Bordeaux"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "sports",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Dans quel sport peut-on réaliser un '720' ou un 'kickflip' ?",
+      "options": [
+        "Le snowboard",
+        "Le skate",
+        "Le BMX",
+        "Le surf"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "food",
+      "level": "easy",
+      "type": "emoji",
+      "prompt": "De quel pays la pizza est-elle originaire ?",
+      "visual": "🍕",
+      "options": [
+        "USA",
+        "France",
+        "Italie",
+        "Grèce"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "food",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel est l'ingrédient principal du guacamole ?",
+      "options": [
+        "La tomate",
+        "L'avocat",
+        "L'oignon",
+        "Le poivre"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "food",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel fruit a ses graines à l'extérieur ?",
+      "options": [
+        "La banane",
+        "La fraise",
+        "La pomme",
+        "Le raisin"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "food",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Dans quoi le sushi est-il traditionnellement enveloppé ?",
+      "options": [
+        "Du papier de riz",
+        "Des algues",
+        "Une tortilla",
+        "Du chou"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "food",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel pays est célèbre pour ses croissants ?",
+      "options": [
+        "Italie",
+        "France",
+        "Espagne",
+        "Belgique"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "food",
+      "level": "easy",
+      "type": "emoji",
+      "prompt": "Que produisent les abeilles ?",
+      "visual": "🐝",
+      "options": [
+        "Du lait",
+        "Du miel",
+        "De la confiture",
+        "Du sirop"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "food",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Le vin est fait à partir de quel fruit fermenté ?",
+      "options": [
+        "Des pommes",
+        "Des pommes de terre",
+        "Du raisin",
+        "De l'orge"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "food",
+      "level": "easy",
+      "type": "truefalse",
+      "prompt": "La baguette est un pain français.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "food",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel légume est la base de la soupe à l'oignon ?",
+      "options": [
+        "Le poireau",
+        "L'oignon",
+        "La carotte",
+        "Le céleri"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "food",
+      "level": "easy",
+      "type": "emoji",
+      "prompt": "Quel plat japonais est constitué de roulés de riz et de poisson cru ?",
+      "visual": "🍣",
+      "options": [
+        "Les sushis",
+        "Les nem",
+        "Les samossas",
+        "Les makis mexicains"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "food",
+      "level": "medium",
+      "type": "text",
+      "prompt": "De quel pays la paëlla est-elle originaire ?",
+      "options": [
+        "Italie",
+        "Espagne",
+        "Portugal",
+        "Mexique"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "food",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle est la différence principale entre la confiture et la gelée ?",
+      "options": [
+        "La gelée contient des morceaux de fruits",
+        "La gelée est faite de jus de fruits",
+        "La gelée contient plus de sucre",
+        "La confiture est salée"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "food",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel fromage français est réputé pour sa croûte fleurie et son cœur coulant ?",
+      "options": [
+        "Le comté",
+        "Le camembert",
+        "Le roquefort",
+        "Le gruyère"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "food",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle épice est la plus chère au monde au kilo ?",
+      "options": [
+        "Le poivre",
+        "Le safran",
+        "La vanille",
+        "La cardamome"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "food",
+      "level": "medium",
+      "type": "emoji",
+      "prompt": "De quel pays provient le kebab ?",
+      "visual": "🥙",
+      "options": [
+        "Turquie",
+        "Grèce",
+        "Liban",
+        "Iran"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "food",
+      "level": "medium",
+      "type": "truefalse",
+      "prompt": "Le wasabi est une plante de la même famille que la moutarde.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "food",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel plat emblématique est préparé avec du riz à risotto ?",
+      "options": [
+        "La paëlla",
+        "Le risotto",
+        "Le riz cantonais",
+        "Le sushi"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "food",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel dessert est fait de layers de biscuits et de fromage à la crème ?",
+      "options": [
+        "Le tiramisu",
+        "La mousse au chocolat",
+        "Le brownie",
+        "La pavlova"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "food",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle boisson est traditionnellement servie avec le thé en Angleterre ?",
+      "options": [
+        "Du lait",
+        "Du citron",
+        "Du miel",
+        "De la crème"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "food",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel légume est utilisé pour faire les frites ?",
+      "options": [
+        "La patate douce",
+        "La pomme de terre",
+        "Le panais",
+        "Le topinambour"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "food",
+      "level": "hard",
+      "type": "text",
+      "prompt": "De quel département français le roquefort est-il originaire ?",
+      "options": [
+        "L'Aveyron",
+        "Le Cantal",
+        "La Haute-Loire",
+        "Les Pyrénées-Atlantiques"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "food",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle partie de l'œuf est montée en neige dans une mousse au chocolat classique ?",
+      "options": [
+        "Les blancs",
+        "Les jaunes",
+        "La coquille",
+        "Le blanc et le jaune"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "food",
+      "level": "hard",
+      "type": "truefalse",
+      "prompt": "Le Champagne doit obligatoirement être produit dans la région Champagne.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "food",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle sauce française est préparée avec des jaunes d'œufs, du beurre clarifié et du citron ?",
+      "options": [
+        "La béarnaise",
+        "La hollandaise",
+        "La mayonnaise",
+        "La béchamel"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "food",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel plat est traditionnellement servi lors de la fête de Thanksgiving aux États-Unis ?",
+      "options": [
+        "Le jambon",
+        "La dinde",
+        "Le bœuf",
+        "Le poulet frit"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "food",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle ville est considérée comme la capitale mondiale du chocolat ?",
+      "options": [
+        "Bruges",
+        "Zurich",
+        "Paris",
+        "Turin"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "food",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel fruit est utilisé pour faire le kirsch ?",
+      "options": [
+        "Les cerises",
+        "Les prunes",
+        "Les poires",
+        "Les pêches"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "food",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle est la différence entre le macaron et le macaroon ?",
+      "options": [
+        "Le macaroon contient de la noix de coco",
+        "Le macaron est fait avec des amandes",
+        "Les deux sont identiques",
+        "Le macaroon est un gâteau au chocolat"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "animals",
+      "level": "easy",
+      "type": "emoji",
+      "prompt": "Quel est le plus grand animal terrestre ?",
+      "visual": "🐘",
+      "options": [
+        "Le rhinocéros",
+        "L'hippopotame",
+        "L'éléphant d'Afrique",
+        "La girafe"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "animals",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Comment appelle-t-on un groupe de lions ?",
+      "options": [
+        "Une meute",
+        "Un troupeau",
+        "Une fierté (pride)",
+        "Un vol"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "animals",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Lequel de ces oiseaux ne peut pas voler ?",
+      "options": [
+        "L'aigle",
+        "Le perroquet",
+        "Le manchot",
+        "Le moineau"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "animals",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Combien de pattes a une araignée ?",
+      "options": [
+        "6",
+        "8",
+        "10",
+        "12"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "animals",
+      "level": "easy",
+      "type": "emoji",
+      "prompt": "Quel animal est traditionnellement appelé le roi de la jungle ?",
+      "visual": "🦁",
+      "options": [
+        "Le tigre",
+        "Le lion",
+        "Le léopard",
+        "Le gorille"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "animals",
+      "level": "easy",
+      "type": "text",
+      "prompt": "En quoi la chenille se transforme-t-elle ?",
+      "options": [
+        "Une teigne",
+        "Un papillon",
+        "Un coléoptère",
+        "Une abeille"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "animals",
+      "level": "easy",
+      "type": "truefalse",
+      "prompt": "La chauve-souris est le seul mammifère capable de voler activement.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "animals",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel animal dit 'meuh' ?",
+      "options": [
+        "Le mouton",
+        "La vache",
+        "La chèvre",
+        "Le cochon"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "animals",
+      "level": "easy",
+      "type": "emoji",
+      "prompt": "Quel insecte produit la soie ?",
+      "visual": "🐛",
+      "options": [
+        "L'abeille",
+        "Le ver à soie",
+        "La fourmi",
+        "Le papillon monarque"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "animals",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel est le plus grand animal du monde ?",
+      "options": [
+        "L'éléphant",
+        "La baleine bleue",
+        "Le requin-baleine",
+        "La girafe"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "animals",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel mammifère est connu pour porter son bébé dans une poche ?",
+      "options": [
+        "Le koala",
+        "Le kangourou",
+        "Le wombat",
+        "Le tatou"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "animals",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Combien de cœurs possède une pieuvre ?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "animals",
+      "level": "medium",
+      "type": "emoji",
+      "prompt": "Quel animal est représenté ?",
+      "visual": "🦒",
+      "options": [
+        "Le zèbre",
+        "La girafe",
+        "L'antilope",
+        "Le guépard"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "animals",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel oiseau est le plus rapide en piqué ?",
+      "options": [
+        "Le faucon pèlerin",
+        "L'aigle royal",
+        "Le gerfaut",
+        "Le hibou"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "animals",
+      "level": "medium",
+      "type": "truefalse",
+      "prompt": "Les dauphins sont des mammifères.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "animals",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel reptile est le plus long du monde ?",
+      "options": [
+        "L'anaconda",
+        "Le python réticulé",
+        "Le boa constrictor",
+        "Le crocodile du Nil"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "animals",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel animal ne dort que quelques minutes par jour ?",
+      "options": [
+        "Le koala",
+        "La girafe",
+        "Le lion",
+        "Le chat"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "animals",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel insecte est connu pour sa 'danse' indiquant la direction de la nourriture ?",
+      "options": [
+        "L'abeille",
+        "La fourmi",
+        "Le papillon",
+        "La guêpe"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "animals",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel félin ne peut pas rugir mais ronronne ?",
+      "options": [
+        "Le guépard",
+        "Le lion",
+        "Le tigre",
+        "Le jaguar"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "animals",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel est le seul mammifère capable de voler activement ?",
+      "options": [
+        "L'écureuil volant",
+        "La chauve-souris",
+        "Le colugo",
+        "Le pétromyzon"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "animals",
+      "level": "hard",
+      "type": "truefalse",
+      "prompt": "Les requins existaient avant les arbres.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "animals",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel animal possède le plus grand œil du règne animal ?",
+      "options": [
+        "Le calmar géant",
+        "La baleine bleue",
+        "L'aigle royal",
+        "Le calamar vampire"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "animals",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Combien de temps une tortue de Galápagos peut-elle vivre ?",
+      "options": [
+        "50 ans",
+        "100 ans",
+        "150 ans et plus",
+        "200 ans et plus"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "animals",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel animal a le sang de couleur bleue ?",
+      "options": [
+        "Le poulpe",
+        "Le limulus (crabe en fer à cheval)",
+        "L'étoile de mer",
+        "La seiche"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "animals",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel oiseau ne vole pas et vit en Antarctique ?",
+      "options": [
+        "Le manchot empereur",
+        "Le pingouin",
+        "Le macareux",
+        "Le ptarmigan"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "animals",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel animal peut survivre dans l'espace quelques minutes ?",
+      "options": [
+        "Le tardigrade",
+        "La fourmi",
+        "Le scorpion",
+        "Le cafard"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "animals",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel mammifère a le rythme cardiaque le plus lent au repos ?",
+      "options": [
+        "La baleine bleue",
+        "L'éléphant",
+        "L'ourse polaire",
+        "Le lamantin"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "music",
+      "level": "easy",
+      "type": "audio",
+      "prompt": "Quel artiste interprète ce titre ?",
+      "visual": "3135553",
+      "source": "Daft Punk — One More Time",
+      "options": [
+        "Justice",
+        "Daft Punk",
+        "Air",
+        "The Chemical Brothers"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "music",
+      "level": "easy",
+      "type": "audio",
+      "prompt": "Quel artiste interprète ce titre ?",
+      "visual": "4603408",
+      "source": "Michael Jackson — Billie Jean",
+      "options": [
+        "Prince",
+        "Stevie Wonder",
+        "Michael Jackson",
+        "Lionel Richie"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "music",
+      "level": "easy",
+      "type": "audio",
+      "prompt": "Quel artiste interprète ce titre ?",
+      "visual": "884025",
+      "source": "ABBA — Dancing Queen",
+      "options": [
+        "ABBA",
+        "Bee Gees",
+        "Boney M.",
+        "Chic"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "music",
+      "level": "easy",
+      "type": "audio",
+      "prompt": "Quel artiste interprète ce titre ?",
+      "visual": "4091937401",
+      "source": "Queen — Bohemian Rhapsody",
+      "options": [
+        "Led Zeppelin",
+        "The Who",
+        "Queen",
+        "Deep Purple"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "music",
+      "level": "easy",
+      "type": "audio",
+      "prompt": "Quel artiste interprète ce titre ?",
+      "visual": "6297555",
+      "source": "Stromae — Alors on danse",
+      "options": [
+        "Stromae",
+        "Maître Gims",
+        "Soprano",
+        "Jul"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "music",
+      "level": "easy",
+      "type": "audio",
+      "prompt": "Quel artiste interprète ce titre ?",
+      "visual": "908604612",
+      "source": "The Weeknd — Blinding Lights",
+      "options": [
+        "Drake",
+        "Post Malone",
+        "Bruno Mars",
+        "The Weeknd"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "music",
+      "level": "easy",
+      "type": "audio",
+      "prompt": "Quel artiste interprète ce titre ?",
+      "visual": "116348452",
+      "source": "The Beatles — Come Together",
+      "options": [
+        "The Rolling Stones",
+        "The Kinks",
+        "The Doors",
+        "The Beatles"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "music",
+      "level": "medium",
+      "type": "audio",
+      "prompt": "Quel artiste interprète ce titre ?",
+      "visual": "13791930",
+      "source": "Nirvana — Smells Like Teen Spirit",
+      "options": [
+        "Pearl Jam",
+        "Soundgarden",
+        "Nirvana",
+        "Alice in Chains"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "music",
+      "level": "medium",
+      "type": "audio",
+      "prompt": "Quel artiste interprète ce titre ?",
+      "visual": "1109731",
+      "source": "Eminem — Lose Yourself",
+      "options": [
+        "Dr. Dre",
+        "50 Cent",
+        "Eminem",
+        "Jay-Z"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "music",
+      "level": "medium",
+      "type": "audio",
+      "prompt": "Quel artiste interprète ce titre ?",
+      "visual": "1124841682",
+      "source": "Dua Lipa — Levitating",
+      "options": [
+        "Ariana Grande",
+        "Doja Cat",
+        "Dua Lipa",
+        "Rosalía"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "music",
+      "level": "medium",
+      "type": "audio",
+      "prompt": "Quel artiste interprète ce titre ?",
+      "visual": "3129926",
+      "source": "Édith Piaf — La Vie en rose",
+      "options": [
+        "Juliette Gréco",
+        "Édith Piaf",
+        "Barbara",
+        "Dalida"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "music",
+      "level": "medium",
+      "type": "audio",
+      "prompt": "Quel artiste interprète ce titre ?",
+      "visual": "3129407",
+      "source": "Gorillaz — Feel Good Inc.",
+      "options": [
+        "Blur",
+        "Massive Attack",
+        "Gorillaz",
+        "Portishead"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "music",
+      "level": "medium",
+      "type": "audio",
+      "prompt": "Quel artiste interprète ce titre ?",
+      "visual": "92720046",
+      "source": "AC/DC — Back In Black",
+      "options": [
+        "Metallica",
+        "AC/DC",
+        "Guns N' Roses",
+        "Motörhead"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "music",
+      "level": "hard",
+      "type": "audio",
+      "prompt": "Quel artiste interprète ce titre ?",
+      "visual": "2542703",
+      "source": "Bob Marley & The Wailers — Could You Be Loved",
+      "options": [
+        "Jimmy Cliff",
+        "Bob Marley & The Wailers",
+        "Toots and the Maytals",
+        "Peter Tosh"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "movies",
+      "level": "easy",
+      "type": "audio",
+      "prompt": "De quel film provient cette musique ?",
+      "visual": "897455",
+      "source": "Star Wars: A New Hope (1977) — Main Theme, John Williams",
+      "options": [
+        "Star Trek: The Motion Picture",
+        "Star Wars: A New Hope",
+        "Battlestar Galactica",
+        "Dune"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "movies",
+      "level": "easy",
+      "type": "audio",
+      "prompt": "De quel film provient cette musique ?",
+      "visual": "661779",
+      "source": "Harry Potter and the Sorcerer's Stone (2001) — Hedwig's Theme, John Williams",
+      "options": [
+        "Le Seigneur des anneaux",
+        "Harry Potter à l'école des sorciers",
+        "Les Chroniques de Narnia",
+        "La Boussole d'or"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "movies",
+      "level": "easy",
+      "type": "audio",
+      "prompt": "De quel film provient cette musique ?",
+      "visual": "24206451",
+      "source": "Pirates of the Caribbean (2003) — He's a Pirate, Klaus Badelt",
+      "options": [
+        "Pirates des Caraïbes",
+        "Master and Commander",
+        "L'Île des pirates",
+        "Waterworld"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "movies",
+      "level": "easy",
+      "type": "audio",
+      "prompt": "De quel film provient cette musique ?",
+      "visual": "14552280",
+      "source": "Titanic (1997) — My Heart Will Go On, Céline Dion",
+      "options": [
+        "Pearl Harbor",
+        "N'oublie jamais",
+        "Titanic",
+        "Moulin Rouge"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "movies",
+      "level": "easy",
+      "type": "audio",
+      "prompt": "De quel film provient cette musique ?",
+      "visual": "99127208",
+      "source": "Rocky (1976) — Gonna Fly Now, Bill Conti",
+      "options": [
+        "Rocky",
+        "Rambo",
+        "Top Gun",
+        "Karaté Kid"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "movies",
+      "level": "medium",
+      "type": "audio",
+      "prompt": "De quel film provient cette musique ?",
+      "visual": "2296192",
+      "source": "Jurassic Park (1993) — Main Theme, John Williams",
+      "options": [
+        "Jurassic Park",
+        "King Kong",
+        "Les Dents de la mer",
+        "Godzilla"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "movies",
+      "level": "medium",
+      "type": "audio",
+      "prompt": "De quel film provient cette musique ?",
+      "visual": "3040776",
+      "source": "The Godfather (1972) — The Godfather Waltz, Nino Rota",
+      "options": [
+        "Il était une fois en Amérique",
+        "Les Affranchis",
+        "Le Parrain",
+        "Scarface"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "movies",
+      "level": "medium",
+      "type": "audio",
+      "prompt": "De quel film provient cette musique ?",
+      "visual": "876476",
+      "source": "Mission: Impossible (1996) — Main Theme, Lalo Schifrin",
+      "options": [
+        "Goldfinger",
+        "La Mémoire dans la peau",
+        "Ocean's Eleven",
+        "Mission: Impossible"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "movies",
+      "level": "medium",
+      "type": "audio",
+      "prompt": "De quel film provient cette musique ?",
+      "visual": "3089012",
+      "source": "The Good, the Bad and the Ugly (1966) — Main Theme, Ennio Morricone",
+      "options": [
+        "Il était une fois dans l'Ouest",
+        "Pour une poignée de dollars",
+        "Le Bon, la Brute et le Truand",
+        "Django Unchained"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "movies",
+      "level": "medium",
+      "type": "audio",
+      "prompt": "De quel film provient cette musique ?",
+      "visual": "1412033732",
+      "source": "Amélie (2001) — Comptine d'un autre été, Yann Tiersen",
+      "options": [
+        "Intouchables",
+        "Le Fabuleux Destin d'Amélie Poulain",
+        "Chocolat",
+        "Minuit à Paris"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "movies",
+      "level": "medium",
+      "type": "audio",
+      "prompt": "De quel film provient cette musique ?",
+      "visual": "3148811",
+      "source": "Pulp Fiction (1994) — Misirlou, Dick Dale",
+      "options": [
+        "Pulp Fiction",
+        "Kill Bill",
+        "Reservoir Dogs",
+        "Jackie Brown"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "movies",
+      "level": "medium",
+      "type": "audio",
+      "prompt": "De quel film provient cette musique ?",
+      "visual": "1137370842",
+      "source": "Interstellar (2014) — Cornfield Chase, Hans Zimmer",
+      "options": [
+        "Gravity",
+        "Interstellar",
+        "Premier Contact",
+        "Seul sur Mars"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "movies",
+      "level": "hard",
+      "type": "audio",
+      "prompt": "De quel film provient cette musique ?",
+      "visual": "6524423",
+      "source": "Inception (2010) — Time, Hans Zimmer",
+      "options": [
+        "Interstellar",
+        "The Dark Knight",
+        "Inception",
+        "Blade Runner 2049"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "movies",
+      "level": "hard",
+      "type": "audio",
+      "prompt": "De quel film provient cette musique ?",
+      "visual": "41319291",
+      "source": "Chariots of Fire (1981) — Main Theme, Vangelis",
+      "options": [
+        "Les Chariots de feu",
+        "Blade Runner",
+        "Amadeus",
+        "L'Étoffe des héros"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "geography",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle est la capitale de l'Allemagne ?",
+      "options": [
+        "Munich",
+        "Berlin",
+        "Hambourg",
+        "Francfort"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle est la capitale de l'Espagne ?",
+      "options": [
+        "Barcelone",
+        "Séville",
+        "Madrid",
+        "Valence"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "geography",
+      "level": "easy",
+      "type": "flag",
+      "prompt": "Quel pays est représenté par ce drapeau ?",
+      "visual": "🇮🇹",
+      "options": [
+        "Italie",
+        "Irlande",
+        "Mexique",
+        "Hongrie"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "geography",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel est le plus grand continent du monde ?",
+      "options": [
+        "L'Afrique",
+        "L'Asie",
+        "L'Amérique",
+        "L'Europe"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle est la capitale du Japon ?",
+      "options": [
+        "Kyoto",
+        "Osaka",
+        "Tokyo",
+        "Nagoya"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "geography",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel est le plus haut sommet du monde ?",
+      "options": [
+        "Le K2",
+        "L'Everest",
+        "Le Mont Blanc",
+        "Le Kilimandjaro"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle ville italienne est célèbre pour ses canaux ?",
+      "options": [
+        "Rome",
+        "Florence",
+        "Venise",
+        "Naples"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "geography",
+      "level": "easy",
+      "type": "truefalse",
+      "prompt": "L'Himalaya se trouve en Asie.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "geography",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel est le pays le plus peuplé du monde ?",
+      "options": [
+        "La Chine",
+        "L'Inde",
+        "Les États-Unis",
+        "L'Indonésie"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle est la capitale de l'Inde ?",
+      "options": [
+        "Mumbai",
+        "New Delhi",
+        "Kolkata",
+        "Bangalore"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel est le plus grand pays du monde par la superficie ?",
+      "options": [
+        "Le Canada",
+        "La Chine",
+        "La Russie",
+        "Les États-Unis"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "geography",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle est la capitale de la Turquie ?",
+      "options": [
+        "Istanbul",
+        "Izmir",
+        "Ankara",
+        "Antalya"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "geography",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel est le plus grand pays d'Afrique par la superficie ?",
+      "options": [
+        "Le Nigeria",
+        "L'Algérie",
+        "La Libye",
+        "Le Soudan"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quels deux océans relie le canal de Panama ?",
+      "options": [
+        "Atlantique et Indien",
+        "Atlantique et Pacifique",
+        "Pacifique et Indien",
+        "Arctique et Atlantique"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Dans quelle ville se trouve le Kremlin ?",
+      "options": [
+        "Saint-Pétersbourg",
+        "Kiev",
+        "Minsk",
+        "Moscou"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "geography",
+      "level": "medium",
+      "type": "flag",
+      "prompt": "Quel pays est représenté par ce drapeau ?",
+      "visual": "🇬🇷",
+      "options": [
+        "Israël",
+        "Uruguay",
+        "Finlande",
+        "Grèce"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "geography",
+      "level": "medium",
+      "type": "truefalse",
+      "prompt": "Le Nil est le plus long fleuve d'Afrique.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "geography",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle est la capitale de la Côte d'Ivoire ?",
+      "options": [
+        "Abidjan",
+        "Yamoussoukro",
+        "Bouaké",
+        "San-Pédro"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle est la capitale de la Suisse ?",
+      "options": [
+        "Zurich",
+        "Genève",
+        "Berne",
+        "Lausanne"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "geography",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel pays d'Afrique n'a jamais été colonisé (à part une brève occupation) ?",
+      "options": [
+        "L'Éthiopie",
+        "Le Kenya",
+        "Le Ghana",
+        "Le Sénégal"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "geography",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Dans quel pays se trouve le Kilimandjaro ?",
+      "options": [
+        "Le Kenya",
+        "La Tanzanie",
+        "L'Ouganda",
+        "L'Éthiopie"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "hard",
+      "type": "truefalse",
+      "prompt": "L'Antarctique est considéré comme un désert.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "geography",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle est la capitale de l'Islande ?",
+      "options": [
+        "Akureyri",
+        "Reykjavik",
+        "Keflavík",
+        "Höfn"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Dans quelle mer le Danube se jette-t-il ?",
+      "options": [
+        "La mer Baltique",
+        "La mer Noire",
+        "La mer Caspienne",
+        "La mer Égée"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle est la capitale de l'Équateur ?",
+      "options": [
+        "Guayaquil",
+        "Cuenca",
+        "Quito",
+        "Manta"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "geography",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel est le plus petit État d'Afrique ?",
+      "options": [
+        "Les Seychelles",
+        "Le Gabon",
+        "Le Bénin",
+        "La Gambie"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "science",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Combien de planètes compte le système solaire ?",
+      "options": [
+        "7",
+        "8",
+        "9",
+        "10"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "science",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle est la planète la plus proche du Soleil ?",
+      "options": [
+        "Vénus",
+        "Mars",
+        "Mercure",
+        "La Terre"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "science",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel organe sert à respirer ?",
+      "options": [
+        "Le cœur",
+        "Les poumons",
+        "Le foie",
+        "L'estomac"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "science",
+      "level": "easy",
+      "type": "truefalse",
+      "prompt": "L'eau bout à 100 °C au niveau de la mer.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "science",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle galaxie abrite notre système solaire ?",
+      "options": [
+        "Andromède",
+        "La Voie lactée",
+        "Triangle",
+        "Sombrero"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "science",
+      "level": "easy",
+      "type": "emoji",
+      "prompt": "Quel phénomène lumineux se voit surtout près des pôles ?",
+      "visual": "🌌",
+      "options": [
+        "Un halo solaire",
+        "Une aurore boréale",
+        "Un arc-en-ciel nocturne",
+        "Une pluie de météores"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "science",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle est l'unité de mesure de la force ?",
+      "options": [
+        "Le joule",
+        "Le watt",
+        "Le newton",
+        "Le pascal"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "science",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle est la formule chimique du sel de table ?",
+      "options": [
+        "NaCl",
+        "KCl",
+        "CaCO₃",
+        "NaOH"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "science",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle scientifique a découvert le polonium et le radium ?",
+      "options": [
+        "Marie Curie",
+        "Lise Meitner",
+        "Ada Lovelace",
+        "Rosalind Franklin"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "science",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Combien de temps met la lumière du Soleil à atteindre la Terre ?",
+      "options": [
+        "Environ 8 minutes",
+        "Environ 8 secondes",
+        "Environ 8 heures",
+        "Environ 1 seconde"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "science",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel est le pH de l'eau pure ?",
+      "options": [
+        "0",
+        "7",
+        "10",
+        "14"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "science",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle est la planète la plus chaude du système solaire ?",
+      "options": [
+        "Mercure",
+        "Vénus",
+        "Mars",
+        "Jupiter"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "science",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Combien de groupes sanguins compte le système ABO ?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "8"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "science",
+      "level": "medium",
+      "type": "truefalse",
+      "prompt": "Les diamants sont constitués de carbone.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "science",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel est l'os le plus petit du corps humain ?",
+      "options": [
+        "L'étrier",
+        "La clavicule",
+        "Le radius",
+        "Le scaphoïde"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "science",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel élément chimique a le numéro atomique 1 ?",
+      "options": [
+        "L'hélium",
+        "L'hydrogène",
+        "Le lithium",
+        "Le carbone"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "science",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle est l'unité SI de la température ?",
+      "options": [
+        "Le degré Celsius",
+        "Le kelvin",
+        "Le fahrenheit",
+        "Le joule"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "science",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel scientifique a proposé le modèle planétaire de l'atome en 1913 ?",
+      "options": [
+        "Rutherford",
+        "Bohr",
+        "Thomson",
+        "Heisenberg"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "science",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle particule du noyau atomique ne porte aucune charge ?",
+      "options": [
+        "Le proton",
+        "Le neutron",
+        "L'électron",
+        "Le positron"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "science",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle est la fréquence de référence du la d'accordage en musique ?",
+      "options": [
+        "220 Hz",
+        "440 Hz",
+        "880 Hz",
+        "432 kHz"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "science",
+      "level": "hard",
+      "type": "truefalse",
+      "prompt": "La vitamine C est aussi appelée acide ascorbique.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "history",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Qui a atteint l'Amérique en 1492 ?",
+      "options": [
+        "Christophe Colomb",
+        "Magellan",
+        "Vasco de Gama",
+        "Jacques Cartier"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "history",
+      "level": "easy",
+      "type": "text",
+      "prompt": "En quelle année a commencé la Révolution française ?",
+      "options": [
+        "1776",
+        "1789",
+        "1792",
+        "1804"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "history",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel pays a inventé les Jeux olympiques antiques ?",
+      "options": [
+        "La Grèce",
+        "Rome",
+        "L'Égypte",
+        "La Perse"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "history",
+      "level": "easy",
+      "type": "truefalse",
+      "prompt": "Jeanne d'Arc a vécu au XVe siècle.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "history",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel empereur français a été couronné en 1804 ?",
+      "options": [
+        "Charlemagne",
+        "Napoléon Ier",
+        "Louis-Napoléon",
+        "Charles Quint"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "history",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle grande victoire Napoléon a-t-il remportée en 1805 ?",
+      "options": [
+        "Iéna",
+        "Austerlitz",
+        "Wagram",
+        "Borodino"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "history",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel roi d'Angleterre a eu six épouses ?",
+      "options": [
+        "Henri VII",
+        "Henri VIII",
+        "Édouard VI",
+        "Charles II"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "history",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui dirigeait l'URSS pendant la crise des missiles de Cuba ?",
+      "options": [
+        "Staline",
+        "Khrouchtchev",
+        "Brejnev",
+        "Andropov"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "history",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel peuple a fondé la ville de Rome selon la légende ?",
+      "options": [
+        "Les Étrusques",
+        "Les Latins",
+        "Les Gaulois",
+        "Les Grecs"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "history",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel navigateur a dirigé la première circumnavigation (achevée en 1522) ?",
+      "options": [
+        "Christophe Colomb",
+        "Fernand de Magellan",
+        "Francis Drake",
+        "Vasco de Gama"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "history",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel événement a marqué le début de la Révolution russe ?",
+      "options": [
+        "La prise du Palais d'Hiver",
+        "Le dimanche sanglant (1905)",
+        "L'abdication du tsar",
+        "L'assassinat de Raspoutine"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "history",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel général carthaginois a traversé les Alpes avec des éléphants ?",
+      "options": [
+        "Hannibal Barca",
+        "Hasdrubal",
+        "Scipion",
+        "Mithridate"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "history",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Qui fut le premier empereur de la Chine unifiée ?",
+      "options": [
+        "Han Wudi",
+        "Qin Shi Huang",
+        "Kublai Khan",
+        "Sun Yat-sen"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "history",
+      "level": "hard",
+      "type": "text",
+      "prompt": "En quelle année a été signé l'édit de Nantes ?",
+      "options": [
+        "1548",
+        "1598",
+        "1618",
+        "1635"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "history",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle dynastie a régné sur la France de 987 à 1328 ?",
+      "options": [
+        "Les Mérovingiens",
+        "Les Carolingiens",
+        "Les Capétiens",
+        "Les Bourbons"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "history",
+      "level": "hard",
+      "type": "truefalse",
+      "prompt": "L'édit de Nantes accordait la liberté de culte aux protestants.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "history",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel explorateur portugais a atteint le cap de Bonne-Espérance en 1488 ?",
+      "options": [
+        "Bartolomeu Dias",
+        "Vasco de Gama",
+        "Pedro Álvares Cabral",
+        "Fernand de Magellan"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "movies",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel acteur joue Iron Man dans les films Marvel ?",
+      "options": [
+        "Chris Evans",
+        "Robert Downey Jr.",
+        "Chris Hemsworth",
+        "Mark Ruffalo"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "movies",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel super-héros brandit un marteau nommé Mjölnir ?",
+      "options": [
+        "Superman",
+        "Thor",
+        "Hulk",
+        "Loki"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "movies",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Dans La Reine des neiges, comment s'appelle la sœur d'Elsa ?",
+      "options": [
+        "Anna",
+        "Olaf",
+        "Kristoff",
+        "Ariel"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "movies",
+      "level": "easy",
+      "type": "truefalse",
+      "prompt": "Le Roi lion est un film d'animation Disney.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "movies",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel film suit un lion nommé Simba ?",
+      "options": [
+        "Madagascar",
+        "Le Roi lion",
+        "Kirikou",
+        "Le Livre de la jungle"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "movies",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel film d'animation japonais met en scène une fillette nommée Chihiro ?",
+      "options": [
+        "Mon voisin Totoro",
+        "Le Voyage de Chihiro",
+        "Ponyo",
+        "Princesse Mononoké"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "movies",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui a réalisé 'Le Fabuleux Destin d'Amélie Poulain' ?",
+      "options": [
+        "Cédric Klapisch",
+        "Jean-Pierre Jeunet",
+        "Luc Besson",
+        "François Ozon"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "movies",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Dans quel film culte entend-on 'I'll be back' ?",
+      "options": [
+        "RoboCop",
+        "Terminator",
+        "Predator",
+        "Die Hard"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "movies",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel film français de 1995 suit trois amis dans une banlieue parisienne ?",
+      "options": [
+        "La Haine",
+        "Les Bronzés",
+        "Taxi",
+        "Le Fabuleux Destin d'Amélie Poulain"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "movies",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel studio japonais a produit 'Le Voyage de Chihiro' ?",
+      "options": [
+        "Toei Animation",
+        "Studio Ghibli",
+        "Madhouse",
+        "Kyoto Animation"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "movies",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui a réalisé 'Les Bronzés' (1978) ?",
+      "options": [
+        "Patrice Leconte",
+        "Josiane Balasko",
+        "Gérard Jugnot",
+        "Christian Clavier"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "movies",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Qui a réalisé 'Metropolis' (1927) ?",
+      "options": [
+        "Fritz Lang",
+        "Georg Wilhelm Pabst",
+        "Friedrich Murnau",
+        "Robert Wiene"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "movies",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel film de Stanley Kubrick de 1971 adapte le roman d'Anthony Burgess ?",
+      "options": [
+        "Orange mécanique",
+        "2001 : L'Odyssée de l'espace",
+        "Shining",
+        "Barry Lyndon"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "movies",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel film a remporté la Palme d'or au Festival de Cannes 2019 ?",
+      "options": [
+        "Parasite",
+        "Dolor y Gloria",
+        "Portrait de la jeune fille en feu",
+        "Le Traître"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "movies",
+      "level": "hard",
+      "type": "text",
+      "prompt": "En quelle année est sorti le premier film Star Wars ?",
+      "options": [
+        "1975",
+        "1976",
+        "1977",
+        "1979"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "music",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel instrument se joue avec des baguettes ?",
+      "options": [
+        "La guitare",
+        "La batterie",
+        "Le piano",
+        "La trompette"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "music",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Qui chante 'Formidable' et 'Papaoutai' ?",
+      "options": [
+        "Angèle",
+        "Stromae",
+        "Maître Gims",
+        "Orelsan"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "music",
+      "level": "easy",
+      "type": "emoji",
+      "prompt": "Quel instrument à vent est représenté ?",
+      "visual": "🎺",
+      "options": [
+        "Le tuba",
+        "La trompette",
+        "Le trombone",
+        "Le cor"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "music",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel instrument à cordes se joue avec un archet ?",
+      "options": [
+        "La guitare",
+        "Le violon",
+        "La harpe",
+        "La mandoline"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "music",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel groupe a sorti 'Hotel California' ?",
+      "options": [
+        "Fleetwood Mac",
+        "Eagles",
+        "Lynyrd Skynyrd",
+        "The Doobie Brothers"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "music",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui a composé le ballet 'Le Lac des cygnes' ?",
+      "options": [
+        "Tchaïkovski",
+        "Stravinski",
+        "Prokofiev",
+        "Ravel"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "music",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle chanson des Beatles est l'une des plus reprises de l'histoire ?",
+      "options": [
+        "Let It Be",
+        "Yesterday",
+        "Hey Jude",
+        "Come Together"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "music",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle chanteuse britannique a sorti 'Rolling in the Deep' ?",
+      "options": [
+        "Adele",
+        "Amy Winehouse",
+        "Duffy",
+        "Sam Smith"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "music",
+      "level": "medium",
+      "type": "truefalse",
+      "prompt": "La gamme de do majeur ne comporte ni dièse ni bémol.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "music",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel appareil bat la mesure pour les musiciens ?",
+      "options": [
+        "Un diapason",
+        "Un métronome",
+        "Un accordeur",
+        "Un pupitre"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "music",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Combien de sonates pour piano Beethoven a-t-il composées ?",
+      "options": [
+        "27",
+        "29",
+        "32",
+        "36"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "music",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Qui a composé 'Le Sacre du printemps' ?",
+      "options": [
+        "Stravinski",
+        "Debussy",
+        "Ravel",
+        "Bartók"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "music",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel groupe britannique a sorti l'album 'OK Computer' en 1997 ?",
+      "options": [
+        "Oasis",
+        "Radiohead",
+        "Blur",
+        "The Verve"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "music",
+      "level": "hard",
+      "type": "truefalse",
+      "prompt": "Une octave sépare deux notes dont la fréquence de l'une est le double de l'autre.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "music",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel instrument est le principal du 'biniou kozh' breton ?",
+      "options": [
+        "Une cornemuse",
+        "Un hautbois",
+        "Une bombarde",
+        "Une flûte"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "sports",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Dans quel sport marque-t-on un 'touchdown' ?",
+      "options": [
+        "Le rugby",
+        "Le football américain",
+        "Le basket",
+        "Le baseball"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "sports",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Combien de joueurs par équipe sur le terrain au basket ?",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "sports",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel pays a inventé le judo ?",
+      "options": [
+        "La Chine",
+        "Le Japon",
+        "La Corée",
+        "La Thaïlande"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "sports",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle couleur porte le leader du classement général du Tour de France ?",
+      "options": [
+        "Verte",
+        "Blanche",
+        "Jaune",
+        "Rouge"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "sports",
+      "level": "easy",
+      "type": "truefalse",
+      "prompt": "Au football, un carton rouge entraîne une expulsion.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "sports",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel pays a remporté la Coupe du monde de football 2022 ?",
+      "options": [
+        "La France",
+        "Le Brésil",
+        "L'Argentine",
+        "La Croatie"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "sports",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel club anglais de Premier League joue à Anfield ?",
+      "options": [
+        "Manchester United",
+        "Liverpool",
+        "Everton",
+        "Chelsea"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "sports",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel joueur de tennis détient le record de titres en Grand Chelem chez les hommes ?",
+      "options": [
+        "Roger Federer",
+        "Rafael Nadal",
+        "Novak Djokovic",
+        "Pete Sampras"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "sports",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel sprinteur jamaïcain détient le record du monde du 100 m ?",
+      "options": [
+        "Yohan Blake",
+        "Usain Bolt",
+        "Asafa Powell",
+        "Tyson Gay"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "sports",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Combien de temps dure un match de rugby à XV hors prolongations ?",
+      "options": [
+        "60 minutes",
+        "70 minutes",
+        "80 minutes",
+        "90 minutes"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "sports",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle nation a remporté le plus de Coupes du monde de football ?",
+      "options": [
+        "L'Allemagne",
+        "L'Italie",
+        "Le Brésil",
+        "L'Argentine"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "sports",
+      "level": "hard",
+      "type": "text",
+      "prompt": "En quelle année le judo est-il devenu sport olympique ?",
+      "options": [
+        "1956",
+        "1964",
+        "1972",
+        "1980"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "sports",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Combien de médailles d'or Michael Phelps a-t-il remportées aux Jeux olympiques ?",
+      "options": [
+        "18",
+        "20",
+        "23",
+        "26"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "sports",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel pilote détient le record de victoires en Grand Prix de Formule 1 ?",
+      "options": [
+        "Michael Schumacher",
+        "Lewis Hamilton",
+        "Ayrton Senna",
+        "Max Verstappen"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "sports",
+      "level": "hard",
+      "type": "truefalse",
+      "prompt": "Le water-polo figure au programme olympique depuis 1900.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "food",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Avec quel fruit fait-on le cidre ?",
+      "options": [
+        "La poire",
+        "La pomme",
+        "La cerise",
+        "Le raisin"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "food",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel aliment est fabriqué à partir de lait caillé ?",
+      "options": [
+        "Le fromage",
+        "Le beurre",
+        "La crème",
+        "Le yaourt seulement"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "food",
+      "level": "easy",
+      "type": "truefalse",
+      "prompt": "Le guacamole est une préparation d'origine mexicaine.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "food",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle boisson est traditionnellement servie au petit-déjeuner anglais ?",
+      "options": [
+        "Le café",
+        "Le thé",
+        "Le lait",
+        "Le jus d'orange"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "food",
+      "level": "easy",
+      "type": "emoji",
+      "prompt": "Quel légume est représenté ?",
+      "visual": "🥕",
+      "options": [
+        "La carotte",
+        "La courgette",
+        "Le panais",
+        "La patate douce"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "food",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle ville d'Italie est considérée comme la patrie de la pizza ?",
+      "options": [
+        "Rome",
+        "Naples",
+        "Milan",
+        "Palerme"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "food",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle herbe aromatique est la base du pesto génois ?",
+      "options": [
+        "Le persil",
+        "Le basilic",
+        "La sauge",
+        "Le thym"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "food",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel pays est le premier producteur mondial de café ?",
+      "options": [
+        "La Colombie",
+        "Le Vietnam",
+        "Le Brésil",
+        "L'Éthiopie"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "food",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle boisson est brassée à partir d'orge et de houblon ?",
+      "options": [
+        "Le vin",
+        "La bière",
+        "Le cidre",
+        "Le saké"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "food",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle épice donne sa couleur jaune au curry ?",
+      "options": [
+        "Le curcuma",
+        "Le paprika",
+        "Le cumin",
+        "Le gingembre"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "food",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle herbe caractérise la sauce béarnaise ?",
+      "options": [
+        "L'estragon",
+        "La ciboulette",
+        "Le cerfeuil",
+        "L'aneth"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "food",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Le massepain (marzipan) est principalement composé de… ?",
+      "options": [
+        "Noisettes",
+        "Amandes",
+        "Pistaches",
+        "Cacahuètes"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "food",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Combien de temps d'affinage minimum pour un véritable parmesan (Parmigiano-Reggiano) ?",
+      "options": [
+        "6 mois",
+        "12 mois",
+        "24 mois",
+        "36 mois"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "food",
+      "level": "hard",
+      "type": "text",
+      "prompt": "De quel animal provient le jambon ibérique ?",
+      "options": [
+        "Le porc noir ibérique",
+        "Le porc blanc classique",
+        "Le sanglier",
+        "Le porc de Bayonne"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "food",
+      "level": "hard",
+      "type": "truefalse",
+      "prompt": "Le saké est traditionnellement brassé à partir de riz.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "animals",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel animal noir et blanc mange principalement du bambou ?",
+      "options": [
+        "Le guépard",
+        "Le panda géant",
+        "Le koala",
+        "Le lémurien"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "animals",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel animal a une trompe ?",
+      "options": [
+        "Le rhinocéros",
+        "L'éléphant",
+        "L'hippopotame",
+        "La girafe"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "animals",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Comment s'appelle le petit du chat ?",
+      "options": [
+        "Le chaton",
+        "Le chiot",
+        "Le louveteau",
+        "Le poussin"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "animals",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel animal est connu pour changer de couleur ?",
+      "options": [
+        "Le caméléon",
+        "Le lézard",
+        "La salamandre",
+        "L'iguane"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "animals",
+      "level": "easy",
+      "type": "truefalse",
+      "prompt": "Les grenouilles sont des amphibiens.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "animals",
+      "level": "easy",
+      "type": "emoji",
+      "prompt": "Quel animal est représenté ?",
+      "visual": "🐧",
+      "options": [
+        "Le canard",
+        "Le manchot",
+        "Le pingouin",
+        "L'autruche"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "animals",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel est le mammifère terrestre le plus rapide ?",
+      "options": [
+        "Le lion",
+        "Le guépard",
+        "L'antilope",
+        "Le lévrier"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "animals",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle est la plus grande espèce de requin ?",
+      "options": [
+        "Le requin blanc",
+        "Le requin-baleine",
+        "Le requin-tigre",
+        "Le requin marteau"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "animals",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Comment appelle-t-on le bébé kangourou ?",
+      "options": [
+        "Un cub",
+        "Un joey",
+        "Un poussin",
+        "Un levraut"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "animals",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel est le plus grand oiseau du monde ?",
+      "options": [
+        "L'albatros",
+        "L'autruche",
+        "Le condor",
+        "L'émeu"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "animals",
+      "level": "medium",
+      "type": "truefalse",
+      "prompt": "Les dauphins dorment avec un seul hémisphère du cerveau à la fois.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "animals",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Combien d'espèces de manchots existe-t-il environ ?",
+      "options": [
+        "Environ 10",
+        "Environ 18",
+        "Environ 25",
+        "Environ 30"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "animals",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle est la plus grande tortue marine ?",
+      "options": [
+        "La tortue verte",
+        "La tortue luth",
+        "La tortue imbriquée",
+        "La tortue caouanne"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "animals",
+      "level": "hard",
+      "type": "truefalse",
+      "prompt": "Les orques appartiennent à la famille des delphinidés.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "animals",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel mammifère terrestre a la plus longue gestation ?",
+      "options": [
+        "La girafe",
+        "L'éléphante",
+        "La baleine grise",
+        "L'hippopotame"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "animals",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel invertébré possède le plus grand œil du règne animal ?",
+      "options": [
+        "Le calmar géant",
+        "La limace de mer",
+        "Le poulpe",
+        "Le crabe araignée"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "arts",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Qui a écrit 'Les Misérables' ?",
+      "options": [
+        "Émile Zola",
+        "Victor Hugo",
+        "Gustave Flaubert",
+        "Honoré de Balzac"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "arts",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Qui a peint 'La Nuit étoilée' ?",
+      "options": [
+        "Claude Monet",
+        "Vincent van Gogh",
+        "Paul Cézanne",
+        "Auguste Renoir"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "arts",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Qui a écrit 'Le Petit Prince' ?",
+      "options": [
+        "Antoine de Saint-Exupéry",
+        "Marcel Pagnol",
+        "Jules Verne",
+        "Alexandre Dumas"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "arts",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Dans quel musée parisien se trouve la Joconde ?",
+      "options": [
+        "Le musée d'Orsay",
+        "Le Louvre",
+        "Le Centre Pompidou",
+        "Le musée Rodin"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "arts",
+      "level": "easy",
+      "type": "truefalse",
+      "prompt": "Molière était un dramaturge français.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "arts",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Qui a écrit 'Roméo et Juliette' ?",
+      "options": [
+        "Molière",
+        "William Shakespeare",
+        "Victor Hugo",
+        "Jean Racine"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "arts",
+      "level": "easy",
+      "type": "emoji",
+      "prompt": "Quel instrument de l'orchestre est représenté ?",
+      "visual": "🎻",
+      "options": [
+        "L'alto",
+        "Le violon",
+        "Le violoncelle",
+        "La contrebasse"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "arts",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui a écrit 'L'Étranger' ?",
+      "options": [
+        "Jean-Paul Sartre",
+        "Albert Camus",
+        "André Gide",
+        "Antoine de Saint-Exupéry"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "arts",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui a peint 'Le Cri' ?",
+      "options": [
+        "Edvard Munch",
+        "Gustav Klimt",
+        "Egon Schiele",
+        "Franz Marc"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "arts",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui a écrit 'À la recherche du temps perdu' ?",
+      "options": [
+        "Marcel Proust",
+        "André Gide",
+        "Julien Gracq",
+        "Louis-Ferdinand Céline"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "arts",
+      "level": "medium",
+      "type": "text",
+      "prompt": "À quel mouvement artistique appartenait Salvador Dalí ?",
+      "options": [
+        "Le cubisme",
+        "Le surréalisme",
+        "Le futurisme",
+        "L'impressionnisme"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "arts",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui a écrit 'Cent ans de solitude' ?",
+      "options": [
+        "Mario Vargas Llosa",
+        "Gabriel García Márquez",
+        "Jorge Luis Borges",
+        "Julio Cortázar"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "arts",
+      "level": "medium",
+      "type": "truefalse",
+      "prompt": "Baudelaire a écrit 'Les Fleurs du mal'.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "arts",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui a écrit 'Le Comte de Monte-Cristo' ?",
+      "options": [
+        "Victor Hugo",
+        "Alexandre Dumas",
+        "Jules Verne",
+        "Stendhal"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "arts",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Qui a écrit 'Le Rouge et le Noir' ?",
+      "options": [
+        "Balzac",
+        "Stendhal",
+        "Flaubert",
+        "Zola"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "arts",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Qui a peint 'Les Ménines' ?",
+      "options": [
+        "Le Greco",
+        "Diego Vélasquez",
+        "Goya",
+        "Murillo"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "arts",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Qui a sculpté le 'David' de marbre exposé à Florence (1504) ?",
+      "options": [
+        "Donatello",
+        "Michel-Ange",
+        "Bernin",
+        "Rodin"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "arts",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel architecte a conçu la Sagrada Família de Barcelone ?",
+      "options": [
+        "Antoni Gaudí",
+        "Josep Puig i Cadafalch",
+        "Lluís Domènech i Montaner",
+        "Le Corbusier"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "arts",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Qui a écrit le roman 'Ulysse' (1922) ?",
+      "options": [
+        "James Joyce",
+        "Virginia Woolf",
+        "D.H. Lawrence",
+        "Marcel Proust"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "arts",
+      "level": "hard",
+      "type": "truefalse",
+      "prompt": "Victor Hugo a vécu en exil à Jersey puis à Guernesey.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "arts",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel peintre flamand a réalisé 'Le Jardin des délices' ?",
+      "options": [
+        "Pieter Brueghel l'Ancien",
+        "Jérôme Bosch",
+        "Rubens",
+        "Jan van Eyck"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "arts",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Qui a écrit 'Bel-Ami' ?",
+      "options": [
+        "Émile Zola",
+        "Guy de Maupassant",
+        "Alphonse Daudet",
+        "Joris-Karl Huysmans"
+      ],
+      "answer": 1
+    }
   ]
 }

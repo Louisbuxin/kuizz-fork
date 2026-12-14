@@ -3,7 +3,7 @@ import PlayerPad from "../components/PlayerPad.jsx";
 
 export default function Page() {
   return (
-    <Suspense fallback={<main><p>Loading…</p></main>}>
+    <Suspense fallback={<main><p>Chargement…</p></main>}>
       <PlayerPad />
     </Suspense>
   );

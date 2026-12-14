@@ -33,7 +33,7 @@ function QuestionCard({ q, themeName, picked, revealed, onPick }) {
       {revealed && q.source && <p className="notice">🎵 {q.source}</p>}
       {revealed && (
         <p className="notice">
-          {picked === undefined ? "Answer" : picked === q.answer ? "✅ Correct" : "❌ Wrong"} — <b>{q.options[q.answer]}</b>
+          {picked === undefined ? "Réponse" : picked === q.answer ? "✅ Correct" : "❌ Faux"} — <b>{q.options[q.answer]}</b>
         </p>
       )}
     </div>
@@ -46,6 +46,7 @@ export default function Gallery() {
   const [error, setError] = useState("");
   const [type, setType] = useState("all");
   const [theme, setTheme] = useState("all");
+  const [level, setLevel] = useState("all");
   const [revealAll, setRevealAll] = useState(false);
   const [picked, setPicked] = useState({});
 
@@ -60,7 +61,7 @@ export default function Gallery() {
       setError("");
       setData(d);
     } catch {
-      setError("Could not load the gallery");
+      setError("Impossible de charger la galerie");
     }
   };
 
@@ -71,9 +72,12 @@ export default function Gallery() {
   const filtered = useMemo(() => {
     if (!data) return [];
     return data.questions.filter(
-      (q) => (type === "all" || q.type === type) && (theme === "all" || q.theme === theme)
+      (q) =>
+        (type === "all" || q.type === type) &&
+        (theme === "all" || q.theme === theme) &&
+        (level === "all" || q.level === level)
     );
-  }, [data, type, theme]);
+  }, [data, type, theme, level]);
 
   const groups = useMemo(() => {
     if (!data) return [];
@@ -83,11 +87,11 @@ export default function Gallery() {
   const themeName = (id) => data?.themes.find((t) => t.id === id)?.name ?? id;
 
   if (!data) {
-    if (!needsAuth) return <main><p className="tagline">{error || "Loading gallery…"}</p></main>;
+    if (!needsAuth) return <main><p className="tagline">{error || "Chargement de la galerie…"}</p></main>;
     return (
       <main>
-        <h1>🧪 Question gallery</h1>
-        <p className="tagline">The gallery shows the answer key, so it needs a signed-in account.</p>
+        <h1>🧪 Galerie des questions</h1>
+        <p className="tagline">La galerie affiche les bonnes réponses, elle nécessite donc un compte connecté.</p>
         <div style={{ maxWidth: 460 }}>
           <AuthCard onAuth={() => load()} />
         </div>
@@ -97,16 +101,16 @@ export default function Gallery() {
 
   return (
     <main>
-      <h1>🧪 Question gallery</h1>
+      <h1>🧪 Galerie des questions</h1>
       <p className="tagline">
-        {data.questions.length} questions · {data.types.length} types · {data.themes.length} themes, rendered with the same
-        components as the game. Click an option to test the reveal.
+        {data.questions.length} questions · {data.types.length} types · {data.themes.length} thèmes · 3 niveaux, affichés avec les mêmes
+        composants que le jeu. Clique sur une option pour tester la révélation.
       </p>
 
       <div className="card">
         <div className="chips">
           <button className={`chip ${type === "all" ? "picked" : ""}`} onClick={() => setType("all")}>
-            All types · {data.questions.length}
+            Tous les types · {data.questions.length}
           </button>
           {data.types.map((t) => (
             <button key={t.id} className={`chip ${type === t.id ? "picked" : ""}`} onClick={() => setType(t.id)}>
@@ -116,13 +120,19 @@ export default function Gallery() {
         </div>
         <div className="row">
           <select value={theme} onChange={(e) => setTheme(e.target.value)}>
-            <option value="all">All themes</option>
+            <option value="all">Tous les thèmes</option>
             {data.themes.map((t) => (
               <option key={t.id} value={t.id}>{t.icon} {t.name}</option>
             ))}
           </select>
-          <button className={`chip ${revealAll ? "picked" : ""}`} onClick={() => setRevealAll(!revealAll)}>
-            {revealAll ? "Hide answers" : "Reveal all answers"}
+                    <select value={level} onChange={(e) => setLevel(e.target.value)}>
+            <option value="all">Tous les niveaux</option>
+            {data.levels.map((l) => (
+              <option key={l.id} value={l.id}>{l.label} · {l.count}</option>
+            ))}
+          </select>
+<button className={`chip ${revealAll ? "picked" : ""}`} onClick={() => setRevealAll(!revealAll)}>
+            {revealAll ? "Masquer les réponses" : "Révéler toutes les réponses"}
           </button>
           <button
             className="chip"
@@ -131,7 +141,7 @@ export default function Gallery() {
               setRevealAll(false);
             }}
           >
-            Reset picks
+            Réinitialiser
           </button>
         </div>
       </div>
@@ -142,7 +152,7 @@ export default function Gallery() {
           {g.questions.length === 0 && (
             <div className="card">
               <p className="tagline">
-                {theme === "all" ? "No question of this type in the bank yet." : "No question for this theme and type."}
+                {theme === "all" || level === "all" ? "Aucune question de ce type dans la banque pour l'instant." : "Aucune question pour ce thème, type et niveau."}
               </p>
             </div>
           )}
@@ -162,8 +172,8 @@ export default function Gallery() {
       ))}
 
       <p className="tagline" style={{ marginTop: 24 }}>
-        <a href="/">← Back home</a> · questions live in <b>questions/bank.json</b>, types in <b>lib/questions/types.js</b>,
-        visuals in <b>app/components/question/</b>.
+        <a href="/">← Retour à l'accueil</a> · les questions sont dans <b>questions/bank.json</b>, les types dans <b>lib/questions/types.js</b>,
+        les visuels dans <b>app/components/question/</b>.
       </p>
     </main>
   );

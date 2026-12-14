@@ -26,9 +26,9 @@ export default function AuthCard({ subtitle, onAuth }) {
     try {
       const d = await post(`/api/auth/${mode}`, { username, password });
       if (d.player) onAuth(d.player);
-      else setError(d.error || "Could not sign in");
+      else setError(d.error || "Connexion impossible");
     } catch {
-      setError("Could not reach the server");
+      setError("Impossible de joindre le serveur");
     } finally {
       setBusy(false);
     }
@@ -43,10 +43,10 @@ export default function AuthCard({ subtitle, onAuth }) {
     <div className="card">
       <div className="chips">
         <button type="button" className={`chip ${mode === "login" ? "picked" : ""}`} onClick={() => switchMode("login")}>
-          Sign in
+          Se connecter
         </button>
         <button type="button" className={`chip ${mode === "signup" ? "picked" : ""}`} onClick={() => switchMode("signup")}>
-          Create account
+          Créer un compte
         </button>
       </div>
       <form onSubmit={submit}>
@@ -54,7 +54,7 @@ export default function AuthCard({ subtitle, onAuth }) {
           <input
             value={username}
             onChange={(e) => setUsername(e.target.value)}
-            placeholder="Username"
+            placeholder="Nom d'utilisateur"
             maxLength={20}
             autoComplete="username"
           />
@@ -62,11 +62,11 @@ export default function AuthCard({ subtitle, onAuth }) {
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            placeholder="Password"
+            placeholder="Mot de passe"
             autoComplete={mode === "login" ? "current-password" : "new-password"}
           />
           <button type="submit" disabled={busy}>
-            {mode === "login" ? "Sign in" : "Create account"}
+            {mode === "login" ? "Se connecter" : "Créer un compte"}
           </button>
         </div>
       </form>

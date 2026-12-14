@@ -21,6 +21,8 @@ export default function Home() {
   const [live, setLive] = useState([]);
   const [joinCode, setJoinCode] = useState("");
   const [opponent, setOpponent] = useState("");
+  const [duelNum, setDuelNum] = useState(10);
+  const [duelLevel, setDuelLevel] = useState("all");
   const [incoming, setIncoming] = useState(null);
   const [notice, setNotice] = useState("");
   const [board, setBoard] = useState([]);
@@ -46,7 +48,7 @@ export default function Home() {
     enabled: Boolean(user),
     onEvent: (ev) => {
       if (ev.type === "challenge") setIncoming(ev.from);
-      if (ev.type === "declined") setNotice(`${ev.by} declined your duel`);
+      if (ev.type === "declined") setNotice(`${ev.by} a refusé le duel`);
       if (ev.type === "duel-start") window.location.href = `/play?code=${ev.code}`;
     },
   });
@@ -70,8 +72,8 @@ export default function Home() {
 
   const challenge = async () => {
     if (!opponent) return;
-    await api("/api/duel/challenge", { to: opponent });
-    setNotice(`⚔️ Challenge sent to ${opponent}`);
+    await api("/api/duel/challenge", { to: opponent, numQuestions: Number(duelNum), level: duelLevel === "all" ? null : duelLevel });
+    setNotice(`⚔️ Défi envoyé à ${opponent}`);
   };
 
   const respond = async (accept) => {
@@ -85,10 +87,10 @@ export default function Home() {
       <main>
         <div style={{ maxWidth: 460, margin: "10vh auto" }}>
           <h1>🎉 Kuizz</h1>
-          <p className="tagline">Party trivia on the TV. Duels with Elo. Sign in with your account, or create one.</p>
+          <p className="tagline">Quiz soirée sur la TV. Duels avec classement Elo. Connecte-toi avec ton compte, ou crée-en un.</p>
           <AuthCard onAuth={(p) => setUser(p.name)} />
           <p className="tagline">
-            <a href="/gallery">🧪 Question gallery</a> — every question type, for testing.
+            <a href="/gallery">🧪 Galerie des questions</a> — tous les types de questions, pour tester.
           </p>
         </div>
       </main>
@@ -99,46 +101,46 @@ export default function Home() {
     <main>
       <h1>🎉 Kuizz</h1>
       <p className="tagline">
-        Signed in as <b>{user}</b> ·{" "}
-        <button className="ghost" onClick={logout}>log out</button> ·{" "}
-        <a href="/gallery">🧪 Question gallery</a> ·{" "}
-        <a href="/logs">🧾 Frontend logs</a>
+        Connecté en tant que <b>{user}</b> ·{" "}
+        <button className="ghost" onClick={logout}>se déconnecter</button> ·{" "}
+        <a href="/gallery">🧪 Galerie des questions</a> ·{" "}
+        <a href="/logs">🧾 Logs frontend</a>
       </p>
 
       {incoming && (
         <div className="card" style={{ borderColor: "var(--accent)", marginTop: 16 }}>
-          ⚔️ <b>{incoming}</b> challenges you to a duel!
+          ⚔️ <b>{incoming}</b> te défie en duel !
           <div className="row" style={{ marginTop: 10 }}>
-            <button onClick={() => respond(true)}>Accept</button>
-            <button className="danger" onClick={() => respond(false)}>Decline</button>
+            <button onClick={() => respond(true)}>Accepter</button>
+            <button className="danger" onClick={() => respond(false)}>Refuser</button>
           </div>
         </div>
       )}
 
-      <h2>Party mode — on the TV</h2>
+      <h2>Mode soirée — sur la TV</h2>
       <div className="card">
         <div className="row">
           <select value={numQ} onChange={(e) => setNumQ(e.target.value)}>
             {[5, 10, 15, 20, 30].map((n) => <option key={n} value={n}>{n} questions</option>)}
           </select>
           <select value={qTimeout} onChange={(e) => setQTimeout(e.target.value)}>
-            {[10, 15, 20, 30, 45, 60].map((s) => <option key={s} value={s}>{s}s per question</option>)}
+            {[10, 15, 20, 30, 45, 60].map((s) => <option key={s} value={s}>{s}s par question</option>)}
           </select>
-          <button onClick={createParty}>Create party</button>
+          <button onClick={createParty}>Créer une soirée</button>
           <input value={joinCode} onChange={(e) => setJoinCode(e.target.value.toUpperCase())} placeholder="CODE" maxLength={6} style={{ width: 110 }} />
-          <button className="ghost" onClick={joinParty}>Join party</button>
+          <button className="ghost" onClick={joinParty}>Rejoindre</button>
         </div>
         {partyCode && (
           <div className="row">
-            Room code: <span className="code-big">{partyCode}</span>
-            <a href={`/tv?code=${partyCode}`} target="_blank" rel="noreferrer"><button className="ghost">📺 Open TV screen</button></a>
+            Code de la salle : <span className="code-big">{partyCode}</span>
+            <a href={`/tv?code=${partyCode}`} target="_blank" rel="noreferrer"><button className="ghost">📺 Ouvrir l'écran TV</button></a>
           </div>
         )}
       </div>
 
-      <h2>Live parties</h2>
+      <h2>Soirées en cours</h2>
       <div className="card">
-        {live.length === 0 && <p className="tagline">No live parties right now — create one!</p>}
+        {live.length === 0 && <p className="tagline">Aucune soirée en cours — créez-en une !</p>}
         {live.map((r) => (
           <div key={r.code} className="room-item">
             <span className="code">{r.code}</span>
@@ -147,29 +149,39 @@ export default function Home() {
             <span>👥 {r.players}</span>
             {r.phase !== "lobby" && <span className="tagline">Q{Math.max(1, r.qIndex + 1)}/{r.numQuestions}</span>}
             <span className="flex-spacer" />
-            <button className="ghost" onClick={() => (window.location.href = `/play?code=${r.code}`)}>Join</button>
+            <button className="ghost" onClick={() => (window.location.href = `/play?code=${r.code}`)}>Rejoindre</button>
           </div>
         ))}
       </div>
 
-      <h2>Duel mode — challenge a friend</h2>
+      <h2>Mode duel — défie un ami</h2>
       <div className="card">
         <div className="row">
-          <input value={opponent} onChange={(e) => setOpponent(e.target.value)} placeholder="Opponent username" maxLength={20} />
-          <button onClick={challenge}>⚔️ Challenge</button>
+          <input value={opponent} onChange={(e) => setOpponent(e.target.value)} placeholder="Pseudo de l'adversaire" maxLength={20} />
+          <select value={duelNum} onChange={(e) => setDuelNum(e.target.value)}>
+            {[4, 6, 10, 14, 20].map((n) => <option key={n} value={n}>{n} questions</option>)}
+          </select>
+          <select value={duelLevel} onChange={(e) => setDuelLevel(e.target.value)}>
+            <option value="all">Tous niveaux</option>
+            <option value="easy">Facile</option>
+            <option value="medium">Moyen</option>
+            <option value="hard">Difficile</option>
+          </select>
+          <button onClick={challenge}>⚔️ Défier</button>
         </div>
+        <p className="tagline">Chaque joueur choisit ensuite son thème dans le lobby (ou aléatoire). Le niveau choisi par le défeur s'applique à tout le duel.</p>
         <div className="notice">{notice}</div>
       </div>
 
-      <h2>Leaderboard (Elo)</h2>
+      <h2>Classement (Elo)</h2>
       <div className="card">
         <table className="lb">
-          <thead><tr><th>#</th><th>Player</th><th>Elo</th><th>W</th><th>L</th><th>D</th></tr></thead>
+          <thead><tr><th>#</th><th>Joueur</th><th>Elo</th><th>V</th><th>D</th><th>N</th></tr></thead>
           <tbody>
             {board.map((p, i) => (
-              <tr key={p.name}><td>{i + 1}</td><td>{p.name}{p.name === user ? " (you)" : ""}</td><td>{p.elo}</td><td>{p.wins}</td><td>{p.losses}</td><td>{p.draws}</td></tr>
+              <tr key={p.name}><td>{i + 1}</td><td>{p.name}{p.name === user ? " (toi)" : ""}</td><td>{p.elo}</td><td>{p.wins}</td><td>{p.losses}</td><td>{p.draws}</td></tr>
             ))}
-            {!board.length && <tr><td colSpan={6}>No players yet</td></tr>}
+            {!board.length && <tr><td colSpan={6}>Aucun joueur pour l'instant</td></tr>}
           </tbody>
         </table>
       </div>

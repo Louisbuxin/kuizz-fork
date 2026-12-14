@@ -44,21 +44,21 @@ export default function PlayerPad() {
     api("/api/party/join", { code });
   }, [user, state, code]);
 
-  if (!code) return <main><p>Missing room code.</p></main>;
+  if (!code) return <main><p>Code de salle manquant.</p></main>;
 
   if (!user) {
     return (
       <main>
         <div style={{ maxWidth: 420, margin: "8vh auto" }}>
-          <h1 style={{ fontSize: "1.6rem" }}>🎮 Join {code}</h1>
-          <p className="tagline">Sign in with your account to play this room.</p>
+          <h1 style={{ fontSize: "1.6rem" }}>🎮 Rejoindre {code}</h1>
+          <p className="tagline">Connecte-toi avec ton compte pour jouer dans cette salle.</p>
           <AuthCard onAuth={(p) => setUser(p.name)} />
         </div>
       </main>
     );
   }
 
-  if (!state) return <main><p>Loading…</p></main>;
+  if (!state) return <main><p>Chargement…</p></main>;
 
   const me = state.players.find((p) => p.name === user);
   const q = state.question;
@@ -72,10 +72,15 @@ export default function PlayerPad() {
         <div className="card">
           <h2>
             {state.mode === "duel"
-              ? `⚔️ Duel${state.players.find((p) => p.name !== user) ? ` vs ${state.players.find((p) => p.name !== user).name}` : ""}`
-              : `Pick your theme ${me?.theme ? "" : "(or random)"}`}
+              ? `⚔️ Duel${state.players.find((p) => p.name !== user) ? ` contre ${state.players.find((p) => p.name !== user).name}` : ""}`
+              : `Choisis ton thème ${me?.theme ? "" : "(ou aléatoire)"}`}
           </h2>
-          {!me && <p className="tagline">Joining room…</p>}
+          {state.mode === "duel" && (
+            <p className="tagline">
+              {state.numQuestions} questions · Niveau : {state.level ? ({ easy: "Facile", medium: "Moyen", hard: "Difficile" })[state.level] : "Tous"}
+            </p>
+          )}
+          {!me && <p className="tagline">Entrée dans la salle…</p>}
           <div className="theme-grid">
             {themes.map((t) => (
               <button
@@ -92,23 +97,23 @@ export default function PlayerPad() {
               onClick={async () => { await api("/api/party/pick-theme", { code, theme: "random" }); setPicked("random"); }}
             >
               <span className="icon">🎲</span>
-              Random
+              Aléatoire
             </button>
           </div>
           {state.mode === "duel" ? (
             <div className="row" style={{ marginTop: 12 }}>
-              <button onClick={() => api("/api/duel/start", { code })}>⚔️ Start the duel</button>
-              <span className="tagline">Each player answers {Math.ceil(state.numQuestions / 2)} questions from their theme.</span>
+              <button onClick={() => api("/api/duel/start", { code })}>⚔️ Lancer le duel</button>
+              <span className="tagline">Chaque joueur répond à {Math.ceil(state.numQuestions / 2)} questions de son thème.</span>
             </div>
           ) : (
-            <p className="tagline">Waiting for the host to start…</p>
+            <p className="tagline">En attente du lancement par l'hôte…</p>
           )}
         </div>
       )}
 
       {(state.phase === "question" || state.phase === "reveal" || state.phase === "paused") && q && (
         <div className="card question-wrap">
-          <div className="owner-tag">{q.owner ? `${q.owner}'s question` : q.theme} · {state.qIndex + 1}/{state.numQuestions}</div>
+          <div className="owner-tag">{q.owner ? `Question de ${q.owner}` : q.theme} · {state.qIndex + 1}/{state.numQuestions}</div>
           <QuestionVisual
             type={q.type}
             visual={q.visual}
@@ -118,7 +123,7 @@ export default function PlayerPad() {
           />
           <div className="prompt">{q.prompt}</div>
           <TimerBar deadline={q.deadline} total={q.total} paused={state.paused} />
-          {state.paused && <p className="notice">⏸ Paused by the host…</p>}
+          {state.paused && <p className="notice">⏸ Pause par l'hôte…</p>}
           <div className="opts">
             {q.options.map((opt, i) => {
               let cls = `opt opt-${i % 4}`;
@@ -138,10 +143,10 @@ export default function PlayerPad() {
               );
             })}
           </div>
-          {state.phase === "question" && myAnswered && <p className="notice">Answer locked in ✅</p>}
+          {state.phase === "question" && myAnswered && <p className="notice">Réponse verrouillée ✅</p>}
           {state.phase === "reveal" && state.results && (
             <p className="notice">
-              {state.results[user]?.correct ? `Correct! +${state.results[user].gained}` : "Wrong 😅"}
+              {state.results[user]?.correct ? `Correct ! +${state.results[user].gained}` : "Faux 😅"}
             </p>
           )}
         </div>
@@ -149,7 +154,7 @@ export default function PlayerPad() {
 
       {state.phase === "ended" && state.final && (
         <div className="card">
-          <h2>{state.mode === "duel" ? "⚔️ Duel result" : "🏁 Final scores"}</h2>
+          <h2>{state.mode === "duel" ? "⚔️ Résultat du duel" : "🏁 Scores finaux"}</h2>
           {state.final.elo && (
             <div className="chips">
               {Object.entries(state.final.elo).map(([n, e]) => (
@@ -166,7 +171,7 @@ export default function PlayerPad() {
             ))}
           </div>
           <div className="row" style={{ marginTop: 16 }}>
-            <a href="/"><button className="ghost">Back home</button></a>
+            <a href="/"><button className="ghost">Retour à l'accueil</button></a>
           </div>
         </div>
       )}

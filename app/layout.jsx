@@ -3,12 +3,12 @@ import ClientLogger from "./components/ClientLogger.jsx";
 
 export const metadata = {
   title: "Kuizz",
-  description: "Multiplayer trivia: party mode on the TV, 1v1 duels with Elo",
+  description: "Quiz multijoueur : mode soirée sur la TV, duels 1v1 avec classement Elo",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="fr">
       <body>
         <ClientLogger />
         {children}

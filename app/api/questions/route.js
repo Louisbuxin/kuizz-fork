@@ -1,4 +1,5 @@
 import { ALL_QUESTIONS, THEMES } from "../../../lib/questions/loader.js";
+import { LEVELS } from "../../../lib/questions/types.js";
 import { QUESTION_TYPES } from "../../../lib/questions/types.js";
 import { currentPlayer } from "../../../lib/auth.js";
 import { ok, err } from "../_util.js";
@@ -10,9 +11,14 @@ export async function GET() {
   const player = await currentPlayer();
   if (!player) return err("sign in required", 401);
   const counts = {};
-  for (const q of ALL_QUESTIONS) counts[q.type] = (counts[q.type] ?? 0) + 1;
+  const levelCounts = {};
+  for (const q of ALL_QUESTIONS) {
+    counts[q.type] = (counts[q.type] ?? 0) + 1;
+    levelCounts[q.level] = (levelCounts[q.level] ?? 0) + 1;
+  }
   return ok({
     themes: THEMES,
+    levels: Object.entries(LEVELS).map(([id, l]) => ({ id, label: l.label, count: levelCounts[id] ?? 0 })),
     types: Object.entries(QUESTION_TYPES).map(([id, t]) => ({
       id,
       label: t.label,
