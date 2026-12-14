@@ -21,6 +21,8 @@ export default function Home() {
   const [live, setLive] = useState([]);
   const [joinCode, setJoinCode] = useState("");
   const [opponent, setOpponent] = useState("");
+  const [duelNum, setDuelNum] = useState(10);
+  const [duelLevel, setDuelLevel] = useState("all");
   const [incoming, setIncoming] = useState(null);
   const [notice, setNotice] = useState("");
   const [board, setBoard] = useState([]);
@@ -70,7 +72,7 @@ export default function Home() {
 
   const challenge = async () => {
     if (!opponent) return;
-    await api("/api/duel/challenge", { to: opponent });
+    await api("/api/duel/challenge", { to: opponent, numQuestions: Number(duelNum), level: duelLevel === "all" ? null : duelLevel });
     setNotice(`⚔️ Défi envoyé à ${opponent}`);
   };
 
@@ -156,8 +158,18 @@ export default function Home() {
       <div className="card">
         <div className="row">
           <input value={opponent} onChange={(e) => setOpponent(e.target.value)} placeholder="Pseudo de l'adversaire" maxLength={20} />
+          <select value={duelNum} onChange={(e) => setDuelNum(e.target.value)}>
+            {[4, 6, 10, 14, 20].map((n) => <option key={n} value={n}>{n} questions</option>)}
+          </select>
+          <select value={duelLevel} onChange={(e) => setDuelLevel(e.target.value)}>
+            <option value="all">Tous niveaux</option>
+            <option value="easy">Facile</option>
+            <option value="medium">Moyen</option>
+            <option value="hard">Difficile</option>
+          </select>
           <button onClick={challenge}>⚔️ Défier</button>
         </div>
+        <p className="tagline">Chaque joueur choisit ensuite son thème dans le lobby (ou aléatoire). Le niveau choisi par le défeur s'applique à tout le duel.</p>
         <div className="notice">{notice}</div>
       </div>
 

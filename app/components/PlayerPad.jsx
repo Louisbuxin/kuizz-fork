@@ -75,6 +75,11 @@ export default function PlayerPad() {
               ? `⚔️ Duel${state.players.find((p) => p.name !== user) ? ` contre ${state.players.find((p) => p.name !== user).name}` : ""}`
               : `Choisis ton thème ${me?.theme ? "" : "(ou aléatoire)"}`}
           </h2>
+          {state.mode === "duel" && (
+            <p className="tagline">
+              {state.numQuestions} questions · Niveau : {state.level ? ({ easy: "Facile", medium: "Moyen", hard: "Difficile" })[state.level] : "Tous"}
+            </p>
+          )}
           {!me && <p className="tagline">Entrée dans la salle…</p>}
           <div className="theme-grid">
             {themes.map((t) => (
