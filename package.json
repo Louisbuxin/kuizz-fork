@@ -8,13 +8,15 @@
     "start": "next start",
     "test": "node scripts/smoke.mjs",
     "countries": "node scripts/build-country-paths.mjs",
-    "clips": "node scripts/build-audio-clips.mjs"
+    "clips": "node scripts/build-audio-clips.mjs",
+    "icons": "node scripts/build-icons.mjs"
   },
   "dependencies": {
     "next": "^16.5.1",
     "pg": "^8.23.1",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "web-push": "^4.0.0"
   },
   "engines": {
     "node": ">=26"

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useEvents } from "./useEvents.js";
 import AuthCard from "./AuthCard.jsx";
+import NotifyToggle from "./NotifyToggle.jsx";
 
 async function api(path, data) {
   const r = await fetch(path, {
@@ -103,6 +104,7 @@ export default function Home() {
       <p className="tagline">
         Connecté en tant que <b>{user}</b> ·{" "}
         <button className="ghost" onClick={logout}>se déconnecter</button> ·{" "}
+        <NotifyToggle /> ·{" "}
         <a href="/gallery">🧪 Galerie des questions</a> ·{" "}
         <a href="/logs">🧾 Logs frontend</a>
       </p>

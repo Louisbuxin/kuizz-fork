@@ -1,6 +1,6 @@
 # Kuizz
 
-Multiplayer trivia game to play with friends, built with Next.js (App Router, zero extra runtime deps).
+Multiplayer trivia game to play with friends, built with Next.js (App Router; the only extra runtime dependency is `web-push`, for notifications).
 
 - **Party mode** — a host creates a quiz (number of questions + per-question timeout), everyone joins with a room code on their phone, the big screen goes on the TV, and each player picks their own theme (or random). Questions are served turn by turn from each player's theme. The host can **pause/resume** the game at any time.
 - **Live parties** — the home page lists every ongoing party (code, host, players, progress) with a one-tap join.
@@ -15,6 +15,8 @@ Multiplayer trivia game to play with friends, built with Next.js (App Router, ze
   key, so it requires a signed-in account.
 - **Accounts** — username + password sign-up and sign-in (scrypt hashes, 30-day HttpOnly cookie sessions). Every game
   action is attributed to the signed-in account, so a username in a request body no longer grants anything.
+- **PWA + notifications** — installable app (manifest, generated icons, service worker with offline caching) and Web Push
+  notifications when someone challenges you to a duel, delivered even when the app is closed.
 
 ## Architecture
 
@@ -96,14 +98,33 @@ Host controls (start, pause, next) live on the TV screen and work when that brow
 Names that exist in the store from before accounts existed have no password yet: the first sign-up for such a name
 claims it and sets the password.
 
+## PWA & push notifications
+
+The app is installable ("Add to home screen"): `app/manifest.js` serves the manifest, `app/icon.svg` the favicon and
+`public/icons/*.png` the PWA icons (regenerate with `npm run icons` — `scripts/build-icons.mjs` draws them with a
+hand-rolled PNG encoder, no deps). `public/sw.js` is registered by `app/components/PwaRegister.jsx` in production
+builds only: it precaches the app shell, serves `/_next/static/` and `/icons/` cache-first, never touches `/api/`
+(so SSE streams keep working), and handles `push` / `notificationclick` to show and open duel challenges.
+
+When a duel challenge is created, `lib/game/modes/duel.js` fires `sendChallengePush()` (`lib/push.js`, best-effort)
+alongside the usual SSE event. The browser subscribes through the 🔔 button on the home page
+(`app/components/NotifyToggle.jsx`) and the subscription is stored per player in the `push_subscriptions` table via
+`POST /api/push/subscribe` (`/api/push/vapid` exposes the public key, `/api/push/unsubscribe` removes it).
+
+VAPID keys come from `VAPID_PUBLIC_KEY` / `VAPID_PRIVATE_KEY` when set (generate a pair with
+`npx web-push generate-vapid-keys`); otherwise they are generated once and stored in `data/vapid.json`, so mount the
+Railway volume at `/app/data` (or set the env vars) to keep push subscriptions valid across deploys. Push needs a
+secure context: it works on the `*.railway.app` HTTPS URL and on `localhost` in dev.
+
 ## Storage
 
-Accounts, sessions and Elo live in a single SQLite database at `data/kuizz.db` (WAL mode), opened through Node's
-built-in `node:sqlite` — no extra dependency, Node 26 on the pinned toolchain. `KUIZZ_DATA_DIR` moves the folder
-(used by the smoke test). On first open, a legacy `data/players.json` is imported and renamed to `players.json.migrated`.
+Accounts, sessions, Elo and push subscriptions live in a single SQLite database at `data/kuizz.db` (WAL mode), opened
+through Node's built-in `node:sqlite` — no extra dependency, Node 26 on the pinned toolchain. `KUIZZ_DATA_DIR` moves
+the folder (used by the smoke test). On first open, a legacy `data/players.json` is imported and renamed to
+`players.json.migrated`.
 
-Set `DATABASE_URL` and both stores switch to Postgres instead (`players` and `sessions` tables, created on boot), which
-is the option that allows more than one replica.
+Set `DATABASE_URL` and the stores switch to Postgres instead (`players`, `sessions` and `push_subscriptions` tables,
+created on boot), which is the option that allows more than one replica.
 
 ## Test
 
@@ -113,13 +134,14 @@ npm test           # end-to-end smoke test on loopback (spawns next start)
 ```
 
 The smoke test runs on its own SQLite file (`KUIZZ_DATA_DIR=data/test`) and covers the account flow (sign-up, wrong
-password, duplicate username, sign-out), the gallery catalogue being closed to anonymous requests, the full party + duel
+password, duplicate username, sign-out), the gallery catalogue being closed to anonymous requests, the PWA assets
+(manifest, service worker, icons) and push subscription endpoints, the full party + duel
 flows using per-player session cookies, and a server restart to prove accounts, Elo and sessions survive it.
 
 ## Deploy on Railway
 
 1. Push this repo to GitHub and create a new Railway project from it — `railway.json` sets the build (`npm run build`) and start (`npm start`) commands, with `/api/leaderboard` as healthcheck.
-2. Mount a **volume** at `/app/data` so the SQLite database survives deploys and restarts — without it every deploy wipes accounts, sessions and Elo. Alternatively add the **Postgres** plugin and let Railway inject `DATABASE_URL`; the stores then use Postgres and no volume is needed (see `.env.example`).
+2. Mount a **volume** at `/app/data` so the SQLite database (and `vapid.json`) survives deploys and restarts — without it every deploy wipes accounts, sessions, Elo and push keys. Alternatively add the **Postgres** plugin and let Railway inject `DATABASE_URL`; the stores then use Postgres and no volume is needed (see `.env.example`). For stable Web Push across deploys, also set `VAPID_PUBLIC_KEY` / `VAPID_PRIVATE_KEY` (`npx web-push generate-vapid-keys`).
 3. Open the generated `*.railway.app` URL on the TV (`/tv?code=...`) and on phones (`/play?code=...`).
 
 Note: the game server keeps rooms in memory, so run a **single replica**.

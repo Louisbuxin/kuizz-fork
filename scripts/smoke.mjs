@@ -128,6 +128,21 @@ try {
   const themes = await api("/api/themes");
   check("themes endpoint", Array.isArray(themes.themes) && themes.themes.length >= 8);
 
+  const manifestRes = await fetch(base + "/manifest.webmanifest");
+  const manifestJson = await manifestRes.json();
+  check("pwa manifest served", manifestRes.status === 200 && manifestJson.display === "standalone" && Array.isArray(manifestJson.icons) && manifestJson.icons.length >= 2);
+  const swRes = await fetch(base + "/sw.js");
+  check("service worker served with a push handler", swRes.status === 200 && (await swRes.text()).includes('addEventListener("push"'));
+  const iconRes = await fetch(base + "/icons/icon-512.png");
+  check("pwa icon served", iconRes.status === 200 && iconRes.headers.get("content-type") === "image/png");
+  const vapid = await api("/api/push/vapid");
+  check("vapid public key exposed", typeof vapid.publicKey === "string" && vapid.publicKey.length > 80);
+  check("push subscribe needs a session", Boolean((await api("/api/push/subscribe", { endpoint: "https://push.example.com/x", keys: { p256dh: "k", auth: "a" } })).error));
+  check("push subscribe rejects a non-https endpoint", Boolean((await api("/api/push/subscribe", { endpoint: "http://insecure.example.com/x", keys: { p256dh: "k", auth: "a" } }, "alice")).error));
+  check("push subscribe stores the subscription", (await api("/api/push/subscribe", { endpoint: "https://push.example.com/sub/alice1", keys: { p256dh: "k", auth: "a" } }, "alice")).ok === true);
+  check("push subscribe is idempotent per endpoint", (await api("/api/push/subscribe", { endpoint: "https://push.example.com/sub/alice1", keys: { p256dh: "k2", auth: "a2" } }, "alice")).ok === true);
+  check("push unsubscribe removes the subscription", (await api("/api/push/unsubscribe", { endpoint: "https://push.example.com/sub/alice1" }, "alice")).ok === true);
+
   const created = await api("/api/party/create", { numQuestions: 6, questionMs: 6000 }, "alice");
   check("party created", Boolean(created.code));
   const code = created.code;
@@ -168,7 +183,9 @@ try {
   s = await waitPhase(code, "ended");
   check("party ended with ranking", Array.isArray(s.final?.ranking) && s.final.ranking.length === 3 && Boolean(s.final.winner));
 
-  await api("/api/duel/challenge", { to: "bob" }, "alice");
+  await api("/api/push/subscribe", { endpoint: "https://push.invalid/sub/bob", keys: { p256dh: "k", auth: "a" } }, "bob");
+  const chal = await api("/api/duel/challenge", { to: "bob" }, "alice");
+  check("challenge succeeds even with an unreachable push endpoint", chal.ok === true);
   const resp = await api("/api/duel/respond", { from: "alice", accept: true }, "bob");
   check("duel accepted with code", Boolean(resp.code));
   const dcode = resp.code;
