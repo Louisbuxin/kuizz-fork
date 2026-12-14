@@ -155,6 +155,41 @@ export default function PlayerPad() {
       {state.phase === "ended" && state.final && (
         <div className="card">
           <h2>{state.mode === "duel" ? "⚔️ Résultat du duel" : "🏁 Scores finaux"}</h2>
+          {state.mode === "duel" && (
+            <>
+              <div className="duel-score">
+                <span className="duel-score-name">{state.final.ranking[1]?.name}</span>
+                <span className="duel-score-num">{state.final.ranking[1]?.score} – {state.final.ranking[0]?.score}</span>
+                <span className="duel-score-name">{state.final.ranking[0]?.name}</span>
+              </div>
+              {state.final.rounds?.length > 0 && (
+                <div className="rounds">
+                  {state.final.rounds.map((r, i) => {
+                    const [pa, pb] = state.players;
+                    const ga = r.results?.[pa?.name]?.gained ?? 0;
+                    const gb = r.results?.[pb?.name]?.gained ?? 0;
+                    const draw = ga === gb;
+                    return (
+                      <div key={i} className="round">
+                        <div
+                          className={`round-bar left ${ga > gb ? "win" : draw && ga > 0 ? "draw" : "lose"}`}
+                          data-label={ga > 0 ? `+${ga}` : "–"}
+                        />
+                        <div className="round-theme">
+                          <span className="round-num">Tour {i + 1}</span>
+                          {themes.find((t) => t.id === r.theme)?.icon} {themes.find((t) => t.id === r.theme)?.name ?? r.theme}
+                        </div>
+                        <div
+                          className={`round-bar right ${gb > ga ? "win" : draw && gb > 0 ? "draw" : "lose"}`}
+                          data-label={gb > 0 ? `+${gb}` : "–"}
+                        />
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </>
+          )}
           {state.final.elo && (
             <div className="chips">
               {Object.entries(state.final.elo).map(([n, e]) => (

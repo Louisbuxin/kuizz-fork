@@ -313,4 +313,43 @@ button.chip.picked { border-color: var(--accent); color: var(--accent); backgrou
 .badge { padding: 2px 10px; border-radius: 999px; border: 1px solid var(--card-border); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
 .badge.live { border-color: var(--good); color: var(--good); box-shadow: 0 0 12px #2ec27e33; }
 .flex-spacer { flex: 1; }
+.duel-score {
+  display: flex; align-items: baseline; justify-content: center; gap: 18px;
+  font-size: 1.2rem; margin: 8px 0 4px; flex-wrap: wrap;
+}
+.duel-score-num {
+  font-size: 2.6rem; font-weight: 800;
+  background: linear-gradient(120deg, #fff 20%, var(--accent));
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.duel-score-name { color: var(--muted); font-weight: 700; }
+
+.rounds { display: flex; flex-direction: column; gap: 8px; margin: 14px 0; }
+.round {
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px;
+  animation: fade-up 0.3s ease both;
+}
+.round:nth-child(odd) { animation-delay: 0.03s; }
+.round-bar {
+  height: 12px; border-radius: 999px; font-size: 0; position: relative;
+  transition: transform 0.2s ease;
+}
+.round-bar.win { background: linear-gradient(90deg, var(--good), #3fc58a); box-shadow: 0 0 16px #2ec27e55; }
+.round-bar.lose { background: linear-gradient(90deg, #e5484d88, #e5484d44); }
+.round-bar.draw { background: linear-gradient(90deg, var(--accent), #ffd16666); box-shadow: 0 0 16px #ffd16644; }
+.round-bar::after {
+  content: attr(data-label); position: absolute; top: -1.4rem; font-size: 0.75rem; font-weight: 700;
+}
+.round-bar.left::after { right: 0; }
+.round-bar.right::after { left: 0; }
+.round-bar.win::after { color: var(--good); }
+.round-bar.draw::after { color: var(--accent); }
+.round-bar.lose::after { color: var(--muted); }
+.round-theme {
+  background: var(--card); border: 1px solid var(--card-border); border-radius: 999px;
+  padding: 6px 16px; font-size: 0.9rem; font-weight: 700; white-space: nowrap;
+  display: flex; align-items: center; gap: 8px;
+}
+.round-num { color: var(--muted); font-weight: 600; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; }
+
 .paused-banner { font-size: 1.4rem; color: var(--accent); margin: 10px 0; animation: code-pulse 2s ease-in-out infinite; }
