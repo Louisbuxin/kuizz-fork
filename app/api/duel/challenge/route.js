@@ -10,6 +10,6 @@ export async function POST(req) {
     await challengeDuel(player.name, to, { numQuestions, level });
     return ok({ ok: true });
   } catch (e) {
-    return err(e.message);
+    return err(e.message, e.status ?? 400);
   }
 }

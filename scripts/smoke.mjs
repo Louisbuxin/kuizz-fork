@@ -184,6 +184,13 @@ try {
   check("party ended with ranking", Array.isArray(s.final?.ranking) && s.final.ranking.length === 3 && Boolean(s.final.winner));
 
   await api("/api/push/subscribe", { endpoint: "https://push.invalid/sub/bob", keys: { p256dh: "k", auth: "a" } }, "bob");
+
+  const search = await api("/api/players?q=bo", null, "alice");
+  check("player search suggests registered accounts", search.players?.some((p) => p.name === "bob"));
+  check("player search never suggests the searcher", !(await api("/api/players?q=ali", null, "alice")).players.some((p) => p.name === "alice"));
+  check("player search needs an account", (await fetch(base + "/api/players?q=bo")).status === 401);
+  check("player search treats wildcards literally", (await api("/api/players?q=%25", null, "alice")).players.length === 0);
+
   const chal = await api("/api/duel/challenge", { to: "bob" }, "alice");
   check("challenge succeeds even with an unreachable push endpoint", chal.ok === true);
   const resp = await api("/api/duel/respond", { from: "alice", accept: true }, "bob");
@@ -210,6 +217,10 @@ try {
 
   s = await waitPhase(dcode, "ended");
   check("duel ended with elo", !!s.final?.elo?.a && !!s.final?.elo?.b && Number.isInteger(s.final.elo.a.elo));
+
+  check("duel to an unknown player rejected", Boolean((await api("/api/duel/challenge", { to: "ghost" }, "alice")).error));
+  check("unknown names never reach the leaderboard", !(await api("/api/leaderboard")).players.some((p) => p.name === "ghost"));
+  check("duel to yourself rejected", Boolean((await api("/api/duel/challenge", { to: "alice" }, "alice")).error));
 
   const lb = await api("/api/leaderboard");
   const aliceRow = lb.players.find((p) => p.name === "alice");

@@ -22,6 +22,9 @@ export default function Home() {
   const [live, setLive] = useState([]);
   const [joinCode, setJoinCode] = useState("");
   const [opponent, setOpponent] = useState("");
+  const [suggestions, setSuggestions] = useState([]);
+  const [suggestOpen, setSuggestOpen] = useState(false);
+  const [suggestActive, setSuggestActive] = useState(0);
   const [duelNum, setDuelNum] = useState(10);
   const [duelLevel, setDuelLevel] = useState("all");
   const [incoming, setIncoming] = useState(null);
@@ -44,6 +47,28 @@ export default function Home() {
     const t = setInterval(load, 5000);
     return () => clearInterval(t);
   }, [user]);
+
+  useEffect(() => {
+    const q = opponent.trim();
+    if (!user || !q) {
+      setSuggestions([]);
+      return;
+    }
+    let cancelled = false;
+    const timer = setTimeout(() => {
+      api(`/api/players?q=${encodeURIComponent(q)}`)
+        .then((d) => {
+          if (cancelled) return;
+          setSuggestions(d.players ?? []);
+          setSuggestActive(0);
+        })
+        .catch(() => {});
+    }, 140);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [opponent, user]);
 
   useEvents({
     enabled: Boolean(user),
@@ -71,10 +96,53 @@ export default function Home() {
     else setNotice(d.error || "error");
   };
 
+  const typed = opponent.trim().toLowerCase();
+  const chosen = suggestions.find((p) => p.name.toLowerCase() === typed) ?? null;
+
+  const chooseOpponent = (name) => {
+    setOpponent(name);
+    setSuggestOpen(false);
+  };
+
+  const onOpponentKey = (ev) => {
+    if (ev.key === "ArrowDown" && suggestions.length) {
+      ev.preventDefault();
+      setSuggestOpen(true);
+      setSuggestActive((i) => (i + 1) % suggestions.length);
+      return;
+    }
+    if (ev.key === "ArrowUp" && suggestions.length) {
+      ev.preventDefault();
+      setSuggestOpen(true);
+      setSuggestActive((i) => (i - 1 + suggestions.length) % suggestions.length);
+      return;
+    }
+    if (ev.key === "Escape") {
+      setSuggestOpen(false);
+      return;
+    }
+    if (ev.key === "Enter") {
+      ev.preventDefault();
+      if (suggestOpen && suggestions[suggestActive]) chooseOpponent(suggestions[suggestActive].name);
+      else challenge();
+    }
+  };
+
   const challenge = async () => {
-    if (!opponent) return;
-    await api("/api/duel/challenge", { to: opponent, numQuestions: Number(duelNum), level: duelLevel === "all" ? null : duelLevel });
-    setNotice(`⚔️ Défi envoyé à ${opponent}`);
+    if (!chosen) {
+      setNotice("❌ Choisis un joueur qui existe dans la liste");
+      return;
+    }
+    const d = await api("/api/duel/challenge", {
+      to: chosen.name,
+      numQuestions: Number(duelNum),
+      level: duelLevel === "all" ? null : duelLevel,
+    });
+    if (d.error) {
+      setNotice(d.error === "unknown player" ? "❌ Ce joueur n'existe pas" : `❌ ${d.error}`);
+      return;
+    }
+    setNotice(`⚔️ Défi envoyé à ${chosen.name}`);
   };
 
   const respond = async (accept) => {
@@ -159,7 +227,45 @@ export default function Home() {
       <h2>Mode duel — défie un ami</h2>
       <div className="card">
         <div className="row">
-          <input value={opponent} onChange={(e) => setOpponent(e.target.value)} placeholder="Pseudo de l'adversaire" maxLength={20} />
+          <div className="combo">
+            <input
+              value={opponent}
+              onChange={(e) => {
+                setOpponent(e.target.value);
+                setSuggestOpen(true);
+              }}
+              onFocus={() => setSuggestOpen(true)}
+              onBlur={() => setSuggestOpen(false)}
+              onKeyDown={onOpponentKey}
+              placeholder="Pseudo de l'adversaire"
+              maxLength={20}
+              autoComplete="off"
+              role="combobox"
+              aria-expanded={suggestOpen && Boolean(typed)}
+              aria-autocomplete="list"
+            />
+            {suggestOpen && typed && (
+              <ul className="combo-list" role="listbox">
+                {suggestions.map((p, i) => (
+                  <li key={p.name} role="option" aria-selected={i === suggestActive}>
+                    <button
+                      type="button"
+                      className={`combo-opt ${i === suggestActive ? "active" : ""}`}
+                      onMouseDown={(e) => {
+                        e.preventDefault();
+                        chooseOpponent(p.name);
+                      }}
+                      onMouseEnter={() => setSuggestActive(i)}
+                    >
+                      <span>{p.name}</span>
+                      <span className="elo">{p.elo} Elo</span>
+                    </button>
+                  </li>
+                ))}
+                {!suggestions.length && <li className="combo-empty">Aucun compte avec ce pseudo</li>}
+              </ul>
+            )}
+          </div>
           <select value={duelNum} onChange={(e) => setDuelNum(e.target.value)}>
             {[4, 6, 10, 14, 20].map((n) => <option key={n} value={n}>{n} questions</option>)}
           </select>
@@ -169,8 +275,11 @@ export default function Home() {
             <option value="medium">Moyen</option>
             <option value="hard">Difficile</option>
           </select>
-          <button onClick={challenge}>⚔️ Défier</button>
+          <button onClick={challenge} disabled={!chosen}>⚔️ Défier</button>
         </div>
+        {typed && !chosen && (
+          <p className="tagline">Tape un pseudo puis choisis un compte existant dans la liste — les noms inventés sont refusés.</p>
+        )}
         <p className="tagline">Chaque joueur choisit ensuite son thème dans le lobby (ou aléatoire). Le niveau choisi par le défeur s'applique à tout le duel.</p>
         <div className="notice">{notice}</div>
       </div>
