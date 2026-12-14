@@ -4,7 +4,9 @@ Multiplayer trivia game to play with friends, built with Next.js (App Router; th
 
 - **Party mode** — a host creates a quiz (number of questions + per-question timeout), everyone joins with a room code on their phone, the big screen goes on the TV, and each player picks their own theme (or random). Questions are served turn by turn from each player's theme. The host can **pause/resume** the game at any time.
 - **Live parties** — the home page lists every ongoing party (code, host, players, progress) with a one-tap join.
-- **Duel mode** — challenge a specific player by username (no matchmaking). 1v1, timed questions, Elo rating updates after every duel.
+- **Duel mode** — challenge a registered player picked from a live autocomplete over existing accounts (`/api/players`
+  feeds the search; the API answers 404 for a name that has no account, so no challenge can be sent into the void). 1v1,
+  timed questions, Elo rating updates after every duel.
 - **Blindtest** — `audio` questions play a 30-second Deezer preview on the TV screen; the phones only show the
   prompt and options, so nobody can read the track title. Music themes ask for the artist, movie themes for the film
   behind the score. The host can pause, which pauses the clip too.

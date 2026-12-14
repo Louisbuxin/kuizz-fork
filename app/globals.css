@@ -128,6 +128,24 @@ button.danger { background: linear-gradient(140deg, #ff7076, var(--bad)); color:
 
 .notice { color: var(--accent); min-height: 1.4em; margin-top: 6px; font-weight: 600; }
 
+.combo { position: relative; flex: 1 1 220px; min-width: 200px; }
+.combo input { width: 100%; }
+.combo-list {
+  position: absolute; z-index: 20; top: calc(100% + 6px); left: 0; right: 0;
+  margin: 0; padding: 6px; list-style: none; max-height: 260px; overflow-y: auto;
+  background: #1a1233; border: 1px solid var(--card-border); border-radius: 14px;
+  box-shadow: var(--shadow); animation: fade-up 0.15s ease both;
+}
+.combo-opt {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  width: 100%; padding: 10px 12px; border: none; border-radius: 10px;
+  background: none; color: var(--text); font-size: 1rem; font-weight: 600;
+  text-align: left; box-shadow: none;
+}
+.combo-opt:hover, .combo-opt.active { background: #ffffff1c; filter: none; transform: none; box-shadow: none; }
+.combo-opt .elo { color: var(--muted); font-size: 0.85rem; font-weight: 600; }
+.combo-empty { padding: 10px 12px; color: var(--muted); font-size: 0.95rem; }
+
 .code-big {
   font-size: 3.2rem;
   font-weight: 800;
