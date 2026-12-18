@@ -5,17 +5,34 @@ import { useEvents } from "./useEvents.js";
 import AuthCard from "./AuthCard.jsx";
 import NotifyToggle from "./NotifyToggle.jsx";
 
+const PHASES = {
+  lobby: "Lobby",
+  question: "Question",
+  reveal: "Révélation",
+  paused: "Pause",
+};
+
+const LEVELS = {
+  easy: "Facile",
+  medium: "Moyen",
+  hard: "Difficile",
+};
+
 async function api(path, data) {
   const r = await fetch(path, {
     method: data ? "POST" : "GET",
     headers: { "Content-Type": "application/json" },
     body: data ? JSON.stringify(data) : undefined,
   });
-  return r.json();
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.error || `Erreur ${r.status}`);
+  return d;
 }
 
 export default function Home() {
   const [user, setUser] = useState(null);
+  const [admin, setAdmin] = useState(false);
+  const [authLoading, setAuthLoading] = useState(true);
   const [numQ, setNumQ] = useState(10);
   const [qTimeout, setQTimeout] = useState(20);
   const [partyCode, setPartyCode] = useState(null);
@@ -27,25 +44,74 @@ export default function Home() {
   const [suggestActive, setSuggestActive] = useState(0);
   const [duelNum, setDuelNum] = useState(10);
   const [duelLevel, setDuelLevel] = useState("all");
-  const [incoming, setIncoming] = useState(null);
+  const [incoming, setIncoming] = useState([]);
+  const [activeDuels, setActiveDuels] = useState([]);
   const [notice, setNotice] = useState("");
   const [board, setBoard] = useState([]);
+  const [busy, setBusy] = useState("");
+
+  const run = async (key, action) => {
+    if (busy) return;
+    setBusy(key);
+    setNotice("");
+    try {
+      await action();
+    } catch (error) {
+      setNotice(`❌ ${error.message || "Impossible de joindre le serveur"}`);
+    } finally {
+      setBusy("");
+    }
+  };
+
+  const handleAuth = async (player) => {
+    setUser(player.name);
+    try {
+      const d = await api("/api/me");
+      setAdmin(Boolean(d.admin));
+    } catch {
+      setAdmin(false);
+    }
+  };
 
   useEffect(() => {
     api("/api/me")
-      .then((d) => setUser(d.player?.name ?? null))
-      .catch(() => {});
+      .then((d) => {
+        setUser(d.player?.name ?? null);
+        setAdmin(Boolean(d.admin));
+      })
+      .catch(() => {
+        setUser(null);
+        setAdmin(false);
+      })
+      .finally(() => setAuthLoading(false));
   }, []);
 
   useEffect(() => {
     if (!user) return;
-    const load = () => {
-      api("/api/leaderboard").then((d) => setBoard(d.players ?? []));
-      api("/api/rooms").then((d) => setLive(d.rooms ?? []));
+    let cancelled = false;
+    const load = async () => {
+      if (document.hidden) return;
+      try {
+        const [leaderboard, rooms, duels] = await Promise.all([
+          api("/api/leaderboard"),
+          api("/api/rooms"),
+          api("/api/duel/challenges"),
+        ]);
+        if (cancelled) return;
+        setBoard(leaderboard.players ?? []);
+        setLive(rooms.rooms ?? []);
+        setIncoming(duels.challenges ?? []);
+        setActiveDuels(duels.active ?? []);
+      } catch {}
     };
     load();
     const t = setInterval(load, 5000);
-    return () => clearInterval(t);
+    document.addEventListener("visibilitychange", load);
+    return () => {
+      cancelled = true;
+      clearInterval(t);
+      document.removeEventListener("visibilitychange", load);
+    };
   }, [user]);
 
   useEffect(() => {
@@ -73,28 +139,38 @@ export default function Home() {
   useEvents({
     enabled: Boolean(user),
     onEvent: (ev) => {
-      if (ev.type === "challenge") setIncoming(ev.from);
+      if (ev.type === "challenge") {
+        setIncoming((current) => [
+          ...current.filter((challenge) => challenge.from !== ev.from),
+          { from: ev.from, config: ev.config, expiresAt: ev.expiresAt },
+        ]);
+      }
       if (ev.type === "declined") setNotice(`${ev.by} a refusé le duel`);
+      if (ev.type === "duel-cancelled") setNotice(`${ev.by} a annulé le duel`);
       if (ev.type === "duel-start") window.location.href = `/play?code=${ev.code}`;
     },
   });
 
-  const logout = async () => {
+  const logout = () => run("logout", async () => {
     await api("/api/auth/logout", {});
     setUser(null);
-  };
+    setAdmin(false);
+    setIncoming([]);
+    setActiveDuels([]);
+    setBoard([]);
+    setLive([]);
+    setPartyCode(null);
+  });
 
-  const createParty = async () => {
+  const createParty = () => run("create-party", async () => {
     const d = await api("/api/party/create", { numQuestions: Number(numQ), questionMs: Number(qTimeout) * 1000 });
-    if (d.code) setPartyCode(d.code);
-    else setNotice(d.error || "error");
-  };
+    setPartyCode(d.code);
+  });
 
-  const joinParty = async () => {
-    const d = await api("/api/party/join", { code: joinCode });
-    if (d.code) window.location.href = `/play?code=${d.code}`;
-    else setNotice(d.error || "error");
-  };
+  const joinParty = () => run("join-party", async () => {
+    const d = await api("/api/party/join", { code: joinCode.trim() });
+    window.location.href = `/play?code=${d.code}`;
+  });
 
   const typed = opponent.trim().toLowerCase();
   const chosen = suggestions.find((p) => p.name.toLowerCase() === typed) ?? null;
@@ -103,6 +179,16 @@ export default function Home() {
     setOpponent(name);
     setSuggestOpen(false);
   };
+
+  const challenge = () => run("challenge", async () => {
+    if (!chosen) throw new Error("Choisis un joueur qui existe dans la liste");
+    await api("/api/duel/challenge", {
+      to: chosen.name,
+      numQuestions: Number(duelNum),
+      level: duelLevel === "all" ? null : duelLevel,
+    });
+    setNotice(`⚔️ Défi envoyé à ${chosen.name}`);
+  });
 
   const onOpponentKey = (ev) => {
     if (ev.key === "ArrowDown" && suggestions.length) {
@@ -128,28 +214,17 @@ export default function Home() {
     }
   };
 
-  const challenge = async () => {
-    if (!chosen) {
-      setNotice("❌ Choisis un joueur qui existe dans la liste");
+  const respond = (challenge, accept) => run(`respond-${challenge.from}`, async () => {
+    const d = await api("/api/duel/respond", { from: challenge.from, accept });
+    setIncoming((current) => current.filter((item) => item.from !== challenge.from));
+    if (accept && d.code) {
+      window.location.href = `/play?code=${d.code}`;
       return;
     }
-    const d = await api("/api/duel/challenge", {
-      to: chosen.name,
-      numQuestions: Number(duelNum),
-      level: duelLevel === "all" ? null : duelLevel,
-    });
-    if (d.error) {
-      setNotice(d.error === "unknown player" ? "❌ Ce joueur n'existe pas" : `❌ ${d.error}`);
-      return;
-    }
-    setNotice(`⚔️ Défi envoyé à ${chosen.name}`);
-  };
+    if (!accept) setNotice("Défi refusé");
+  });
 
-  const respond = async (accept) => {
-    const from = incoming;
-    setIncoming(null);
-    await api("/api/duel/respond", { from, accept });
-  };
+  if (authLoading) return <main><p className="tagline">Chargement…</p></main>;
 
   if (!user) {
     return (
@@ -157,10 +232,7 @@ export default function Home() {
         <div style={{ maxWidth: 460, margin: "10vh auto" }}>
           <h1>🎉 Kuizz</h1>
           <p className="tagline">Quiz soirée sur la TV. Duels avec classement Elo. Connecte-toi avec ton compte, ou crée-en un.</p>
-          <AuthCard onAuth={(p) => setUser(p.name)} />
-          <p className="tagline">
-            <a href="/gallery">🧪 Galerie des questions</a> — tous les types de questions, pour tester.
-          </p>
+          <AuthCard onAuth={handleAuth} />
         </div>
       </main>
     );
@@ -171,39 +243,78 @@ export default function Home() {
       <h1>🎉 Kuizz</h1>
       <p className="tagline">
         Connecté en tant que <b>{user}</b> ·{" "}
-        <button className="ghost" onClick={logout}>se déconnecter</button> ·{" "}
-        <NotifyToggle /> ·{" "}
-        <a href="/gallery">🧪 Galerie des questions</a> ·{" "}
-        <a href="/logs">🧾 Logs frontend</a>
+        <button className="ghost" onClick={logout} disabled={Boolean(busy)}>se déconnecter</button> ·{" "}
+        <NotifyToggle />
+        {admin && (
+          <>
+            {" · "}<a href="/gallery">🧪 Galerie admin</a>
+            {" · "}<a href="/logs">🧾 Logs admin</a>
+          </>
+        )}
       </p>
 
-      {incoming && (
-        <div className="card" style={{ borderColor: "var(--accent)", marginTop: 16 }}>
-          ⚔️ <b>{incoming}</b> te défie en duel !
+      <div className="notice" role="status" aria-live="polite">{notice}</div>
+
+      {incoming.map((challenge) => (
+        <div key={challenge.from} className="card" style={{ borderColor: "var(--accent)", marginTop: 16 }}>
+          ⚔️ <b>{challenge.from}</b> te défie en duel !
+          <p className="tagline" style={{ margin: "8px 0 0" }}>
+            {challenge.config?.numQuestions ?? 10} questions · Niveau : {LEVELS[challenge.config?.level] ?? "Tous"}
+          </p>
           <div className="row" style={{ marginTop: 10 }}>
-            <button onClick={() => respond(true)}>Accepter</button>
-            <button className="danger" onClick={() => respond(false)}>Refuser</button>
+            <button onClick={() => respond(challenge, true)} disabled={Boolean(busy)}>Accepter</button>
+            <button className="danger" onClick={() => respond(challenge, false)} disabled={Boolean(busy)}>Refuser</button>
           </div>
         </div>
+      ))}
+
+      {activeDuels.length > 0 && (
+        <>
+          <h2>Tes duels en cours</h2>
+          <div className="card">
+            {activeDuels.map((duel) => (
+              <div key={duel.code} className="room-item">
+                <span className="code">{duel.code}</span>
+                <span>{duel.players.filter((name) => name !== user).join(", ")}</span>
+                <span className="badge live">{PHASES[duel.phase] ?? duel.phase}</span>
+                <span className="flex-spacer" />
+                <a className="button ghost" href={`/play?code=${duel.code}`}>Reprendre</a>
+              </div>
+            ))}
+          </div>
+        </>
       )}
 
       <h2>Mode soirée — sur la TV</h2>
       <div className="card">
         <div className="row">
-          <select value={numQ} onChange={(e) => setNumQ(e.target.value)}>
+          <select aria-label="Nombre de questions" value={numQ} onChange={(e) => setNumQ(e.target.value)}>
             {[5, 10, 15, 20, 30].map((n) => <option key={n} value={n}>{n} questions</option>)}
           </select>
-          <select value={qTimeout} onChange={(e) => setQTimeout(e.target.value)}>
+          <select aria-label="Temps par question" value={qTimeout} onChange={(e) => setQTimeout(e.target.value)}>
             {[10, 15, 20, 30, 45, 60].map((s) => <option key={s} value={s}>{s}s par question</option>)}
           </select>
-          <button onClick={createParty}>Créer une soirée</button>
-          <input value={joinCode} onChange={(e) => setJoinCode(e.target.value.toUpperCase())} placeholder="CODE" maxLength={6} style={{ width: 110 }} />
-          <button className="ghost" onClick={joinParty}>Rejoindre</button>
+          <button onClick={createParty} disabled={Boolean(busy)}>{busy === "create-party" ? "Création…" : "Créer une soirée"}</button>
+          <input
+            value={joinCode}
+            onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
+            placeholder="CODE"
+            aria-label="Code de la soirée"
+            maxLength={6}
+            style={{ width: 110 }}
+          />
+          <button className="ghost" onClick={joinParty} disabled={Boolean(busy) || joinCode.trim().length !== 6}>Rejoindre</button>
         </div>
         {partyCode && (
-          <div className="row">
-            Code de la salle : <span className="code-big">{partyCode}</span>
-            <a href={`/tv?code=${partyCode}`} target="_blank" rel="noreferrer"><button className="ghost">📺 Ouvrir l'écran TV</button></a>
+          <div className="card nested-card">
+            <div className="row">
+              Code de la salle : <span className="code-big">{partyCode}</span>
+            </div>
+            <div className="row">
+              <a className="button" href={`/play?code=${partyCode}`}>🎮 Rejoindre sur ce téléphone</a>
+              <a className="button ghost" href={`/tv?code=${partyCode}`} target="_blank" rel="noreferrer">📺 Ouvrir l'écran TV</a>
+            </div>
+            <p className="tagline">Sur les autres téléphones, ouvre la page /play et saisis ce code. L'hôte doit aussi rejoindre sur un téléphone pour répondre.</p>
           </div>
         )}
       </div>
@@ -214,12 +325,12 @@ export default function Home() {
         {live.map((r) => (
           <div key={r.code} className="room-item">
             <span className="code">{r.code}</span>
-            <span className={`badge ${r.phase === "question" || r.phase === "paused" ? "live" : ""}`}>{r.phase}</span>
+            <span className={`badge ${r.phase === "question" || r.phase === "paused" ? "live" : ""}`}>{PHASES[r.phase] ?? r.phase}</span>
             <span>🎁 {r.host}</span>
             <span>👥 {r.players}</span>
             {r.phase !== "lobby" && <span className="tagline">Q{Math.max(1, r.qIndex + 1)}/{r.numQuestions}</span>}
             <span className="flex-spacer" />
-            <button className="ghost" onClick={() => (window.location.href = `/play?code=${r.code}`)}>Rejoindre</button>
+            <a className="button ghost" href={`/play?code=${r.code}`}>{r.phase === "lobby" ? "Rejoindre" : "Regarder"}</a>
           </div>
         ))}
       </div>
@@ -238,14 +349,16 @@ export default function Home() {
               onBlur={() => setSuggestOpen(false)}
               onKeyDown={onOpponentKey}
               placeholder="Pseudo de l'adversaire"
+              aria-label="Pseudo de l'adversaire"
               maxLength={20}
               autoComplete="off"
               role="combobox"
               aria-expanded={suggestOpen && Boolean(typed)}
               aria-autocomplete="list"
+              aria-controls="opponent-suggestions"
             />
             {suggestOpen && typed && (
-              <ul className="combo-list" role="listbox">
+              <ul className="combo-list" role="listbox" id="opponent-suggestions">
                 {suggestions.map((p, i) => (
                   <li key={p.name} role="option" aria-selected={i === suggestActive}>
                     <button
@@ -266,26 +379,25 @@ export default function Home() {
               </ul>
             )}
           </div>
-          <select value={duelNum} onChange={(e) => setDuelNum(e.target.value)}>
+          <select aria-label="Nombre de questions du duel" value={duelNum} onChange={(e) => setDuelNum(e.target.value)}>
             {[4, 6, 10, 14, 20].map((n) => <option key={n} value={n}>{n} questions</option>)}
           </select>
-          <select value={duelLevel} onChange={(e) => setDuelLevel(e.target.value)}>
+          <select aria-label="Niveau du duel" value={duelLevel} onChange={(e) => setDuelLevel(e.target.value)}>
             <option value="all">Tous niveaux</option>
             <option value="easy">Facile</option>
             <option value="medium">Moyen</option>
             <option value="hard">Difficile</option>
           </select>
-          <button onClick={challenge} disabled={!chosen}>⚔️ Défier</button>
+          <button onClick={challenge} disabled={!chosen || Boolean(busy)}>⚔️ Défier</button>
         </div>
         {typed && !chosen && (
           <p className="tagline">Tape un pseudo puis choisis un compte existant dans la liste — les noms inventés sont refusés.</p>
         )}
-        <p className="tagline">Chaque joueur choisit ensuite son thème dans le lobby (ou aléatoire). Le niveau choisi par le défeur s'applique à tout le duel.</p>
-        <div className="notice">{notice}</div>
+        <p className="tagline">Chaque joueur choisit ensuite son thème dans le lobby (ou aléatoire). Le niveau choisi par le défieur s'applique à tout le duel.</p>
       </div>
 
       <h2>Classement (Elo)</h2>
-      <div className="card">
+      <div className="card table-scroll">
         <table className="lb">
           <thead><tr><th>#</th><th>Joueur</th><th>Elo</th><th>V</th><th>D</th><th>N</th></tr></thead>
           <tbody>

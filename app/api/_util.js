@@ -9,4 +9,4 @@ export async function jsonBody(req) {
 }
 
 export const ok = (data, status = 200) => NextResponse.json(data, { status });
-export const err = (message, status = 400) => NextResponse.json({ error: message }, { status });
+export const err = (message, status = 400, headers = {}) => NextResponse.json({ error: message }, { status, headers });

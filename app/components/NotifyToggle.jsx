@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useState } from "react";
 
+const OPT_OUT_KEY = "kuizz-push-opt-out";
+
 function urlBase64ToUint8Array(base64) {
   const padded = base64 + "=".repeat((4 - (base64.length % 4)) % 4);
   const raw = atob(padded.replace(/-/g, "+").replace(/_/g, "/"));
@@ -11,7 +13,7 @@ function urlBase64ToUint8Array(base64) {
 }
 
 export default function NotifyToggle() {
-  const [state, setState] = useState("loading"); // loading | unsupported | prompt | granted | denied | busy
+  const [state, setState] = useState("loading");
   const supported =
     typeof window !== "undefined" &&
     "Notification" in window &&
@@ -21,6 +23,7 @@ export default function NotifyToggle() {
   const subscribe = useCallback(async () => {
     const reg = await navigator.serviceWorker.ready;
     const d = await (await fetch("/api/push/vapid")).json();
+    if (!d.publicKey) throw new Error("push unavailable");
     const sub = await reg.pushManager.subscribe({
       userVisibleOnly: true,
       applicationServerKey: urlBase64ToUint8Array(d.publicKey),
@@ -30,7 +33,8 @@ export default function NotifyToggle() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(sub.toJSON()),
     });
-    return r.ok;
+    if (!r.ok) throw new Error("push subscription failed");
+    return true;
   }, []);
 
   useEffect(() => {
@@ -39,9 +43,12 @@ export default function NotifyToggle() {
       return;
     }
     if (Notification.permission === "granted") {
-      // re-subscribe on load: idempotent upsert, also covers a rotated SW
+      if (localStorage.getItem(OPT_OUT_KEY) === "1") {
+        setState("prompt");
+        return;
+      }
       subscribe()
-        .then((ok) => setState(ok ? "granted" : "prompt"))
+        .then(() => setState("granted"))
         .catch(() => setState("prompt"));
     } else {
       setState(Notification.permission);
@@ -56,8 +63,9 @@ export default function NotifyToggle() {
         setState(perm);
         return;
       }
-      const ok = await subscribe();
-      setState(ok ? "granted" : "prompt");
+      localStorage.removeItem(OPT_OUT_KEY);
+      await subscribe();
+      setState("granted");
     } catch {
       setState("prompt");
     }
@@ -65,24 +73,26 @@ export default function NotifyToggle() {
 
   const disable = async () => {
     setState("busy");
+    localStorage.setItem(OPT_OUT_KEY, "1");
+    let sub = null;
     try {
       const reg = await navigator.serviceWorker.ready;
-      const sub = await reg.pushManager.getSubscription();
+      sub = await reg.pushManager.getSubscription();
       if (sub) {
         await fetch("/api/push/unsubscribe", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ endpoint: sub.endpoint }),
         });
-        await sub.unsubscribe();
       }
+    } catch {} finally {
+      if (sub) await sub.unsubscribe().catch(() => {});
       setState("prompt");
-    } catch {
-      setState("granted");
     }
   };
 
-  if (state === "unsupported" || state === "loading") return null;
+  if (state === "loading") return null;
+  if (state === "unsupported") return <span className="tagline">🔕 Notifications non disponibles sur ce navigateur</span>;
   if (state === "granted") {
     return (
       <button className="ghost" onClick={disable} disabled={state === "busy"} title="Désactiver les notifications de défi">

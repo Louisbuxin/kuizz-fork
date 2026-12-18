@@ -8,6 +8,7 @@ export async function GET(req) {
   const { searchParams } = new URL(req.url);
   const code = (searchParams.get("code") || "").toUpperCase();
   const username = await currentName();
+  let cleanup = () => {};
 
   const stream = new ReadableStream({
     start(controller) {
@@ -15,9 +16,7 @@ export async function GET(req) {
       const send = (ev) => {
         try {
           controller.enqueue(enc.encode(`data: ${JSON.stringify(ev)}\n\n`));
-        } catch {
-          /* closed */
-        }
+        } catch {}
       };
       const unsubs = [];
       if (username) unsubs.push(bus.subscribe(userKey(username), send));
@@ -26,14 +25,22 @@ export async function GET(req) {
         const st = roomState(code);
         if (st) send({ type: "state", state: st });
       }
-      req.signal.addEventListener("abort", () => {
-        for (const u of unsubs) u();
+      const heartbeat = setInterval(() => {
+        try {
+          controller.enqueue(enc.encode(": keep-alive\n\n"));
+        } catch {}
+      }, 15_000);
+      cleanup = () => {
+        clearInterval(heartbeat);
+        for (const unsubscribe of unsubs) unsubscribe();
         try {
           controller.close();
-        } catch {
-          /* already closed */
-        }
-      });
+        } catch {}
+      };
+      req.signal.addEventListener("abort", cleanup, { once: true });
+    },
+    cancel() {
+      cleanup();
     },
   });
 
@@ -42,6 +49,7 @@ export async function GET(req) {
       "Content-Type": "text/event-stream",
       "Cache-Control": "no-cache, no-transform",
       Connection: "keep-alive",
+      "X-Accel-Buffering": "no",
     },
   });
 }

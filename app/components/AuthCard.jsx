@@ -11,6 +11,16 @@ async function post(path, body) {
   return r.json();
 }
 
+const ERRORS = {
+  "wrong username or password": "Nom d'utilisateur ou mot de passe incorrect",
+  "username already taken": "Ce nom d'utilisateur est déjà pris",
+  "username required": "Choisis un nom d'utilisateur",
+  "username and password required": "Saisis ton nom d'utilisateur et ton mot de passe",
+  "password must be at least 8 characters": "Le mot de passe doit contenir au moins 8 caractères",
+  "account claiming is disabled": "Ce compte historique doit être récupéré par un administrateur",
+  "too many requests": "Trop de tentatives. Attends un peu avant de réessayer.",
+};
+
 export default function AuthCard({ subtitle, onAuth }) {
   const [mode, setMode] = useState("login");
   const [username, setUsername] = useState("");
@@ -26,7 +36,7 @@ export default function AuthCard({ subtitle, onAuth }) {
     try {
       const d = await post(`/api/auth/${mode}`, { username, password });
       if (d.player) onAuth(d.player);
-      else setError(d.error || "Connexion impossible");
+      else setError(ERRORS[d.error] ?? d.error ?? "Connexion impossible");
     } catch {
       setError("Impossible de joindre le serveur");
     } finally {
@@ -41,11 +51,11 @@ export default function AuthCard({ subtitle, onAuth }) {
 
   return (
     <div className="card">
-      <div className="chips">
-        <button type="button" className={`chip ${mode === "login" ? "picked" : ""}`} onClick={() => switchMode("login")}>
+      <div className="chips" role="group" aria-label="Authentification">
+        <button type="button" className={`chip ${mode === "login" ? "picked" : ""}`} onClick={() => switchMode("login")} disabled={busy}>
           Se connecter
         </button>
-        <button type="button" className={`chip ${mode === "signup" ? "picked" : ""}`} onClick={() => switchMode("signup")}>
+        <button type="button" className={`chip ${mode === "signup" ? "picked" : ""}`} onClick={() => switchMode("signup")} disabled={busy}>
           Créer un compte
         </button>
       </div>
@@ -55,22 +65,27 @@ export default function AuthCard({ subtitle, onAuth }) {
             value={username}
             onChange={(e) => setUsername(e.target.value)}
             placeholder="Nom d'utilisateur"
+            aria-label="Nom d'utilisateur"
             maxLength={20}
             autoComplete="username"
+            required
           />
           <input
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            placeholder="Mot de passe"
+            placeholder="Mot de passe (8 caractères min.)"
+            aria-label="Mot de passe"
             autoComplete={mode === "login" ? "current-password" : "new-password"}
+            minLength={mode === "signup" ? 8 : undefined}
+            required
           />
           <button type="submit" disabled={busy}>
-            {mode === "login" ? "Se connecter" : "Créer un compte"}
+            {busy ? "Patience…" : mode === "login" ? "Se connecter" : "Créer un compte"}
           </button>
         </div>
       </form>
-      <div className="notice">{error}</div>
+      <div className="notice" role="alert">{error}</div>
       {subtitle && <p className="tagline">{subtitle}</p>}
     </div>
   );

@@ -7,44 +7,75 @@ import QuestionVisual from "./question/index.jsx";
 import TimerBar from "./TimerBar.jsx";
 import AuthCard from "./AuthCard.jsx";
 
+const LEVELS = { easy: "Facile", medium: "Moyen", hard: "Difficile" };
+
 async function api(path, data) {
   const r = await fetch(path, {
     method: data ? "POST" : "GET",
     headers: { "Content-Type": "application/json" },
     body: data ? JSON.stringify(data) : undefined,
   });
-  return r.json();
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.error || `Erreur ${r.status}`);
+  return d;
 }
 
 export default function PlayerPad() {
   const params = useSearchParams();
   const code = (params.get("code") || "").toUpperCase();
   const [user, setUser] = useState(null);
+  const [authLoading, setAuthLoading] = useState(true);
   const [themes, setThemes] = useState([]);
   const [picked, setPicked] = useState(null);
-  const state = useRoomState(code);
+  const [notice, setNotice] = useState("");
+  const [busy, setBusy] = useState("");
+  const { state, error: roomError, connected } = useRoomState(code);
+  const me = state?.players.find((p) => p.name === user);
+  const joined = Boolean(me);
+  const phase = state?.phase;
+  const mode = state?.mode;
+
+  const run = async (key, action) => {
+    if (busy) return;
+    setBusy(key);
+    setNotice("");
+    try {
+      await action();
+    } catch (error) {
+      setNotice(`❌ ${error.message || "Impossible de joindre le serveur"}`);
+    } finally {
+      setBusy("");
+    }
+  };
 
   useEffect(() => {
     api("/api/me")
       .then((d) => setUser(d.player?.name ?? null))
-      .catch(() => {});
-    api("/api/themes").then((d) => setThemes(d.themes ?? []));
+      .catch(() => setUser(null))
+      .finally(() => setAuthLoading(false));
+    api("/api/themes").then((d) => setThemes(d.themes ?? [])).catch(() => setNotice("Impossible de charger les thèmes"));
   }, []);
 
   useEffect(() => {
     if (state) {
-      const me = state.players.find((p) => p.name === user);
-      if (me) setPicked(me.theme);
+      const current = state.players.find((p) => p.name === user);
+      if (current) setPicked(current.theme);
     }
   }, [state, user]);
 
   useEffect(() => {
-    if (!user || !state || state.phase !== "lobby" || state.mode !== "party") return;
-    if (state.players.some((p) => p.name === user)) return;
-    api("/api/party/join", { code });
-  }, [user, state, code]);
+    if (!user || phase !== "lobby" || mode !== "party" || joined) return;
+    let cancelled = false;
+    api("/api/party/join", { code }).catch((error) => {
+      if (!cancelled) setNotice(`❌ ${error.message}`);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [user, phase, mode, code, joined]);
 
   if (!code) return <main><p>Code de salle manquant.</p></main>;
+  if (authLoading) return <main><p className="tagline">Chargement…</p></main>;
 
   if (!user) {
     return (
@@ -58,85 +89,147 @@ export default function PlayerPad() {
     );
   }
 
-  if (!state) return <main><p>Chargement…</p></main>;
+  if (!state) {
+    return (
+      <main>
+        <p className={roomError ? "notice" : "tagline"} role={roomError ? "alert" : undefined}>
+          {roomError || "Chargement…"}
+        </p>
+        {roomError && <a className="button ghost" href="/">Retour à l'accueil</a>}
+      </main>
+    );
+  }
 
-  const me = state.players.find((p) => p.name === user);
   const q = state.question;
-  const myAnswered = q && q.answered.includes(user);
+  const myAnswered = Boolean(q && q.answered.includes(user));
+  const result = state.results?.[user];
+  const spectating = !me;
+  const themeName = (id) => themes.find((t) => t.id === id)?.name ?? id;
+  const themeIcon = (id) => themes.find((t) => t.id === id)?.icon ?? "";
+
+  const pickTheme = (theme) => run(`theme-${theme}`, async () => {
+    await api("/api/party/pick-theme", { code, theme });
+    setPicked(theme);
+  });
+
+  const submitAnswer = (answer) => run(`answer-${answer}`, async () => {
+    await api("/api/answer", { code, answer });
+  });
+
+  const startDuel = () => {
+    if (state.players.some((p) => !p.theme) && !window.confirm("Des thèmes n'ont pas été choisis. Les attribuer aléatoirement et lancer ?")) return;
+    run("start-duel", () => api("/api/duel/start", { code }));
+  };
+
+  const leaveLobby = () => run("leave", async () => {
+    await api(state.mode === "duel" ? "/api/duel/cancel" : "/api/party/leave", { code });
+    window.location.href = "/";
+  });
+
+  const rematch = () => {
+    const opponent = state.players.find((p) => p.name !== user);
+    if (!opponent) return;
+    run("rematch", async () => {
+      await api("/api/duel/challenge", {
+        to: opponent.name,
+        numQuestions: state.numQuestions,
+        level: state.level,
+      });
+      setNotice(`⚔️ Revanche proposée à ${opponent.name}`);
+    });
+  };
 
   return (
     <main>
       <h1 style={{ fontSize: "1.6rem" }}>🎮 {state.code} · {user}</h1>
+      {!connected && <p className="notice" role="status">Reconnexion au direct… les actions peuvent être refusées hors ligne.</p>}
+      {roomError && state && <p className="notice" role="status">{roomError}</p>}
+      <div className="notice" role="status" aria-live="polite">{notice}</div>
 
       {state.phase === "lobby" && (
         <div className="card">
           <h2>
             {state.mode === "duel"
               ? `⚔️ Duel${state.players.find((p) => p.name !== user) ? ` contre ${state.players.find((p) => p.name !== user).name}` : ""}`
-              : `Choisis ton thème ${me?.theme ? "" : "(ou aléatoire)"}`}
+              : spectating ? "Entrée dans le lobby…" : `Choisis ton thème ${me?.theme ? "" : "(ou aléatoire)"}`}
           </h2>
           {state.mode === "duel" && (
             <p className="tagline">
-              {state.numQuestions} questions · Niveau : {state.level ? ({ easy: "Facile", medium: "Moyen", hard: "Difficile" })[state.level] : "Tous"}
+              {state.numQuestions} questions · Niveau : {LEVELS[state.level] ?? "Tous"}
             </p>
           )}
-          {!me && <p className="tagline">Entrée dans la salle…</p>}
-          <div className="theme-grid">
-            {themes.map((t) => (
+          {spectating && <p className="tagline">Si la salle ne te rejoint pas automatiquement, vérifie le code ou réessaie.</p>}
+          {!spectating && (
+            <div className="theme-grid">
+              {themes.map((t) => (
+                <button
+                  key={t.id}
+                  className={`theme-btn ${picked === t.id ? "picked" : ""}`}
+                  onClick={() => pickTheme(t.id)}
+                  disabled={Boolean(busy)}
+                  aria-pressed={picked === t.id}
+                >
+                  <span className="icon">{t.icon}</span>
+                  {t.name}
+                </button>
+              ))}
               <button
-                key={t.id}
-                className={`theme-btn ${picked === t.id ? "picked" : ""}`}
-                onClick={async () => { await api("/api/party/pick-theme", { code, theme: t.id }); setPicked(t.id); }}
+                className={`theme-btn ${picked === "random" ? "picked" : ""}`}
+                onClick={() => pickTheme("random")}
+                disabled={Boolean(busy)}
+                aria-pressed={picked === "random"}
               >
-                <span className="icon">{t.icon}</span>
-                {t.name}
+                <span className="icon">🎲</span>
+                Aléatoire
               </button>
-            ))}
-            <button
-              className={`theme-btn ${picked === "random" ? "picked" : ""}`}
-              onClick={async () => { await api("/api/party/pick-theme", { code, theme: "random" }); setPicked("random"); }}
-            >
-              <span className="icon">🎲</span>
-              Aléatoire
-            </button>
-          </div>
-          {state.mode === "duel" ? (
-            <div className="row" style={{ marginTop: 12 }}>
-              <button onClick={() => api("/api/duel/start", { code })}>⚔️ Lancer le duel</button>
-              <span className="tagline">Chaque joueur répond à {Math.ceil(state.numQuestions / 2)} questions de son thème.</span>
             </div>
-          ) : (
-            <p className="tagline">En attente du lancement par l'hôte…</p>
           )}
+          {state.mode === "duel" && !spectating ? (
+            <div className="row" style={{ marginTop: 12 }}>
+              <button onClick={startDuel} disabled={Boolean(busy)}>⚔️ Lancer le duel</button>
+              <button className="ghost" onClick={leaveLobby} disabled={Boolean(busy)}>Annuler le duel</button>
+              <p className="tagline">Vous répondez à chaque question ; les thèmes alternent à chaque tour.</p>
+            </div>
+          ) : state.mode === "party" && !spectating ? (
+            <div className="row">
+              <p className="tagline">En attente du lancement par l'hôte…</p>
+              <button className="ghost" onClick={leaveLobby} disabled={Boolean(busy)}>Quitter le lobby</button>
+            </div>
+          ) : null}
         </div>
       )}
 
       {(state.phase === "question" || state.phase === "reveal" || state.phase === "paused") && q && (
         <div className="card question-wrap">
-          <div className="owner-tag">{q.owner ? `Question de ${q.owner}` : q.theme} · {state.qIndex + 1}/{state.numQuestions}</div>
+          <div className="owner-tag">
+            {q.owner ? `Question de ${q.owner}` : themeName(q.theme)} · {themeName(q.theme)} · {state.qIndex + 1}/{state.numQuestions}
+          </div>
           <QuestionVisual
             type={q.type}
             visual={q.visual}
             silent={state.mode === "party"}
             autoplay={state.mode === "duel"}
             stop={state.phase === "reveal" || state.paused}
+            paused={state.paused}
           />
           <div className="prompt">{q.prompt}</div>
-          <TimerBar deadline={q.deadline} total={q.total} paused={state.paused} />
+          <TimerBar deadline={q.deadline} total={q.total} paused={state.paused} remaining={q.remaining} />
           {state.paused && <p className="notice">⏸ Pause par l'hôte…</p>}
+          {spectating && <p className="notice">👀 Mode spectateur — les réponses sont désactivées.</p>}
           <div className="opts">
             {q.options.map((opt, i) => {
               let cls = `opt opt-${i % 4}`;
               if (q.answer !== undefined) {
                 if (i === q.answer) cls += " correct";
-                else if (myAnswered) cls += " dim";
+                else if (result?.answer === i) cls += " wrong";
+                else cls += " dim";
               }
               return (
                 <button
                   key={i}
                   className={cls}
-                  disabled={state.phase !== "question" || myAnswered}
-                  onClick={() => api("/api/answer", { code, answer: i })}
+                  disabled={spectating || state.phase !== "question" || myAnswered || Boolean(busy)}
+                  onClick={() => submitAnswer(i)}
                 >
                   {opt}
                 </button>
@@ -144,9 +237,13 @@ export default function PlayerPad() {
             })}
           </div>
           {state.phase === "question" && myAnswered && <p className="notice">Réponse verrouillée ✅</p>}
-          {state.phase === "reveal" && state.results && (
+          {state.phase === "reveal" && state.results && me && (
             <p className="notice">
-              {state.results[user]?.correct ? `Correct ! +${state.results[user].gained}` : "Faux 😅"}
+              {!result?.answered
+                ? `Pas de réponse · La bonne réponse était ${q.options[q.answer]}`
+                : result.correct
+                  ? `Correct ! +${result.gained}`
+                  : `Faux 😅 · La bonne réponse était ${q.options[q.answer]}`}
             </p>
           )}
         </div>
@@ -155,12 +252,17 @@ export default function PlayerPad() {
       {state.phase === "ended" && state.final && (
         <div className="card">
           <h2>{state.mode === "duel" ? "⚔️ Résultat du duel" : "🏁 Scores finaux"}</h2>
-          {state.mode === "duel" && (
+          {state.final.draw ? (
+            <p className="notice">🤝 Égalité : {state.final.winners.join(" et ")}</p>
+          ) : state.final.winner ? (
+            <p className="notice">🏆 {state.final.winner} gagne !</p>
+          ) : null}
+          {state.mode === "duel" && state.players.length === 2 && (
             <>
               <div className="duel-score">
-                <span className="duel-score-name">{state.final.ranking[1]?.name}</span>
-                <span className="duel-score-num">{state.final.ranking[1]?.score} – {state.final.ranking[0]?.score}</span>
-                <span className="duel-score-name">{state.final.ranking[0]?.name}</span>
+                <span className="duel-score-name">{state.players[0].name}</span>
+                <span className="duel-score-num">{state.players[0].score} – {state.players[1].score}</span>
+                <span className="duel-score-name">{state.players[1].name}</span>
               </div>
               {state.final.rounds?.length > 0 && (
                 <div className="rounds">
@@ -177,7 +279,7 @@ export default function PlayerPad() {
                         />
                         <div className="round-theme">
                           <span className="round-num">Tour {i + 1}</span>
-                          {themes.find((t) => t.id === r.theme)?.icon} {themes.find((t) => t.id === r.theme)?.name ?? r.theme}
+                          {themeIcon(r.theme)} {themeName(r.theme)}
                         </div>
                         <div
                           className={`round-bar right ${gb > ga ? "win" : draw && gb > 0 ? "draw" : "lose"}`}
@@ -190,23 +292,26 @@ export default function PlayerPad() {
               )}
             </>
           )}
+          {state.final.eloPending && <p className="tagline">Mise à jour du classement Elo…</p>}
+          {state.final.eloError && <p className="notice">❌ Le score est terminé, mais le classement Elo n'a pas pu être enregistré.</p>}
           {state.final.elo && (
             <div className="chips">
-              {Object.entries(state.final.elo).map(([n, e]) => (
-                <span key={n} className="chip">{n}: {e.elo} ({e.delta >= 0 ? `+${e.delta}` : e.delta})</span>
+              {Object.entries(state.final.elo).map(([name, e]) => (
+                <span key={name} className="chip">{name}: {e.elo} ({e.delta >= 0 ? `+${e.delta}` : e.delta})</span>
               ))}
             </div>
           )}
           <div className="scoreboard">
             {state.final.ranking.map((r, i) => (
               <div key={r.name} className={`score-row ${r.name === user ? "me" : ""}`}>
-                <span>{i + 1}. {r.name}</span>
+                <span>{r.rank ?? i + 1}. {r.name}</span>
                 <b>{r.score}</b>
               </div>
             ))}
           </div>
           <div className="row" style={{ marginTop: 16 }}>
-            <a href="/"><button className="ghost">Retour à l'accueil</button></a>
+            <a className="button ghost" href="/">Retour à l'accueil</a>
+            {state.mode === "duel" && !spectating && <button onClick={rematch} disabled={Boolean(busy)}>⚔️ Proposer une revanche</button>}
           </div>
         </div>
       )}
