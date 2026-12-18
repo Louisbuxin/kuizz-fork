@@ -371,3 +371,49 @@ button.chip.picked { border-color: var(--accent); color: var(--accent); backgrou
 .round-num { color: var(--muted); font-weight: 600; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; }
 
 .paused-banner { font-size: 1.4rem; color: var(--accent); margin: 10px 0; animation: code-pulse 2s ease-in-out infinite; }
+
+.button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  background: linear-gradient(140deg, #ffe09a, var(--accent)); color: #2b1a00;
+  border: 1px solid transparent; border-radius: 12px; padding: 12px 18px;
+  font-size: 1rem; font-weight: 700; line-height: 1.2; cursor: pointer;
+  box-shadow: 0 6px 18px #ffd1662e, inset 0 1px 0 #fff5;
+  transition: transform 0.1s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+.button:hover { filter: brightness(1.05); text-decoration: none; transform: translateY(-1px); }
+.button.ghost { background: #ffffff14; color: var(--text); border-color: var(--card-border); box-shadow: none; }
+.button.ghost:hover { background: #ffffff22; }
+.nested-card { margin-top: 14px; box-shadow: none; background: #00000018; }
+.table-scroll { overflow-x: auto; }
+.table-scroll .lb { min-width: 560px; }
+.question-wrap .timer { position: sticky; top: 8px; z-index: 5; backdrop-filter: blur(8px); }
+button.chip { min-height: 44px; }
+main {
+  padding-left: max(16px, env(safe-area-inset-left));
+  padding-right: max(16px, env(safe-area-inset-right));
+  padding-bottom: max(64px, env(safe-area-inset-bottom));
+}
+button:focus-visible, .button:focus-visible, a:focus-visible {
+  outline: 3px solid var(--accent); outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .opts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .opt { font-size: 1rem; padding: 14px 10px; min-height: 58px; overflow-wrap: anywhere; }
+  .gallery-card .opts { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: minmax(0, 1fr); }
+  .code-big { font-size: 2.5rem; }
+  .round { grid-template-columns: minmax(36px, 1fr) minmax(120px, auto) minmax(36px, 1fr); }
+  .round-theme { white-space: normal; text-align: center; }
+  .duel-score { gap: 10px; }
+  .duel-score-num { font-size: 2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

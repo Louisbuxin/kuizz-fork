@@ -3,13 +3,14 @@
 import { useEffect, useRef, useState } from "react";
 
 const LABELS = {
-  idle: "▶ Play the clip",
+  idle: "▶ Écouter l'extrait",
   playing: "⏸ Pause",
-  error: "↻ Retry",
+  error: "↻ Réessayer",
 };
 
-export default function AudioVisual({ visual, autoplay = false, silent = false, stop = false }) {
+export default function AudioVisual({ visual, autoplay = false, silent = false, stop = false, paused = false }) {
   const audio = useRef(null);
+  const resumeAfterStop = useRef(false);
   const [status, setStatus] = useState("idle");
 
   useEffect(() => {
@@ -31,35 +32,46 @@ export default function AudioVisual({ visual, autoplay = false, silent = false, 
   }, []);
 
   useEffect(() => {
+    resumeAfterStop.current = false;
     setStatus("idle");
     const el = audio.current;
-    if (!el || !autoplay) return;
+    if (!el || !autoplay || stop) return;
     el.currentTime = 0;
-    el.play().catch(() => setStatus("idle"));
+    el.play().catch(() => setStatus("error"));
   }, [visual, autoplay]);
 
   useEffect(() => {
-    if (stop) audio.current?.pause();
+    const el = audio.current;
+    if (!el) return;
+    if (stop) {
+      if (!el.paused) {
+        resumeAfterStop.current = true;
+        el.pause();
+      }
+    } else if (resumeAfterStop.current) {
+      resumeAfterStop.current = false;
+      el.play().catch(() => setStatus("error"));
+    }
   }, [stop]);
 
-  if (silent) return <div className="audio-hint">🔊 Listen to the clip on the TV screen</div>;
+  if (silent) return <div className="audio-hint">🔊 Écoute l'extrait sur l'écran TV</div>;
 
   const toggle = () => {
     const el = audio.current;
-    if (!el) return;
+    if (!el || stop) return;
     if (status === "playing") {
+      resumeAfterStop.current = false;
       el.pause();
       return;
     }
-    el.currentTime = 0;
     el.play().catch(() => setStatus("error"));
   };
 
   return (
     <div className="audio">
       <audio ref={audio} src={`/api/clip/${visual}`} preload="auto" />
-      <button className="audio-btn" onClick={toggle} aria-label="blindtest clip">
-        {LABELS[status]}
+      <button className="audio-btn" onClick={toggle} aria-label="Lecteur de l'extrait" disabled={stop}>
+        {paused ? "⏸ Extrait en pause" : LABELS[status]}
       </button>
     </div>
   );

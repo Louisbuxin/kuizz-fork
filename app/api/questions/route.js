@@ -1,7 +1,7 @@
 import { ALL_QUESTIONS, THEMES } from "../../../lib/questions/loader.js";
 import { LEVELS } from "../../../lib/questions/types.js";
 import { QUESTION_TYPES } from "../../../lib/questions/types.js";
-import { currentPlayer } from "../../../lib/auth.js";
+import { currentPlayer, isAdmin } from "../../../lib/auth.js";
 import { ok, err } from "../_util.js";
 
 export const dynamic = "force-dynamic";
@@ -10,6 +10,7 @@ export const runtime = "nodejs";
 export async function GET() {
   const player = await currentPlayer();
   if (!player) return err("sign in required", 401);
+  if (!isAdmin(player.name)) return err("admin access required", 403);
   const counts = {};
   const levelCounts = {};
   for (const q of ALL_QUESTIONS) {

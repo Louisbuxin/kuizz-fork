@@ -1,149 +1,119 @@
 # Kuizz
 
-Multiplayer trivia game to play with friends, built with Next.js (App Router; the only extra runtime dependency is `web-push`, for notifications).
+Multiplayer trivia game to play with friends, built with Next.js (App Router), React, SQLite/Postgres and Web Push.
 
-- **Party mode** — a host creates a quiz (number of questions + per-question timeout), everyone joins with a room code on their phone, the big screen goes on the TV, and each player picks their own theme (or random). Questions are served turn by turn from each player's theme. The host can **pause/resume** the game at any time.
-- **Live parties** — the home page lists every ongoing party (code, host, players, progress) with a one-tap join.
-- **Duel mode** — challenge a registered player picked from a live autocomplete over existing accounts (`/api/players`
-  feeds the search; the API answers 404 for a name that has no account, so no challenge can be sent into the void). 1v1,
-  timed questions, Elo rating updates after every duel.
-- **Blindtest** — `audio` questions play a 30-second Deezer preview on the TV screen; the phones only show the
-  prompt and options, so nobody can read the track title. Music themes ask for the artist, movie themes for the film
-  behind the score. The host can pause, which pauses the clip too.
+- **Party mode** — a host creates a quiz (number of questions + per-question timeout), everyone joins with a room code on their phone, and the big screen goes on the TV. Each player picks a theme or random; questions alternate between players. The host can pause/resume, skip the reveal, or cancel a lobby. Guests can leave a lobby, and latecomers can follow as spectators.
+- **Live parties** — signed-in players see ongoing parties (code, host, players, progress) on the home page. The room-list API also requires an account.
+- **Duel mode** — challenge a registered player from live autocomplete. Challenges have configurable question count/difficulty, expire after one hour by default, and persist across restarts. The home page restores incoming challenges and offers a Reprendre link for active duels, including after a push notification opened a closed app.
+- **Fair results** — options are shuffled server-side at draw time with the answer index remapped. Ties produce shared ranks and an explicit draw; Elo updates are zero-sum and transactional.
+- **Blindtest** — audio questions use 30-second Deezer previews. Party phones direct players to the TV; duel phones can play the clip themselves. Pause/resume preserves the clip position, and blocked autoplay offers a manual retry button.
 - **Leaderboard** — global Elo rankings.
-- **Room lifecycle** — ended rooms are cleaned up automatically, and stale lobbies/paused rooms are swept after 2h of inactivity.
-- **Question gallery** (`/gallery`) — every question in the bank, grouped by type and filtered by theme, rendered with the
-  same components as the game. Click an option to test the reveal, or reveal every answer at once. It shows the answer
-  key, so it requires a signed-in account.
-- **Accounts** — username + password sign-up and sign-in (scrypt hashes, 30-day HttpOnly cookie sessions). Every game
-  action is attributed to the signed-in account, so a username in a request body no longer grants anything.
-- **PWA + notifications** — installable app (manifest, generated icons, service worker with offline caching) and Web Push
-  notifications when someone challenges you to a duel, delivered even when the app is closed.
+- **Admin gallery** (`/gallery`) — the complete answer key, grouped by type and filtered by theme/level. It is restricted to configured admins so ordinary players cannot look up answers during ranked games.
+- **Accounts** — username + password sign-up/sign-in (scrypt hashes, 30-day HttpOnly cookie sessions). New passwords require at least 8 characters; login and signup resolve case-variant usernames to the existing account.
+- **PWA + notifications** — installable app, static-shell caching, and Web Push duel challenges. Notification opt-out survives reloads. Offline caching does not make live gameplay available without a server connection.
 
 ## Architecture
 
 ```
-questions/bank.json        # data-only question bank — easy to regenerate/extend
-lib/auth.js                # accounts: scrypt password hashes + signed-in session helpers
+questions/bank.json        # data-only question bank
+lib/auth.js                # accounts, admin checks, scrypt hashes + session helpers
+lib/rate-limit.js          # fixed-window in-memory rate limits
 lib/questions/types.js     # question TYPE registry (text, truefalse, flag, emoji, map, audio)
 lib/questions/loader.js    # validates bank.json against the type registry
-lib/questions/countries.js # generated silhouette paths (Natural Earth 50m)
-scripts/build-country-paths.mjs # regenerates them — npm run countries
-lib/questions/clips.js     # generated Deezer track catalogue for `audio` questions — npm run clips
-scripts/build-audio-clips.mjs # resolves/validates them against the Deezer API
-app/api/clip/[id]/route.js # turns a track id into a fresh preview stream, cached until the signed URL expires
-lib/game/engine.js         # generic quiz flow: phases, timers, scoring, public state
-lib/game/modes/            # MODE plugins (party.js, duel.js) registered in modes/index.js
-lib/game/bus.js            # pub/sub interface (in-memory; swap for Redis later)
-lib/game/rooms.js          # in-memory room registry
-lib/store/sqlite.js        # opens data/kuizz.db, creates the tables, imports legacy players.json
-lib/store/players.js       # player/Elo store + password hashes (SQLite or Postgres)
-lib/store/sessions.js      # session tokens (hashed) for the sign-in cookie
-app/api/*/route.js         # REST + SSE endpoints, dispatching to game modes
-app/api/questions/route.js # full answer key for /gallery — signed-in accounts only
-app/components/question/   # client visual registry: one component per question type (AudioVisual plays the clip)
-app/components/Gallery.jsx # /gallery: all questions, grouped by type, click to reveal
+lib/game/questions.js      # server-side option shuffling with answer remapping
+lib/game/engine.js         # generic quiz flow, timers, scoring, ties, public state
+lib/game/modes/            # MODE plugins (party.js, duel.js)
+lib/game/persist.js        # room serialization, restore-before-traffic and reliable flushing
+lib/store/challenges.js    # persistent, expiring duel challenges (SQLite or Postgres)
+lib/store/players.js       # player/Elo store + transactional result writes
+lib/store/rooms.js         # persisted room state
+app/api/*/route.js         # REST + SSE endpoints dispatching to game modes
+app/components/question/   # client visual registry, one component per question type
+instrumentation.js         # waits for room restoration before accepting traffic
+scripts/lint-questions.mjs # content coverage, balance and integrity checks
+scripts/*.test.mjs         # focused unit/integration-store tests
+scripts/smoke.mjs          # production-server end-to-end smoke test
 ```
 
-Adding a question type: add an entry in `lib/questions/types.js`, a visual component in
-`app/components/question/` (registered in its `index.jsx`), and questions in `questions/bank.json`.
+Adding a question type: add an entry in `lib/questions/types.js`, a visual component in `app/components/question/` (registered in `index.jsx`), and questions in `questions/bank.json`.
 Adding a game mode: create `lib/game/modes/<mode>.js` and register it in `lib/game/modes/index.js`.
 
-Map silhouettes are generated rather than hand-drawn: `npm run countries` reads Natural Earth 50m TopoJSON
-(`world-atlas`, a dev dependency) and writes `lib/questions/countries.js` for every country referenced by a `map`
-question. Each country is squeezed by its mean latitude and normalised into its own 100×100 frame, keeping only
-islands near the mainland, then simplified with Douglas–Peucker (`KUIZZ_MAP_TOLERANCE`, default `0.25`;
-`KUIZZ_MAP_SOURCE` picks another resolution, e.g. `countries-110m.json`). A `map` question whose `visual` has no
-silhouette fails the loader at startup, so re-run the script after adding one.
+Map silhouettes are generated with `npm run countries`; audio catalogue metadata is regenerated with `npm run clips`. The loader fails at startup for unknown maps, tracks, types, levels, or invalid answers.
+
+## Question integrity
+
+`npm run lint:questions` checks:
+
+- valid answers, 2/4 options, no duplicate options or duplicate questions;
+- at least 30 questions per theme and 10 per theme/difficulty, covering the maximum party/duel draw without repetition;
+- true/false balance globally and within each theme.
+
+The raw bank does not need balanced answer positions because every served question is shuffled server-side. The unit and smoke tests verify that shuffling always preserves the correct option.
 
 ## Blindtest clips
 
-`audio` questions store a Deezer track id in `visual` and a human-readable credit in `source`:
+`audio` questions store a Deezer track id in `visual` and a human-readable credit in `source`. `/api/clip/<id>` resolves a fresh preview and caches it until shortly before the signed URL expires. Only track ids listed in `lib/questions/clips.js` are served.
 
-```json
-{ "theme": "movies", "type": "audio", "prompt": "Which film is this music from?", "visual": "6524423",
-  "source": "Inception (2010) — Time, Hans Zimmer",
-  "options": ["Interstellar", "The Dark Knight", "Inception", "Blade Runner 2049"], "answer": 2 }
-```
-
-Deezer preview URLs are signed and expire, so the bank never stores a URL: the TV plays `/api/clip/<id>`, which asks
-the Deezer API for a fresh 30-second preview and caches it until shortly before it expires. Only track ids listed in
-`lib/questions/clips.js` are served, so the route is not an open proxy. Playback needs outbound HTTPS to
-`api.deezer.com` and the Deezer CDN at runtime, but no API key — Deezer previews are free and keyless.
-
-`npm run clips` regenerates `lib/questions/clips.js` from every `audio` question in the bank and fails loudly when a
-track id is unknown, has no preview stream, or when the `answer` option does not appear in the `source` credit — that
-last check is what keeps a blindtest answer from drifting away from the actual clip. `--force` writes anyway.
-
-Audio questions credit the artist/label on screen at reveal; the previews still belong to their rights holders.
+Playback needs outbound HTTPS to `api.deezer.com` and the Deezer CDN at runtime. `npm run clips` validates ids, preview availability, and answer/credit consistency. Test every clip on the actual event device and network before a live party.
 
 ## Run
 
 ```bash
-mise install       # or: proto install — Node 26 is pinned in .mise.toml / .prototools / .node-version
-npm install
+mise install       # or: proto install — Node 26 is pinned
+npm ci
 npm run dev        # http://localhost:3000
 ```
 
-Open `/` for the host screen and lobby list, `/tv?code=CODE` on the TV for the shared screen, and `/play?code=CODE` on
-each phone. Open `/gallery` to review every question type at once.
+Open `/` to create/join a party or manage duels, `/tv?code=CODE` on the TV, and `/play?code=CODE` on each phone. After creating a party, the host should open both the TV link and the phone join link; the host is also a player.
 
-## Accounts
+## Accounts and admins
 
-Players create an account with a username and a password (at least 4 characters) on `/`, `/play` or `/gallery`, then
-stay signed in through an HttpOnly `kuizz_session` cookie for 30 days. Passwords are stored as scrypt hashes with a
-per-account salt; session tokens are stored hashed, so nothing readable is kept server-side. Log out from the home page.
+Players create an account on `/` or `/play`. Passwords are stored as scrypt hashes with per-account salts; session tokens are stored hashed. Game actions always use the signed-in account, never a username supplied in the request body.
 
-Host controls (start, pause, next) live on the TV screen and work when that browser is signed in as the host — the usual
-"create a party, open the TV link" flow shares the same browser session.
+Set `KUIZZ_ADMIN_USERNAMES` to a comma-separated list of usernames allowed to open the answer-key gallery and read/clear frontend logs:
 
-Names that exist in the store from before accounts existed have no password yet: the first sign-up for such a name
-claims it and sets the password.
+```bash
+KUIZZ_ADMIN_USERNAMES=alice,bob
+```
 
-## PWA & push notifications
+Without this variable, the game works but gallery/logs are inaccessible. Log ingestion requires a signed-in account, is size/rate limited, and strips URL query strings before storage. Log reading and deletion require an admin.
 
-The app is installable ("Add to home screen"): `app/manifest.js` serves the manifest, `app/icon.svg` the favicon and
-`public/icons/*.png` the PWA icons (regenerate with `npm run icons` — `scripts/build-icons.mjs` draws them with a
-hand-rolled PNG encoder, no deps). `public/sw.js` is registered by `app/components/PwaRegister.jsx` in production
-builds only: it precaches the app shell, serves `/_next/static/` and `/icons/` cache-first, never touches `/api/`
-(so SSE streams keep working), and handles `push` / `notificationclick` to show and open duel challenges.
+Legacy names without a password can be claimed at first signup for backwards compatibility. Set `KUIZZ_ALLOW_LEGACY_CLAIMS=0` to disable this during a public event; an administrator must then recover those accounts directly in the store.
 
-When a duel challenge is created, `lib/game/modes/duel.js` fires `sendChallengePush()` (`lib/push.js`, best-effort)
-alongside the usual SSE event. The browser subscribes through the 🔔 button on the home page
-(`app/components/NotifyToggle.jsx`) and the subscription is stored per player in the `push_subscriptions` table via
-`POST /api/push/subscribe` (`/api/push/vapid` exposes the public key, `/api/push/unsubscribe` removes it).
+Host controls (start, pause, next, cancel) live on the TV screen and work when that browser is signed in as the host. Either duelist can start or cancel a duel lobby. A rematch can be proposed from the duel result screen.
 
-VAPID keys come from `VAPID_PUBLIC_KEY` / `VAPID_PRIVATE_KEY` when set (generate a pair with
-`npx web-push generate-vapid-keys`); otherwise they are generated once and stored in `data/vapid.json`, so mount the
-Railway volume at `/app/data` (or set the env vars) to keep push subscriptions valid across deploys. Push needs a
-secure context: it works on the `*.railway.app` HTTPS URL and on `localhost` in dev.
+## Challenges and push notifications
 
-## Storage
+Pending challenges are stored in SQLite/Postgres, not only in memory. `KUIZZ_CHALLENGE_TTL_MS` controls their lifetime (minimum 60 seconds, default one hour). `GET /api/duel/challenges` returns the signed-in player's incoming challenges and active duels.
 
-Accounts, sessions, Elo and push subscriptions live in a single SQLite database at `data/kuizz.db` (WAL mode), opened
-through Node's built-in `node:sqlite` — no extra dependency, Node 26 on the pinned toolchain. `KUIZZ_DATA_DIR` moves
-the folder (used by the smoke test). On first open, a legacy `data/players.json` is imported and renamed to
-`players.json.migrated`.
+Web Push requires a secure context and a supported browser; some mobile browsers require installing the PWA first. Set stable `VAPID_PUBLIC_KEY` / `VAPID_PRIVATE_KEY` values and optionally `VAPID_SUBJECT` (a contact `mailto:` or URL). Without environment keys, a pair is generated in the data directory and must survive deploys on a mounted volume.
 
-Set `DATABASE_URL` and the stores switch to Postgres instead (`players`, `sessions` and `push_subscriptions` tables,
-created on boot), which is the option that allows more than one replica.
+## Storage and persistence
+
+SQLite lives at `data/kuizz.db` by default (WAL mode); `KUIZZ_DATA_DIR` moves it. Tables cover players, sessions, rooms, push subscriptions, and duel challenges. Set `DATABASE_URL` to use Postgres instead; tables are created on boot.
+
+Room restoration finishes before the Node server accepts traffic. Flushes are serialized, failed writes remain dirty for retry, and Elo result writes are transactional. Rematches wait for earlier Elo writes involving the same players, and a player cannot enter two active duels simultaneously.
+
+**Run a single replica.** Rooms, SSE subscriptions, rate limits, and challenge notifications still have in-memory coordination; Postgres alone does not make multiple replicas safe.
 
 ## Test
 
 ```bash
 npm run build
-npm test           # end-to-end smoke test on loopback (spawns next start)
+npm test
 ```
 
-The smoke test runs on its own SQLite file (`KUIZZ_DATA_DIR=data/test`) and covers the account flow (sign-up, wrong
-password, duplicate username, sign-out), the gallery catalogue being closed to anonymous requests, the PWA assets
-(manifest, service worker, icons) and push subscription endpoints, the full party + duel
-flows using per-player session cookies, and a server restart to prove accounts, Elo and sessions survive it.
+`npm test` runs:
+
+1. focused unit/store tests (`npm run test:unit`);
+2. question-bank integrity checks (`npm run lint:questions`);
+3. the production-server smoke test (`npm run test:smoke`).
+
+The smoke test uses an isolated SQLite directory, binds to loopback, and covers admin authorization, log redaction, account flows, case-variant names, PWA/push endpoints, complete party/duel flows, option shuffling, invalid answers, pause state, late joins, lobby leave/cancel, challenge inbox recovery, active-duel recovery, restart persistence, and Elo persistence. CI runs the same build and test commands on the pinned Node version.
 
 ## Deploy on Railway
 
-1. Push this repo to GitHub and create a new Railway project from it — `railway.json` sets the build (`npm run build`) and start (`npm start`) commands, with `/api/leaderboard` as healthcheck.
-2. Mount a **volume** at `/app/data` so the SQLite database (and `vapid.json`) survives deploys and restarts — without it every deploy wipes accounts, sessions, Elo and push keys. Alternatively add the **Postgres** plugin and let Railway inject `DATABASE_URL`; the stores then use Postgres and no volume is needed (see `.env.example`). For stable Web Push across deploys, also set `VAPID_PUBLIC_KEY` / `VAPID_PRIVATE_KEY` (`npx web-push generate-vapid-keys`).
-3. Open the generated `*.railway.app` URL on the TV (`/tv?code=...`) and on phones (`/play?code=...`).
-
-Note: the game server keeps rooms in memory, so run a **single replica**.
+1. Deploy from GitHub with the checked-in `railway.json`; its healthcheck is `/api/leaderboard`.
+2. Mount a volume at `/app/data` for SQLite and generated VAPID keys, or configure Postgres with `DATABASE_URL`.
+3. Set `KUIZZ_ADMIN_USERNAMES`, stable VAPID keys, and optionally `KUIZZ_ALLOW_LEGACY_CLAIMS=0` for a public event.
+4. Keep **one replica**, use the HTTPS `*.railway.app` URL, and rehearse TV + phones on the venue network before doors open.

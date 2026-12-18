@@ -20,12 +20,12 @@ function check(label, cond) {
 
 const sessions = new Map();
 
-async function api(p, data, as = null) {
+async function api(p, data, as = null, method = null) {
   const headers = { "Content-Type": "application/json" };
   const cookie = as ? sessions.get(as) : "";
   if (cookie) headers.Cookie = cookie;
   const r = await fetch(base + p, {
-    method: data ? "POST" : "GET",
+    method: method ?? (data ? "POST" : "GET"),
     headers,
     body: data ? JSON.stringify(data) : undefined,
   });
@@ -56,9 +56,9 @@ async function waitPhase(code, phase, timeout = 20000) {
 let child = null;
 
 function startServer() {
-  child = spawn(path.join(root, "node_modules/.bin/next"), ["start", "-p", String(PORT)], {
+  child = spawn(path.join(root, "node_modules/.bin/next"), ["start", "-H", "127.0.0.1", "-p", String(PORT)], {
     cwd: root,
-    env: { ...process.env, KUIZZ_FAST: "1", PORT: String(PORT), KUIZZ_DATA_DIR: DATA_DIR },
+    env: { ...process.env, KUIZZ_FAST: "1", PORT: String(PORT), KUIZZ_DATA_DIR: DATA_DIR, KUIZZ_ADMIN_USERNAMES: "alice" },
     stdio: ["ignore", "pipe", "pipe"],
   });
   child.stderr.on("data", (d) => process.stderr.write(d));
@@ -100,23 +100,28 @@ try {
   check("alice creates an account", alice.player?.name === "alice" && alice.player.elo === 1200);
   check("player payload hides credentials", alice.player && !("hash" in alice.player) && !("salt" in alice.player));
   check("duplicate username rejected", Boolean((await api("/api/auth/signup", { username: "alice", password: "another" }, "try1")).error));
+  check("case-variant username rejected", Boolean((await api("/api/auth/signup", { username: "ALICE", password: "another" }, "try1")).error));
   check("login with wrong password rejected", Boolean((await api("/api/auth/login", { username: "alice", password: "nope" }, "try2")).error));
   check("login with the right password works", (await api("/api/auth/login", { username: "alice", password: "alice-pass" }, "alice2")).player?.name === "alice");
+  check("login resolves a case-variant username", (await api("/api/auth/login", { username: "ALICE", password: "alice-pass" }, "alice3")).player?.name === "alice");
   check("me returns the signed-in player", (await api("/api/me", null, "alice")).player?.name === "alice");
+  check("me identifies an admin", (await api("/api/me", null, "alice")).admin === true);
   check("gameplay needs a session", Boolean((await api("/api/party/create", { numQuestions: 3 })).error));
 
-  for (const n of ["bob", "carol"]) {
+  for (const n of ["bob", "carol", "erin"]) {
     const d = await api("/api/auth/signup", { username: n, password: `${n}-pass` }, n);
     check(`${n} creates an account`, d.player?.name === n);
   }
   check("a password only opens its own account", Boolean((await api("/api/auth/login", { username: "bob", password: "alice-pass" }, "try3")).error));
+  check("me does not mark a regular player as admin", (await api("/api/me", null, "bob")).admin === false);
 
   const galleryPage = await fetch(base + "/gallery");
   check("gallery page served", galleryPage.status === 200);
   check("question catalogue needs an account", (await fetch(base + "/api/questions")).status === 401);
+  check("question catalogue refuses a regular player", Boolean((await api("/api/questions", null, "bob")).error));
 
   const catalogue = await api("/api/questions", null, "alice");
-  check("question catalogue unlocked for a player", Array.isArray(catalogue.questions));
+  check("question catalogue unlocked for an admin", Array.isArray(catalogue.questions));
   check("catalogue exposes every registered type", catalogue.types?.length >= 5 && catalogue.questions.every((q) => catalogue.types.some((t) => t.id === q.type)));
   check("every question type has at least one question", catalogue.types.every((t) => t.count > 0));
   check("catalogue carries answers for the gallery", catalogue.questions.every((q) => Number.isInteger(q.answer) && q.options.length >= 2));
@@ -124,6 +129,16 @@ try {
   check("catalogue carries blindtest clips", catalogue.questions.some((q) => q.type === "audio" && q.visual && q.source));
   check("unknown clip rejected", (await fetch(base + "/api/clip/999999999999")).status === 404);
   check("non-numeric clip id rejected", (await fetch(base + "/api/clip/nope")).status === 404);
+
+  check("anonymous logs are refused", (await fetch(base + "/api/client-log")).status === 401);
+  check("regular players cannot read logs", Boolean((await api("/api/client-log", null, "bob")).error));
+  check("players can submit a bounded log entry", (await api("/api/client-log", { kind: "test", message: "sensor", href: `${base}/play?code=SECRET` }, "alice")).ok);
+  const adminLogs = await api("/api/client-log", null, "alice");
+  const logEntry = adminLogs.logs?.find((entry) => entry.message === "sensor");
+  check("admins can read logs", Boolean(logEntry));
+  check("log URLs exclude query strings and room codes", logEntry?.href === `${base}/play` && !JSON.stringify(logEntry).includes("SECRET"));
+  check("regular players cannot delete logs", Boolean((await api("/api/client-log", {}, "bob", "DELETE")).error));
+  check("admins can delete logs", (await api("/api/client-log", {}, "alice", "DELETE")).ok);
 
   const themes = await api("/api/themes");
   check("themes endpoint", Array.isArray(themes.themes) && themes.themes.length >= 8);
@@ -147,8 +162,9 @@ try {
   check("party created", Boolean(created.code));
   const code = created.code;
 
-  const roomsList = await api("/api/rooms");
+  const roomsList = await api("/api/rooms", null, "alice");
   check("rooms list", Array.isArray(roomsList.rooms) && roomsList.rooms.some((r) => r.code === code && r.questionMs === 6000));
+  check("anonymous room list is refused", (await fetch(base + "/api/rooms")).status === 401);
 
   check("bob joins", Boolean((await api("/api/party/join", { code }, "bob")).code));
   check("carol joins", Boolean((await api("/api/party/join", { code }, "carol")).code));
@@ -158,14 +174,17 @@ try {
 
   check("non-host cannot start", !(await api("/api/party/start", { code }, "bob")).ok);
   check("host starts", (await api("/api/party/start", { code }, "alice")).ok);
+  check("late party join is rejected", Boolean((await api("/api/party/join", { code }, "erin")).error));
 
   let s = await waitPhase(code, "question");
   check("question phase with sanitized payload", s.question && s.question.answer === undefined && s.question.source === undefined && s.question.options.length >= 2);
+  check("out-of-range answer is rejected", Boolean((await api("/api/answer", { code, answer: 99 }, "alice")).error));
 
   check("non-host cannot pause", !(await api("/api/party/pause", { code }, "bob")).ok);
   check("host pauses", (await api("/api/party/pause", { code }, "alice")).ok);
   s = await state(code);
   check("paused state", s.phase === "paused" && s.paused === true && s.question && s.question.answer === undefined);
+  check("paused timer preserves remaining time", Number.isFinite(s.question?.remaining) && s.question.remaining >= 0 && s.question.remaining <= s.question.total);
   check("host resumes", (await api("/api/party/resume", { code }, "alice")).ok);
   s = await waitPhase(code, "question");
   check("resumed question", s.phase === "question");
@@ -177,11 +196,14 @@ try {
     await api("/api/answer", { code, answer: 2 }, "carol");
     s = await waitPhase(code, "reveal");
     check(`q${i + 1} reveal has answer + results`, Number.isInteger(s.question?.answer) && !!s.results);
+    const original = catalogue.questions.find((q) => q.theme === s.question.theme && q.prompt === s.question.prompt && (q.visual ?? null) === (s.question.visual ?? null));
+    check(`q${i + 1} shuffling preserves the correct option`, original && s.question.options[s.question.answer] === original.options[original.answer]);
+    check(`q${i + 1} results include the submitted answer`, Object.values(s.results).every((r) => r.answer === null || Number.isInteger(r.answer)));
     if (i < 5) await api("/api/party/next", { code }, "alice");
   }
 
   s = await waitPhase(code, "ended");
-  check("party ended with ranking", Array.isArray(s.final?.ranking) && s.final.ranking.length === 3 && Boolean(s.final.winner));
+  check("party ended with ranking and winners", Array.isArray(s.final?.ranking) && s.final.ranking.length === 3 && Array.isArray(s.final.winners) && s.final.winners.length >= 1);
 
   await api("/api/push/subscribe", { endpoint: "https://push.invalid/sub/bob", keys: { p256dh: "k", auth: "a" } }, "bob");
 
@@ -193,9 +215,18 @@ try {
 
   const chal = await api("/api/duel/challenge", { to: "bob" }, "alice");
   check("challenge succeeds even with an unreachable push endpoint", chal.ok === true);
+  const inbox = await api("/api/duel/challenges", null, "bob");
+  check("challenge can be restored from the inbox", inbox.challenges?.some((c) => c.from === "alice" && c.config.numQuestions === 10));
+  await api("/api/duel/challenge", { to: "bob", numQuestions: 4 }, "carol");
   const resp = await api("/api/duel/respond", { from: "alice", accept: true }, "bob");
   check("duel accepted with code", Boolean(resp.code));
   const dcode = resp.code;
+  const active = await api("/api/duel/challenges", null, "alice");
+  check("active duel can be resumed from Home", active.active?.some((d) => d.code === dcode));
+  check("accepted challenge leaves the inbox", !(await api("/api/duel/challenges", null, "bob")).challenges.some((c) => c.from === "alice"));
+  check("a second concurrent duel is refused", Boolean((await api("/api/duel/respond", { from: "carol", accept: true }, "bob")).error));
+  check("a refused concurrent challenge returns to the inbox", (await api("/api/duel/challenges", null, "bob")).challenges.some((c) => c.from === "carol"));
+  await api("/api/duel/respond", { from: "carol", accept: false }, "bob");
 
   s = await state(dcode);
   check("duel waits in a lobby for theme picks", s.phase === "lobby" && s.players.length === 2);
@@ -216,11 +247,21 @@ try {
   }
 
   s = await waitPhase(dcode, "ended");
-  check("duel ended with elo", !!s.final?.elo?.a && !!s.final?.elo?.b && Number.isInteger(s.final.elo.a.elo));
+  for (let i = 0; i < 50 && s.final?.eloPending; i++) {
+    await new Promise((r) => setTimeout(r, 100));
+    s = await state(dcode);
+  }
+  check("duel ended with named elo entries", !!s.final?.elo?.alice && !!s.final?.elo?.bob && Number.isInteger(s.final.elo.alice.elo));
+  check("duel elo persistence completed", s.final?.eloPending === false && !s.final?.eloError);
+  check("duel result handles wins and draws explicitly", Array.isArray(s.final?.winners) && typeof s.final?.draw === "boolean");
 
   check("duel to an unknown player rejected", Boolean((await api("/api/duel/challenge", { to: "ghost" }, "alice")).error));
   check("unknown names never reach the leaderboard", !(await api("/api/leaderboard")).players.some((p) => p.name === "ghost"));
   check("duel to yourself rejected", Boolean((await api("/api/duel/challenge", { to: "alice" }, "alice")).error));
+  await api("/api/duel/challenge", { to: "bob", numQuestions: 4 }, "alice");
+  check("duel can be declined", (await api("/api/duel/respond", { from: "alice", accept: false }, "bob")).declined === true);
+  check("declined challenge leaves the inbox", !(await api("/api/duel/challenges", null, "bob")).challenges.some((c) => c.from === "alice"));
+  check("accepting a missing challenge is refused", Boolean((await api("/api/duel/respond", { from: "alice", accept: true }, "bob")).error));
 
   const lb = await api("/api/leaderboard");
   const aliceRow = lb.players.find((p) => p.name === "alice");
@@ -243,11 +284,33 @@ try {
     (await api("/api/party/pick-theme", { code: persistParty.code, theme: "geography" }, "alice")).ok &&
       (await api("/api/party/pick-theme", { code: persistParty.code, theme: "science" }, "bob")).ok
   );
+
+  const leaveParty = await api("/api/party/create", { numQuestions: 3 }, "alice");
+  await api("/api/party/join", { code: leaveParty.code }, "erin");
+  check("a guest can leave a lobby", (await api("/api/party/leave", { code: leaveParty.code }, "erin")).ok);
+  check("leaving removes the guest", (await state(leaveParty.code)).players.length === 1);
+  check("the host can cancel a lobby", (await api("/api/party/leave", { code: leaveParty.code }, "alice")).ok);
+  check("a cancelled lobby is gone", !(await state(leaveParty.code)));
+
+  check("challenge created for restart recovery", (await api("/api/duel/challenge", { to: "bob", numQuestions: 6, level: "easy" }, "carol")).ok);
+  await api("/api/duel/challenge", { to: "erin", numQuestions: 4 }, "alice");
+  const activeRestart = await api("/api/duel/respond", { from: "alice", accept: true }, "erin");
+  check("active duel created for restart recovery", Boolean(activeRestart.code));
   await new Promise((r) => setTimeout(r, 2500));
 
   await stopServer();
   startServer();
   await waitUp();
+
+  check("active duel survives a restart", (await api("/api/duel/challenges", null, "erin")).active?.some((d) => d.code === activeRestart.code));
+  check("restored active duel can be cancelled", (await api("/api/duel/cancel", { code: activeRestart.code }, "alice")).ok);
+  const restoredInbox = await api("/api/duel/challenges", null, "bob");
+  check("pending challenge survives a restart", restoredInbox.challenges?.some((c) => c.from === "carol" && c.config.numQuestions === 6 && c.config.level === "easy"));
+  const restoredDuel = await api("/api/duel/respond", { from: "carol", accept: true }, "bob");
+  check("restored challenge can be accepted", Boolean(restoredDuel.code));
+  check("restored duel appears in active duels", (await api("/api/duel/challenges", null, "carol")).active?.some((d) => d.code === restoredDuel.code));
+  check("a duelist can cancel the lobby", (await api("/api/duel/cancel", { code: restoredDuel.code }, "carol")).ok);
+  check("a cancelled duel is gone", !(await state(restoredDuel.code)));
 
   s = await waitPhase(persistParty.code, "lobby");
   check("room survives a restart", s.players.length === 2 && s.host === "alice");

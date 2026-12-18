@@ -1,6 +1,6 @@
 /* Kuizz service worker: offline-friendly static caching + Web Push notifications. */
-const CACHE = "kuizz-v1";
-const PRECACHE = ["/", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png"];
+const CACHE = "kuizz-v2";
+const PRECACHE = ["/", "/play", "/tv", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -45,7 +45,9 @@ self.addEventListener("fetch", (event) => {
   }
   // network-first for everything else, offline fallback to the cached shell
   event.respondWith(
-    fetch(request).catch(() => caches.match(request).then((hit) => hit || caches.match("/")))
+    fetch(request).catch(async () =>
+      (await caches.match(request)) || (await caches.match(url.pathname)) || (await caches.match("/"))
+    )
   );
 });
 
@@ -58,7 +60,9 @@ self.addEventListener("push", (event) => {
   }
   const from = data.from || "Quelqu'un";
   const title = data.type === "challenge" ? "⚔️ Défi reçu" : "Kuizz";
-  const body = data.type === "challenge" ? `${from} te défie en duel !` : data.body || "Nouveau défi sur Kuizz";
+  const body = data.type === "challenge"
+    ? `${from} te défie en duel !${data.config?.numQuestions ? ` (${data.config.numQuestions} questions)` : ""}`
+    : data.body || "Nouveau défi sur Kuizz";
   event.waitUntil(
     self.registration.showNotification(title, {
       body,
