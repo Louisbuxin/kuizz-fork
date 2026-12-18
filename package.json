@@ -2,11 +2,15 @@
   "name": "kuizz",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "test": "node scripts/smoke.mjs",
+    "test": "npm run test:unit && npm run lint:questions && npm run test:smoke",
+    "test:unit": "node --test scripts/*.test.mjs",
+    "test:smoke": "node scripts/smoke.mjs",
+    "lint:questions": "node scripts/lint-questions.mjs",
     "countries": "node scripts/build-country-paths.mjs",
     "clips": "node scripts/build-audio-clips.mjs",
     "icons": "node scripts/build-icons.mjs"

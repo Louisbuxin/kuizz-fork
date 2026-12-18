@@ -1,0 +1,134 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { randomUUID } from "node:crypto";
+import { shuffleQuestion } from "../lib/game/questions.js";
+import { clearTimers, endRoom, pauseRoom, publicState, resumeRoom, submitAnswer } from "../lib/game/engine.js";
+import { eloDelta } from "../lib/game/elo.js";
+import { rateLimit } from "../lib/rate-limit.js";
+
+function answerRoom() {
+  return {
+    phase: "question",
+    players: new Map([
+      ["alice", { name: "alice", score: 0 }],
+      ["bob", { name: "bob", score: 0 }],
+    ]),
+    order: ["alice", "bob"],
+    answers: new Map(),
+    current: { options: ["a", "b", "c", "d"], answer: 2, deadline: Date.now() + 10_000 },
+  };
+}
+
+function endedRoom(scores) {
+  return {
+    code: "P-TEST",
+    mode: "party",
+    phase: "question",
+    host: "alice",
+    players: new Map(Object.entries(scores).map(([name, score]) => [name, { name, theme: null, score }])),
+    order: Object.keys(scores),
+    queue: [{}, {}],
+    numQuestions: 2,
+    qIndex: 1,
+    timers: [],
+    rounds: [],
+    onEnd: null,
+    config: {},
+    meta: {},
+  };
+}
+
+test("shuffling preserves every option and the correct answer", () => {
+  const question = { options: ["a", "b", "c", "d"], answer: 2, prompt: "test" };
+  for (let i = 0; i < 100; i++) {
+    const shuffled = shuffleQuestion(question);
+    assert.deepEqual([...shuffled.options].sort(), [...question.options].sort());
+    assert.equal(shuffled.options[shuffled.answer], "c");
+    assert.deepEqual(question.options, ["a", "b", "c", "d"]);
+    assert.equal(question.answer, 2);
+  }
+});
+
+test("true/false shuffling preserves the answer label", () => {
+  for (let i = 0; i < 20; i++) {
+    const shuffled = shuffleQuestion({ options: ["Vrai", "Faux"], answer: 1 });
+    assert.equal(shuffled.options[shuffled.answer], "Faux");
+  }
+});
+
+test("answer submission rejects invalid indexes and duplicate answers", () => {
+  const room = answerRoom();
+  for (const answer of [-1, 4, 99, 1.5, NaN, "1", null]) {
+    assert.equal(submitAnswer(room, "alice", answer), false);
+  }
+  assert.equal(room.answers.size, 0);
+  assert.equal(submitAnswer(room, "alice", 2), true);
+  assert.equal(submitAnswer(room, "alice", 1), false);
+  assert.equal(submitAnswer(room, "stranger", 1), false);
+});
+
+test("ties produce shared ranks and no arbitrary winner", () => {
+  const room = endedRoom({ alice: 50, bob: 50, carol: 20 });
+  endRoom(room);
+  clearTimers(room);
+  assert.equal(room.final.draw, true);
+  assert.equal(room.final.winner, null);
+  assert.deepEqual(room.final.winners, ["alice", "bob"]);
+  assert.deepEqual(room.final.ranking.map((p) => p.rank), [1, 1, 3]);
+});
+
+test("a single leader is the only winner", () => {
+  const room = endedRoom({ alice: 60, bob: 50 });
+  endRoom(room);
+  clearTimers(room);
+  assert.equal(room.final.draw, false);
+  assert.equal(room.final.winner, "alice");
+  assert.deepEqual(room.final.winners, ["alice"]);
+  assert.deepEqual(room.final.ranking.map((p) => p.rank), [1, 2]);
+});
+
+test("pause preserves the remaining duration in public state", () => {
+  const room = {
+    code: "P-PAUSE",
+    mode: "party",
+    phase: "question",
+    host: "alice",
+    players: new Map([["alice", { name: "alice", theme: null, score: 0 }]]),
+    order: ["alice"],
+    queue: [{}],
+    numQuestions: 1,
+    qIndex: 0,
+    current: { options: ["a", "b"], answer: 0, deadline: Date.now() + 5000, theme: "arts" },
+    answers: new Map(),
+    timers: [],
+    config: { questionMs: 10_000, revealMs: 5000 },
+    meta: {},
+  };
+  assert.equal(pauseRoom(room), true);
+  const state = publicState(room);
+  assert.equal(state.phase, "paused");
+  assert.ok(state.question.remaining > 0 && state.question.remaining <= 5000);
+  assert.equal(resumeRoom(room), true);
+  assert.ok(room.current.deadline > Date.now());
+  clearTimers(room);
+});
+
+test("Elo deltas are always zero-sum", () => {
+  for (const a of [800, 1200, 1800]) {
+    for (const b of [800, 1200, 1800]) {
+      for (const score of [0, 0.5, 1]) {
+        const delta = eloDelta(a, b, score);
+        assert.equal(delta.a + delta.b, 0);
+      }
+    }
+  }
+});
+
+test("rate limits reject excess requests and isolate keys", () => {
+  const req = { headers: new Headers({ "x-forwarded-for": "127.0.0.1" }) };
+  const key = `test-${randomUUID()}`;
+  assert.equal(rateLimit(req, key, 2).ok, true);
+  assert.equal(rateLimit(req, key, 2).ok, true);
+  assert.equal(rateLimit(req, key, 2).ok, false);
+  assert.equal(rateLimit(req, `${key}-other`, 2).ok, true);
+});

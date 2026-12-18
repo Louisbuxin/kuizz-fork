@@ -215,12 +215,12 @@
       "theme": "geography",
       "level": "easy",
       "type": "truefalse",
-      "prompt": "Le Nil coule en Afrique.",
+      "prompt": "Le Nil coule en Asie.",
       "options": [
         "Vrai",
         "Faux"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "theme": "geography",
@@ -359,12 +359,12 @@
       "theme": "geography",
       "level": "medium",
       "type": "truefalse",
-      "prompt": "L'Équateur passe par le Brésil.",
+      "prompt": "L'Équateur passe par le Chili.",
       "options": [
         "Vrai",
         "Faux"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "theme": "geography",
@@ -501,12 +501,12 @@
       "theme": "geography",
       "level": "hard",
       "type": "truefalse",
-      "prompt": "Le lac Baïkal est le lac le plus profond du monde.",
+      "prompt": "Le lac Baïkal est le lac le plus vaste du monde.",
       "options": [
         "Vrai",
         "Faux"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "theme": "geography",
@@ -617,12 +617,12 @@
       "theme": "science",
       "level": "easy",
       "type": "truefalse",
-      "prompt": "Le Soleil est une étoile.",
+      "prompt": "Le Soleil est une planète.",
       "options": [
         "Vrai",
         "Faux"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "theme": "science",
@@ -733,12 +733,12 @@
       "theme": "science",
       "level": "medium",
       "type": "truefalse",
-      "prompt": "Le son voyage plus vite dans l'eau que dans l'air.",
+      "prompt": "Le son voyage plus vite dans l'air que dans l'eau.",
       "options": [
         "Vrai",
         "Faux"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "theme": "science",
@@ -849,12 +849,12 @@
       "theme": "science",
       "level": "hard",
       "type": "truefalse",
-      "prompt": "Les bananes sont radioactives à très faible dose.",
+      "prompt": "Les bananes sont totalement dépourvues de radioactivité naturelle.",
       "options": [
         "Vrai",
         "Faux"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "theme": "science",
@@ -1004,12 +1004,12 @@
       "theme": "history",
       "level": "easy",
       "type": "truefalse",
-      "prompt": "Napoléon Bonaparte a été empereur des Français.",
+      "prompt": "Napoléon Bonaparte a été roi de France.",
       "options": [
         "Vrai",
         "Faux"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "theme": "history",
@@ -1235,12 +1235,12 @@
       "theme": "history",
       "level": "hard",
       "type": "truefalse",
-      "prompt": "La guerre d'Algérie a duré plus de sept ans.",
+      "prompt": "La guerre d'Algérie a duré moins d'un an.",
       "options": [
         "Vrai",
         "Faux"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "theme": "history",
@@ -1378,12 +1378,12 @@
       "theme": "movies",
       "level": "easy",
       "type": "truefalse",
-      "prompt": "Le film Ratatouille se déroule à Paris.",
+      "prompt": "Le film Ratatouille se déroule à New York.",
       "options": [
         "Vrai",
         "Faux"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "theme": "movies",
@@ -1507,12 +1507,12 @@
       "theme": "movies",
       "level": "medium",
       "type": "truefalse",
-      "prompt": "Le film Parasite a remporté l'Oscar du meilleur film en 2020.",
+      "prompt": "Le film Parasite a remporté l'Oscar du meilleur film en 2019.",
       "options": [
         "Vrai",
         "Faux"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "theme": "movies",
@@ -1738,12 +1738,12 @@
       "theme": "music",
       "level": "easy",
       "type": "truefalse",
-      "prompt": "Le terme 'BPM' signifie 'battements par minute'.",
+      "prompt": "Le terme 'BPM' signifie 'battements par seconde'.",
       "options": [
         "Vrai",
         "Faux"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "theme": "music",
@@ -1841,12 +1841,12 @@
       "theme": "music",
       "level": "medium",
       "type": "truefalse",
-      "prompt": "Elvis Presley est surnommé 'le Roi du rock'n'roll'.",
+      "prompt": "Elvis Presley est surnommé 'le Roi de la pop'.",
       "options": [
         "Vrai",
         "Faux"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "theme": "music",
@@ -1957,12 +1957,12 @@
       "theme": "music",
       "level": "hard",
       "type": "truefalse",
-      "prompt": "La note 'si' correspond au 'B' dans la notation anglo-saxonne.",
+      "prompt": "La note 'si' correspond au 'C' dans la notation anglo-saxonne.",
       "options": [
         "Vrai",
         "Faux"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "theme": "music",
@@ -2125,12 +2125,12 @@
       "theme": "sports",
       "level": "easy",
       "type": "truefalse",
-      "prompt": "Le Tour de France est une course cycliste.",
+      "prompt": "Le Tour de France est une course à pied.",
       "options": [
         "Vrai",
         "Faux"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "theme": "sports",
@@ -2241,12 +2241,12 @@
       "theme": "sports",
       "level": "medium",
       "type": "truefalse",
-      "prompt": "Le marathon olympique mesure environ 42,195 km.",
+      "prompt": "Le marathon olympique mesure environ 30 km.",
       "options": [
         "Vrai",
         "Faux"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "theme": "sports",
@@ -2317,12 +2317,12 @@
       "theme": "sports",
       "level": "hard",
       "type": "truefalse",
-      "prompt": "Aux échecs, le cavalier peut sauter par-dessus les autres pièces.",
+      "prompt": "Aux échecs, le cavalier ne peut jamais sauter par-dessus une autre pièce.",
       "options": [
         "Vrai",
         "Faux"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "theme": "sports",
@@ -2499,12 +2499,12 @@
       "theme": "food",
       "level": "easy",
       "type": "truefalse",
-      "prompt": "La baguette est un pain français.",
+      "prompt": "La baguette est traditionnellement faite avec de la pâte à choux.",
       "options": [
         "Vrai",
         "Faux"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "theme": "food",
@@ -2603,12 +2603,12 @@
       "theme": "food",
       "level": "medium",
       "type": "truefalse",
-      "prompt": "Le wasabi est une plante de la même famille que la moutarde.",
+      "prompt": "Le wasabi est une plante de la même famille que la pomme de terre.",
       "options": [
         "Vrai",
         "Faux"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "theme": "food",
@@ -2692,12 +2692,12 @@
       "theme": "food",
       "level": "hard",
       "type": "truefalse",
-      "prompt": "Le Champagne doit obligatoirement être produit dans la région Champagne.",
+      "prompt": "Le Champagne peut légalement être produit n'importe où en France.",
       "options": [
         "Vrai",
         "Faux"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "theme": "food",
@@ -2848,12 +2848,12 @@
       "theme": "animals",
       "level": "easy",
       "type": "truefalse",
-      "prompt": "La chauve-souris est le seul mammifère capable de voler activement.",
+      "prompt": "La chauve-souris est un mammifère qui pond des œufs.",
       "options": [
         "Vrai",
         "Faux"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "theme": "animals",
@@ -2952,12 +2952,12 @@
       "theme": "animals",
       "level": "medium",
       "type": "truefalse",
-      "prompt": "Les dauphins sont des mammifères.",
+      "prompt": "Les dauphins sont des poissons.",
       "options": [
         "Vrai",
         "Faux"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "theme": "animals",
@@ -3028,12 +3028,12 @@
       "theme": "animals",
       "level": "hard",
       "type": "truefalse",
-      "prompt": "Les requins existaient avant les arbres.",
+      "prompt": "Les requins sont apparus après les arbres.",
       "options": [
         "Vrai",
         "Faux"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "theme": "animals",
@@ -5379,12 +5379,12 @@
       "theme": "arts",
       "level": "easy",
       "type": "truefalse",
-      "prompt": "Molière était un dramaturge français.",
+      "prompt": "Molière était un peintre français.",
       "options": [
         "Vrai",
         "Faux"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "theme": "arts",
@@ -5601,6 +5601,110 @@
         "Guy de Maupassant",
         "Alphonse Daudet",
         "Joris-Karl Huysmans"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "arts",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Qui a peint « La Joconde » ?",
+      "options": [
+        "Vincent van Gogh",
+        "Léonard de Vinci",
+        "Pablo Picasso",
+        "Claude Monet"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "arts",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel instrument de musique possède généralement 88 touches ?",
+      "options": [
+        "Le piano",
+        "La guitare",
+        "Le violon",
+        "La flûte"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "arts",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Qui a écrit « Roméo et Juliette » ?",
+      "options": [
+        "Molière",
+        "Victor Hugo",
+        "William Shakespeare",
+        "Jean Racine"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "arts",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel mouvement artistique est associé à Claude Monet ?",
+      "options": [
+        "Le cubisme",
+        "Le surréalisme",
+        "L'impressionnisme",
+        "Le romantisme"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "arts",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui a sculpté « Le Penseur » ?",
+      "options": [
+        "Auguste Rodin",
+        "Michel-Ange",
+        "Donatello",
+        "Alberto Giacometti"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "arts",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Dans quel musée parisien peut-on voir « La Joconde » ?",
+      "options": [
+        "Le musée d'Orsay",
+        "Le centre Pompidou",
+        "Le musée de l'Orangerie",
+        "Le musée du Louvre"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "arts",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Qui a conçu la coupole de Santa Maria del Fiore à Florence ?",
+      "options": [
+        "Filippo Brunelleschi",
+        "Léon Battista Alberti",
+        "Andrea Palladio",
+        "Donato Bramante"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "arts",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel compositeur a écrit « Les Quatre Saisons » ?",
+      "options": [
+        "Jean-Sébastien Bach",
+        "Antonio Vivaldi",
+        "Georg Friedrich Haendel",
+        "Arcangelo Corelli"
       ],
       "answer": 1
     }
