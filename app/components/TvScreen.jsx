@@ -155,7 +155,7 @@ export default function TvScreen() {
             })}
           </div>
           {state.phase === "reveal" && state.question.source && (
-            <p className="notice">🎵 {state.question.source}</p>
+            <p className="notice">{state.question.type === "audio" ? "🎵" : "📷"} {state.question.source}</p>
           )}
           {state.paused && <div className="paused-banner">⏸ Pause</div>}
           <p className="tagline">{state.question.answered.length}/{state.players.length} ont répondu</p>
