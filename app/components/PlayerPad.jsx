@@ -204,15 +204,20 @@ export default function PlayerPad() {
           <div className="owner-tag">
             {q.owner ? `Question de ${q.owner}` : themeName(q.theme)} · {themeName(q.theme)} · {state.qIndex + 1}/{state.numQuestions}
           </div>
-          <QuestionVisual
-            type={q.type}
-            visual={q.visual}
-            silent={state.mode === "party"}
-            autoplay={state.mode === "duel"}
-            stop={state.phase === "reveal" || state.paused}
-            paused={state.paused}
-          />
-          <div className="prompt">{q.prompt}</div>
+          {state.mode === "party" ? (
+            <p className="notice">📺 La question s'affiche sur la TV</p>
+          ) : (
+            <>
+              <QuestionVisual
+                type={q.type}
+                visual={q.visual}
+                autoplay={state.mode === "duel"}
+                stop={state.phase === "reveal" || state.paused}
+                paused={state.paused}
+              />
+              <div className="prompt">{q.prompt}</div>
+            </>
+          )}
           <TimerBar deadline={q.deadline} total={q.total} paused={state.paused} remaining={q.remaining} />
           {state.paused && <p className="notice">⏸ Pause par l'hôte…</p>}
           {spectating && <p className="notice">👀 Mode spectateur — les réponses sont désactivées.</p>}
