@@ -5707,6 +5707,141 @@
         "Arcangelo Corelli"
       ],
       "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "easy",
+      "type": "image",
+      "prompt": "Quel monument est visible sur cette image ?",
+      "visual": "/images/questions/eiffel-tower.jpg",
+      "source": "Photo : Unsplash",
+      "options": [
+        "Statue de la Liberté",
+        "Tour Eiffel",
+        "Big Ben",
+        "Christ Rédempteur"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "science",
+      "level": "easy",
+      "type": "image",
+      "prompt": "Quel équipement est visible sur cette image ?",
+      "visual": "/images/questions/laboratory-glassware.jpg",
+      "source": "Photo : Unsplash",
+      "options": [
+        "Ustensiles de cuisine",
+        "Instruments de musique",
+        "Verrerie de laboratoire",
+        "Outils de peinture"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "history",
+      "level": "easy",
+      "type": "image",
+      "prompt": "Quel monument antique est représenté sur cette image ?",
+      "visual": "/images/questions/colosseum.jpg",
+      "source": "Photo : Unsplash",
+      "options": [
+        "Le Parthénon",
+        "Le Panthéon",
+        "L'Arc de Triomphe",
+        "Le Colisée"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "movies",
+      "level": "easy",
+      "type": "image",
+      "prompt": "Quel lieu est représenté sur cette image ?",
+      "visual": "/images/questions/cinema-auditorium.jpg",
+      "source": "Photo : Unsplash",
+      "options": [
+        "Un stade",
+        "Un théâtre antique",
+        "Une salle de concert",
+        "Une salle de cinéma"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "music",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Quel fabricant est visible sur le clavier de cette image ?",
+      "visual": "/images/questions/music-studio.jpg",
+      "source": "Photo : Unsplash",
+      "options": [
+        "Yamaha",
+        "Korg",
+        "Roland",
+        "Moog"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "sports",
+      "level": "easy",
+      "type": "image",
+      "prompt": "Quel sport se pratique avec le ballon visible sur cette image ?",
+      "visual": "/images/questions/football.jpg",
+      "source": "Photo : Unsplash",
+      "options": [
+        "Rugby",
+        "Basketball",
+        "Football",
+        "Handball"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "food",
+      "level": "easy",
+      "type": "image",
+      "prompt": "Quel plat est représenté sur cette image ?",
+      "visual": "/images/questions/pizza-margherita.jpg",
+      "source": "Photo : Unsplash",
+      "options": [
+        "Pizza Margherita",
+        "Tarte flambée",
+        "Focaccia",
+        "Calzone"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "animals",
+      "level": "easy",
+      "type": "image",
+      "prompt": "Quel animal est représenté sur cette image ?",
+      "visual": "/images/questions/lion.jpg",
+      "source": "Photo : Unsplash",
+      "options": [
+        "Tigre",
+        "Léopard",
+        "Guépard",
+        "Lion"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "arts",
+      "level": "hard",
+      "type": "image",
+      "prompt": "Quelle technique est surtout visible dans les coups de pinceau épais de cette image ?",
+      "visual": "/images/questions/impasto-painting.jpg",
+      "source": "Photo : Unsplash",
+      "options": [
+        "Le pointillisme",
+        "L'empâtement",
+        "L'aquarelle",
+        "Le dessin au fusain"
+      ],
+      "answer": 1
     }
   ]
 }

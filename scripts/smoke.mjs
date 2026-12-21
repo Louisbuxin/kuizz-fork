@@ -127,6 +127,10 @@ try {
   check("catalogue carries answers for the gallery", catalogue.questions.every((q) => Number.isInteger(q.answer) && q.options.length >= 2));
   check("catalogue carries themes and visuals", Array.isArray(catalogue.themes) && catalogue.questions.some((q) => q.type === "map" && q.visual));
   check("catalogue carries blindtest clips", catalogue.questions.some((q) => q.type === "audio" && q.visual && q.source));
+  const imageQuestions = catalogue.questions.filter((q) => q.type === "image");
+  check("catalogue carries credited image questions", imageQuestions.length > 0 && imageQuestions.every((q) => q.visual && q.source));
+  const imageResponses = await Promise.all(imageQuestions.map((q) => fetch(base + q.visual)));
+  check("every image question asset is served", imageResponses.every((r) => r.ok && r.headers.get("content-type")?.startsWith("image/")));
   check("unknown clip rejected", (await fetch(base + "/api/clip/999999999999")).status === 404);
   check("non-numeric clip id rejected", (await fetch(base + "/api/clip/nope")).status === 404);
 

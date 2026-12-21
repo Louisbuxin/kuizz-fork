@@ -242,6 +242,7 @@ export default function PlayerPad() {
             })}
           </div>
           {state.phase === "question" && myAnswered && <p className="notice">Réponse verrouillée ✅</p>}
+          {state.phase === "reveal" && q.type === "image" && q.source && <p className="notice">📷 {q.source}</p>}
           {state.phase === "reveal" && state.results && me && (
             <p className="notice">
               {!result?.answered

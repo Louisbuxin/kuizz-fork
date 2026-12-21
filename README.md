@@ -7,6 +7,7 @@ Multiplayer trivia game to play with friends, built with Next.js (App Router), R
 - **Duel mode** — challenge a registered player from live autocomplete. Challenges have configurable question count/difficulty, expire after one hour by default, and persist across restarts. The home page restores incoming challenges and offers a Reprendre link for active duels, including after a push notification opened a closed app.
 - **Fair results** — options are shuffled server-side at draw time with the answer index remapped. Ties produce shared ranks and an explicit draw; Elo updates are zero-sum and transactional.
 - **Blindtest** — audio questions use 30-second Deezer previews. Party phones direct players to the TV; duel phones can play the clip themselves. Pause/resume preserves the clip position, and blocked autoplay offers a manual retry button.
+- **Image questions** — local photos appear on TVs and phones with the usual shuffled answer choices; image credits are revealed with the answer.
 - **Leaderboard** — global Elo rankings.
 - **Admin gallery** (`/gallery`) — the complete answer key, grouped by type and filtered by theme/level. It is restricted to configured admins so ordinary players cannot look up answers during ranked games.
 - **Accounts** — username + password sign-up/sign-in (scrypt hashes, 30-day HttpOnly cookie sessions). New passwords require at least 8 characters; login and signup resolve case-variant usernames to the existing account.
@@ -18,8 +19,8 @@ Multiplayer trivia game to play with friends, built with Next.js (App Router), R
 questions/bank.json        # data-only question bank
 lib/auth.js                # accounts, admin checks, scrypt hashes + session helpers
 lib/rate-limit.js          # fixed-window in-memory rate limits
-lib/questions/types.js     # question TYPE registry (text, truefalse, flag, emoji, map, audio)
-lib/questions/loader.js    # validates bank.json against the type registry
+lib/questions/types.js     # question TYPE registry (text, truefalse, flag, emoji, map, image, audio)
+lib/questions/loader.js    # validates bank.json, including local image files, against the type registry
 lib/game/questions.js      # server-side option shuffling with answer remapping
 lib/game/engine.js         # generic quiz flow, timers, scoring, ties, public state
 lib/game/modes/            # MODE plugins (party.js, duel.js)
@@ -35,10 +36,10 @@ scripts/*.test.mjs         # focused unit/integration-store tests
 scripts/smoke.mjs          # production-server end-to-end smoke test
 ```
 
-Adding a question type: add an entry in `lib/questions/types.js`, a visual component in `app/components/question/` (registered in `index.jsx`), and questions in `questions/bank.json`.
+Adding a question type: add an entry in `lib/questions/types.js`, a visual component in `app/components/question/` (registered in `index.jsx`), and questions in `questions/bank.json`. Image questions also need a local file in `public/images/questions/`.
 Adding a game mode: create `lib/game/modes/<mode>.js` and register it in `lib/game/modes/index.js`.
 
-Map silhouettes are generated with `npm run countries`; audio catalogue metadata is regenerated with `npm run clips`. The loader fails at startup for unknown maps, tracks, types, levels, or invalid answers.
+Map silhouettes are generated with `npm run countries`; audio catalogue metadata is regenerated with `npm run clips`. The loader fails at startup for unknown maps, tracks, image paths, types, levels, or invalid answers.
 
 ## Question integrity
 
@@ -55,6 +56,10 @@ The raw bank does not need balanced answer positions because every served questi
 `audio` questions store a Deezer track id in `visual` and a human-readable credit in `source`. `/api/clip/<id>` resolves a fresh preview and caches it until shortly before the signed URL expires. Only track ids listed in `lib/questions/clips.js` are served.
 
 Playback needs outbound HTTPS to `api.deezer.com` and the Deezer CDN at runtime. `npm run clips` validates ids, preview availability, and answer/credit consistency. Test every clip on the actual event device and network before a live party.
+
+## Image questions
+
+`image` questions store a local path such as `/images/questions/eiffel-tower.jpg` in `visual` and a credit in `source`. Put the file in `public/images/questions/` with a lowercase hyphenated filename and a `.jpg`, `.jpeg`, `.png`, `.webp`, or `.svg` extension, then add the question to `questions/bank.json` with two or four options. The loader rejects remote paths, traversal, missing files, and missing credits at startup. Images are displayed on both TVs and phones, while the credit appears only at reveal. The bundled photo provenance is listed in `questions/IMAGE_SOURCES.md`.
 
 ## Run
 
