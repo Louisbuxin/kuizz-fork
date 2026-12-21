@@ -162,12 +162,12 @@ try {
   check("push subscribe is idempotent per endpoint", (await api("/api/push/subscribe", { endpoint: "https://push.example.com/sub/alice1", keys: { p256dh: "k2", auth: "a2" } }, "alice")).ok === true);
   check("push unsubscribe removes the subscription", (await api("/api/push/unsubscribe", { endpoint: "https://push.example.com/sub/alice1" }, "alice")).ok === true);
 
-  const created = await api("/api/party/create", { numQuestions: 6, questionMs: 6000 }, "alice");
+  const created = await api("/api/party/create", { numQuestions: 6, questionMs: 6000, level: "easy" }, "alice");
   check("party created", Boolean(created.code));
   const code = created.code;
 
   const roomsList = await api("/api/rooms", null, "alice");
-  check("rooms list", Array.isArray(roomsList.rooms) && roomsList.rooms.some((r) => r.code === code && r.questionMs === 6000));
+  check("rooms list", Array.isArray(roomsList.rooms) && roomsList.rooms.some((r) => r.code === code && r.questionMs === 6000 && r.level === "easy"));
   check("anonymous room list is refused", (await fetch(base + "/api/rooms")).status === 401);
 
   check("bob joins", Boolean((await api("/api/party/join", { code }, "bob")).code));
@@ -182,6 +182,7 @@ try {
 
   let s = await waitPhase(code, "question");
   check("question phase with sanitized payload", s.question && s.question.answer === undefined && s.question.source === undefined && s.question.options.length >= 2);
+  check("party level is exposed", s.level === "easy");
   check("out-of-range answer is rejected", Boolean((await api("/api/answer", { code, answer: 99 }, "alice")).error));
 
   check("non-host cannot pause", !(await api("/api/party/pause", { code }, "bob")).ok);
@@ -280,7 +281,7 @@ try {
   check("store is a sqlite file", existsSync(path.join(root, DATA_DIR, "kuizz.db")));
   const before = (await api("/api/leaderboard")).players.find((p) => p.name === "alice");
 
-  const persistParty = await api("/api/party/create", { numQuestions: 3, questionMs: 6000 }, "alice");
+  const persistParty = await api("/api/party/create", { numQuestions: 3, questionMs: 6000, level: "hard" }, "alice");
   check("party created for the restart test", Boolean(persistParty.code));
   check("bob joins the persisted party", Boolean((await api("/api/party/join", { code: persistParty.code }, "bob")).code));
   check(
@@ -317,7 +318,7 @@ try {
   check("a cancelled duel is gone", !(await state(restoredDuel.code)));
 
   s = await waitPhase(persistParty.code, "lobby");
-  check("room survives a restart", s.players.length === 2 && s.host === "alice");
+  check("room survives a restart", s.players.length === 2 && s.host === "alice" && s.level === "hard");
   check("picked themes survive a restart", s.players.find((p) => p.name === "alice")?.theme === "geography" && s.players.find((p) => p.name === "bob")?.theme === "science");
   const goneRoom = await state(dcode);
   check("ended rooms are not resurrected", !goneRoom || !goneRoom.final);

@@ -74,6 +74,36 @@
       "id": "inventions",
       "name": "Inventions",
       "icon": "💡"
+    },
+    {
+      "id": "canada",
+      "name": "Canada",
+      "icon": "🍁"
+    },
+    {
+      "id": "quebec",
+      "name": "Québec",
+      "icon": "⚜️"
+    },
+    {
+      "id": "star_academy",
+      "name": "Star Academy",
+      "icon": "🌟"
+    },
+    {
+      "id": "harry_potter",
+      "name": "Harry Potter",
+      "icon": "🪄"
+    },
+    {
+      "id": "news",
+      "name": "Actualité",
+      "icon": "📰"
+    },
+    {
+      "id": "blind_test",
+      "name": "Blind test",
+      "icon": "🎧"
     }
   ],
   "questions": [
@@ -11858,6 +11888,4746 @@
         "Faux"
       ],
       "answer": 1
+    },
+    {
+      "theme": "canada",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle est la capitale du Canada ?",
+      "options": [
+        "Ottawa",
+        "Toronto",
+        "Montréal",
+        "Vancouver"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "canada",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle est la plus grande ville du Canada par sa population ?",
+      "options": [
+        "Montréal",
+        "Toronto",
+        "Calgary",
+        "Ottawa"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "canada",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle feuille figure au centre du drapeau canadien ?",
+      "options": [
+        "Une feuille de chêne",
+        "Une feuille de bouleau",
+        "Une feuille d'érable",
+        "Une feuille de saule"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "canada",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel est le sport national d'hiver du Canada ?",
+      "options": [
+        "Le ski alpin",
+        "Le curling",
+        "Le patinage artistique",
+        "Le hockey sur glace"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "canada",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Comment s'appelle l'hymne national canadien ?",
+      "options": [
+        "Ô Canada",
+        "The Star-Spangled Banner",
+        "God Save the King",
+        "La Marseillaise"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "canada",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Combien de provinces compte le Canada ?",
+      "options": [
+        "Huit",
+        "Dix",
+        "Douze",
+        "Treize"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "canada",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Combien de territoires compte le Canada ?",
+      "options": [
+        "Deux",
+        "Quatre",
+        "Trois",
+        "Cinq"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "canada",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle est la capitale de l'Ontario ?",
+      "options": [
+        "Ottawa",
+        "Hamilton",
+        "London",
+        "Toronto"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "canada",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle est la capitale de la Colombie-Britannique ?",
+      "options": [
+        "Victoria",
+        "Vancouver",
+        "Kelowna",
+        "Prince George"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "canada",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle est la capitale de l'Alberta ?",
+      "options": [
+        "Calgary",
+        "Edmonton",
+        "Red Deer",
+        "Lethbridge"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "canada",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle est la capitale du Manitoba ?",
+      "options": [
+        "Brandon",
+        "Regina",
+        "Winnipeg",
+        "Saskatoon"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "canada",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle est la capitale de la Nouvelle-Écosse ?",
+      "options": [
+        "Sydney",
+        "Truro",
+        "Yarmouth",
+        "Halifax"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "canada",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle est la capitale du Nouveau-Brunswick ?",
+      "options": [
+        "Fredericton",
+        "Moncton",
+        "Saint John",
+        "Miramichi"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "canada",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle monnaie utilise-t-on au Canada ?",
+      "options": [
+        "Le peso",
+        "Le dollar canadien",
+        "L'euro",
+        "La livre sterling"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "canada",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelles sont les deux langues officielles du Canada ?",
+      "options": [
+        "L'anglais et l'espagnol",
+        "Le français et l'allemand",
+        "L'anglais et le français",
+        "L'anglais et le mandarin"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "canada",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Sur quel continent se trouve le Canada ?",
+      "options": [
+        "L'Europe",
+        "L'Asie",
+        "L'Amérique du Sud",
+        "L'Amérique du Nord"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "canada",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle est la plus petite province canadienne par sa superficie ?",
+      "options": [
+        "L'Île-du-Prince-Édouard",
+        "La Nouvelle-Écosse",
+        "Le Nouveau-Brunswick",
+        "Terre-Neuve-et-Labrador"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "canada",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle est la capitale de Terre-Neuve-et-Labrador ?",
+      "options": [
+        "Corner Brook",
+        "St. John's",
+        "Gander",
+        "Happy Valley-Goose Bay"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "canada",
+      "level": "easy",
+      "type": "truefalse",
+      "prompt": "Le Canada compte dix provinces.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "canada",
+      "level": "easy",
+      "type": "truefalse",
+      "prompt": "Ottawa se trouve en Colombie-Britannique.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "canada",
+      "level": "medium",
+      "type": "text",
+      "prompt": "En quelle année la Confédération canadienne a-t-elle été créée ?",
+      "options": [
+        "1776",
+        "1914",
+        "1867",
+        "1945"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "canada",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui a dirigé le premier gouvernement fédéral canadien ?",
+      "options": [
+        "Wilfrid Laurier",
+        "William Lyon Mackenzie King",
+        "Pierre Elliott Trudeau",
+        "John A. Macdonald"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "canada",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle loi de 1982 a rapatrié la Constitution canadienne ?",
+      "options": [
+        "La Loi constitutionnelle de 1982",
+        "L'Acte de l'Amérique du Nord britannique",
+        "La Loi sur les langues officielles",
+        "Le Statut de Westminster"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "canada",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle Charte fait partie de la Constitution canadienne depuis 1982 ?",
+      "options": [
+        "La Déclaration universelle des droits de l'homme",
+        "La Charte canadienne des droits et libertés",
+        "La Magna Carta",
+        "Le Bill of Rights britannique"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "canada",
+      "level": "medium",
+      "type": "text",
+      "prompt": "À quelle date célèbre-t-on la fête du Canada ?",
+      "options": [
+        "Le 14 juillet",
+        "Le 1er mai",
+        "Le 1er juillet",
+        "Le 11 novembre"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "canada",
+      "level": "medium",
+      "type": "text",
+      "prompt": "À quelle date célèbre-t-on le Jour du Souvenir ?",
+      "options": [
+        "Le 11 décembre",
+        "Le 6 juin",
+        "Le 1er juillet",
+        "Le 11 novembre"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "canada",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Sur quelle colline se trouvent les édifices du Parlement canadien ?",
+      "options": [
+        "La colline du Parlement",
+        "La colline Mont-Royal",
+        "La colline du Parlement à Toronto",
+        "La colline Citadelle"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "canada",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Comment s'appelle la chambre haute du Parlement canadien ?",
+      "options": [
+        "La Chambre des communes",
+        "Le Sénat",
+        "L'Assemblée nationale",
+        "Le Congress"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "canada",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelles sont les deux chambres du Parlement canadien ?",
+      "options": [
+        "Le Sénat et l'Assemblée nationale",
+        "La Chambre des communes et le Congrès",
+        "La Chambre des communes et le Sénat",
+        "Le Parlement et le Conseil des ministres"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "canada",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel est le plus long fleuve du Canada ?",
+      "options": [
+        "Le Saint-Laurent",
+        "Le Fraser",
+        "Le Nelson",
+        "Le Mackenzie"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "canada",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel est le plus grand lac entièrement situé au Canada ?",
+      "options": [
+        "Le Grand lac de l'Ours",
+        "Le lac Supérieur",
+        "Le lac Winnipeg",
+        "Le Grand lac des Esclaves"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "canada",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel est le plus haut sommet du Canada ?",
+      "options": [
+        "Le mont Robson",
+        "Le mont Logan",
+        "Le mont Columbia",
+        "Le mont Fairweather"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "canada",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel pays possède le plus long littoral du monde ?",
+      "options": [
+        "La Russie",
+        "L'Australie",
+        "Le Canada",
+        "Les États-Unis"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "canada",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Dans quelle province le français est-il la langue majoritaire ?",
+      "options": [
+        "L'Ontario",
+        "Le Manitoba",
+        "La Nouvelle-Écosse",
+        "Le Québec"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "canada",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle est la capitale du Yukon ?",
+      "options": [
+        "Whitehorse",
+        "Yellowknife",
+        "Iqaluit",
+        "Dawson City"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "canada",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle est la capitale des Territoires du Nord-Ouest ?",
+      "options": [
+        "Whitehorse",
+        "Yellowknife",
+        "Iqaluit",
+        "Hay River"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "canada",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle est la capitale du Nunavut ?",
+      "options": [
+        "Rankin Inlet",
+        "Yellowknife",
+        "Iqaluit",
+        "Cambridge Bay"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "canada",
+      "level": "medium",
+      "type": "text",
+      "prompt": "En quelle année le Nunavut est-il devenu un territoire ?",
+      "options": [
+        "1949",
+        "1979",
+        "2009",
+        "1999"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "canada",
+      "level": "medium",
+      "type": "truefalse",
+      "prompt": "Le Parlement canadien est bicaméral.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "canada",
+      "level": "medium",
+      "type": "truefalse",
+      "prompt": "Le Nunavut est une province canadienne.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "canada",
+      "level": "hard",
+      "type": "text",
+      "prompt": "En quelle année le dernier crampon du chemin de fer Canadien Pacifique a-t-il été enfoncé ?",
+      "options": [
+        "1885",
+        "1867",
+        "1905",
+        "1917"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "canada",
+      "level": "hard",
+      "type": "text",
+      "prompt": "En quelle année les Canadiens ont-ils combattu à la crête de Vimy ?",
+      "options": [
+        "1812",
+        "1917",
+        "1944",
+        "1918"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "canada",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Sur quelle plage les Canadiens ont-ils débarqué le jour J ?",
+      "options": [
+        "Omaha Beach",
+        "Gold Beach",
+        "Juno Beach",
+        "Utah Beach"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "canada",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel statut de 1931 a accru l'autonomie législative du Canada ?",
+      "options": [
+        "L'Acte de Québec",
+        "La Loi constitutionnelle",
+        "La Proclamation royale",
+        "Le Statut de Westminster"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "canada",
+      "level": "hard",
+      "type": "text",
+      "prompt": "En quelle année la Loi sur les langues officielles a-t-elle été adoptée ?",
+      "options": [
+        "1969",
+        "1982",
+        "1977",
+        "1988"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "canada",
+      "level": "hard",
+      "type": "text",
+      "prompt": "En quelle année la Loi sur le multiculturalisme canadien a-t-elle été adoptée ?",
+      "options": [
+        "1971",
+        "1988",
+        "1999",
+        "2008"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "canada",
+      "level": "hard",
+      "type": "text",
+      "prompt": "En quelle année le Canada a-t-il été membre fondateur de l'OTAN ?",
+      "options": [
+        "1945",
+        "1955",
+        "1949",
+        "1967"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "canada",
+      "level": "hard",
+      "type": "text",
+      "prompt": "En quelle année le Canada a-t-il été membre fondateur de l'ONU ?",
+      "options": [
+        "1919",
+        "1949",
+        "1960",
+        "1945"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "canada",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel article de la Charte canadienne permet une dérogation temporaire à certains droits ?",
+      "options": [
+        "L'article 33",
+        "L'article 1",
+        "L'article 52",
+        "L'article 91"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "canada",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Qui était premier ministre du Canada lors du référendum québécois de 1995 ?",
+      "options": [
+        "Pierre Elliott Trudeau",
+        "Jean Chrétien",
+        "Brian Mulroney",
+        "Paul Martin"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "canada",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel pourcentage des voix a obtenu le non lors du référendum québécois de 1995 ?",
+      "options": [
+        "49,42 %",
+        "52,30 %",
+        "50,58 %",
+        "47,85 %"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "canada",
+      "level": "hard",
+      "type": "text",
+      "prompt": "En quelle année la plupart des femmes ont-elles obtenu le droit de vote aux élections fédérales canadiennes ?",
+      "options": [
+        "1867",
+        "1940",
+        "1960",
+        "1918"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "canada",
+      "level": "hard",
+      "type": "text",
+      "prompt": "En quelle année la Déclaration canadienne des droits a-t-elle été adoptée ?",
+      "options": [
+        "1960",
+        "1948",
+        "1982",
+        "1977"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "canada",
+      "level": "hard",
+      "type": "text",
+      "prompt": "En quelle année le Pacte de l'automobile Canada–États-Unis a-t-il été signé ?",
+      "options": [
+        "1947",
+        "1965",
+        "1988",
+        "1994"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "canada",
+      "level": "hard",
+      "type": "text",
+      "prompt": "En quelle année l'Accord de libre-échange Canada–États-Unis a-t-il été signé ?",
+      "options": [
+        "1965",
+        "1994",
+        "1988",
+        "2020"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "canada",
+      "level": "hard",
+      "type": "text",
+      "prompt": "En quelle année l'ALENA est-il entré en vigueur ?",
+      "options": [
+        "1988",
+        "2000",
+        "2020",
+        "1994"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "canada",
+      "level": "hard",
+      "type": "text",
+      "prompt": "En quelle année l'AECG est-il entré en application provisoire ?",
+      "options": [
+        "2017",
+        "1994",
+        "2020",
+        "2008"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "canada",
+      "level": "hard",
+      "type": "text",
+      "prompt": "En quelle année l'ACEUM est-il entré en vigueur ?",
+      "options": [
+        "1994",
+        "2020",
+        "2017",
+        "2025"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "canada",
+      "level": "hard",
+      "type": "truefalse",
+      "prompt": "L'ALENA est entré en vigueur en 1994.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "canada",
+      "level": "hard",
+      "type": "truefalse",
+      "prompt": "La Charte canadienne des droits et libertés a été adoptée en 1867.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "quebec",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle est la capitale du Québec ?",
+      "options": [
+        "Montréal",
+        "Laval",
+        "Québec",
+        "Sherbrooke"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "quebec",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle est la plus grande ville du Québec ?",
+      "options": [
+        "Québec",
+        "Laval",
+        "Gatineau",
+        "Montréal"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "quebec",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle est la seule langue officielle du Québec ?",
+      "options": [
+        "Le français",
+        "L'anglais",
+        "Le français et l'anglais",
+        "L'espagnol"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "quebec",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Comment appelle-t-on le drapeau du Québec ?",
+      "options": [
+        "L'Unifolié",
+        "Le fleurdelisé",
+        "Le drapeau acadien",
+        "Le Blue Ensign"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "quebec",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle est la devise du Québec ?",
+      "options": [
+        "Liberté, égalité, fraternité",
+        "Je me souviens de Montréal",
+        "Je me souviens",
+        "Unis dans la diversité"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "quebec",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle fleur est l'emblème floral du Québec ?",
+      "options": [
+        "La rose",
+        "Le tournesol",
+        "La tulipe",
+        "L'iris versicolore"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "quebec",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel arbre est l'emblème arboral du Québec ?",
+      "options": [
+        "Le bouleau jaune",
+        "L'érable à sucre",
+        "Le pin blanc",
+        "Le chêne rouge"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "quebec",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel oiseau est l'emblème aviaire du Québec ?",
+      "options": [
+        "Le cardinal",
+        "Le harfang des neiges",
+        "Le geai bleu",
+        "Le grand héron"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "quebec",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel grand fleuve traverse le Québec ?",
+      "options": [
+        "Le Mississippi",
+        "Le Mackenzie",
+        "Le Saint-Laurent",
+        "Le Fraser"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "quebec",
+      "level": "easy",
+      "type": "text",
+      "prompt": "À quelle date célèbre-t-on la fête nationale du Québec ?",
+      "options": [
+        "Le 1er juillet",
+        "Le 14 juillet",
+        "Le 23 avril",
+        "Le 24 juin"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "quebec",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Dans quel pays se trouve le Québec ?",
+      "options": [
+        "Le Canada",
+        "La France",
+        "La Belgique",
+        "La Suisse"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "quebec",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Sur quelle île se trouve une grande partie de Montréal ?",
+      "options": [
+        "L'île d'Orléans",
+        "L'île de Montréal",
+        "L'île d'Anticosti",
+        "L'île de Vancouver"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "quebec",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle ville québécoise est célèbre pour ses fortifications ?",
+      "options": [
+        "Montréal",
+        "Trois-Rivières",
+        "Québec",
+        "Gatineau"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "quebec",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Dans quelle province le Cirque du Soleil a-t-il été fondé ?",
+      "options": [
+        "En Ontario",
+        "En Alberta",
+        "En Colombie-Britannique",
+        "Au Québec"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "quebec",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel plat associe frites, fromage en grains et sauce brune ?",
+      "options": [
+        "La poutine",
+        "Le pâté chinois",
+        "La tourtière",
+        "Le smoked meat"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "quebec",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Comment appelle-t-on le lieu où l'on produit et déguste les produits de l'érable ?",
+      "options": [
+        "Une fromagerie",
+        "Une cabane à sucre",
+        "Une brasserie",
+        "Une sucrerie industrielle"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "quebec",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel grand événement hivernal a lieu à Québec ?",
+      "options": [
+        "Le Festival d'été",
+        "Just for Laughs",
+        "Le Carnaval de Québec",
+        "Les FrancoFolies"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "quebec",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Comment s'appelle l'équipe de hockey de Montréal ?",
+      "options": [
+        "Les Maple Leafs",
+        "Les Nordiques",
+        "Les Bruins",
+        "Les Canadiens de Montréal"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "quebec",
+      "level": "easy",
+      "type": "truefalse",
+      "prompt": "Le français est la langue officielle du Québec.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "quebec",
+      "level": "easy",
+      "type": "truefalse",
+      "prompt": "La capitale du Québec est Montréal.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "quebec",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Comment appelle-t-on la période de modernisation du Québec dans les années 1960 ?",
+      "options": [
+        "La Révolution tranquille",
+        "La Conquête",
+        "La Confédération",
+        "La crise d'Octobre"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "quebec",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel premier ministre est associé à la Révolution tranquille ?",
+      "options": [
+        "Maurice Duplessis",
+        "Jean Lesage",
+        "René Lévesque",
+        "Robert Bourassa"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "quebec",
+      "level": "medium",
+      "type": "text",
+      "prompt": "En quelle année la Charte de la langue française, ou loi 101, a-t-elle été adoptée ?",
+      "options": [
+        "1967",
+        "1982",
+        "1977",
+        "1995"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "quebec",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui est devenu le premier chef du Parti québécois ?",
+      "options": [
+        "Jean Lesage",
+        "Pierre Elliott Trudeau",
+        "Camille Laurin",
+        "René Lévesque"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "quebec",
+      "level": "medium",
+      "type": "text",
+      "prompt": "En quelle année le premier référendum sur la souveraineté du Québec a-t-il eu lieu ?",
+      "options": [
+        "1980",
+        "1995",
+        "1967",
+        "2000"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "quebec",
+      "level": "medium",
+      "type": "text",
+      "prompt": "En quelle année le second référendum sur la souveraineté du Québec a-t-il eu lieu ?",
+      "options": [
+        "1980",
+        "1995",
+        "1992",
+        "2000"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "quebec",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Dans quelle ville siège l'Assemblée nationale du Québec ?",
+      "options": [
+        "Montréal",
+        "Ottawa",
+        "Québec",
+        "Sherbrooke"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "quebec",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Combien de députés siège à l'Assemblée nationale du Québec ?",
+      "options": [
+        "100",
+        "150",
+        "338",
+        "125"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "quebec",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Comment qualifie-t-on le parlement québécois ?",
+      "options": [
+        "Unicaméral",
+        "Bicaméral",
+        "Tricaméral",
+        "Fédéral"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "quebec",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel code régit principalement le droit civil au Québec ?",
+      "options": [
+        "Le Code Napoléon français",
+        "Le Code civil du Québec",
+        "La Common Law",
+        "Le Code criminel canadien"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "quebec",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel traité de 1763 a cédé la Nouvelle-France à la Grande-Bretagne ?",
+      "options": [
+        "Le traité de Versailles",
+        "Le traité de Montréal",
+        "Le traité de Paris",
+        "Le traité de Québec"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "quebec",
+      "level": "medium",
+      "type": "text",
+      "prompt": "En quelle année a eu lieu la bataille des plaines d'Abraham ?",
+      "options": [
+        "1763",
+        "1775",
+        "1812",
+        "1759"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "quebec",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui commandait les forces françaises aux plaines d'Abraham ?",
+      "options": [
+        "Louis-Joseph de Montcalm",
+        "James Wolfe",
+        "Samuel de Champlain",
+        "Jean Talon"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "quebec",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui commandait les forces britanniques aux plaines d'Abraham ?",
+      "options": [
+        "Louis-Joseph de Montcalm",
+        "James Wolfe",
+        "George Washington",
+        "John A. Macdonald"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "quebec",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel acte de 1774 a rétabli le droit civil français et reconnu la religion catholique au Québec ?",
+      "options": [
+        "La Proclamation royale",
+        "L'Acte de l'Union",
+        "L'Acte de Québec",
+        "Le Statut de Westminster"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "quebec",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quand a eu lieu la rébellion des Patriotes ?",
+      "options": [
+        "1759-1760",
+        "1867-1868",
+        "1959-1960",
+        "1837-1838"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "quebec",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui était le chef des Patriotes ?",
+      "options": [
+        "Louis-Joseph Papineau",
+        "Louis-Joseph de Montcalm",
+        "René Lévesque",
+        "Jean Lesage"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "quebec",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle exposition universelle a eu lieu à Montréal en 1967 ?",
+      "options": [
+        "Expo 70",
+        "Expo 67",
+        "Expo 62",
+        "Expo 76"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "quebec",
+      "level": "medium",
+      "type": "truefalse",
+      "prompt": "La loi 101 a été adoptée en 1977.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "quebec",
+      "level": "medium",
+      "type": "truefalse",
+      "prompt": "Le parlement québécois est bicaméral.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "quebec",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle proclamation de 1763 a organisé le territoire après la conquête britannique ?",
+      "options": [
+        "L'Acte de Québec",
+        "L'Acte constitutionnel",
+        "La Proclamation royale",
+        "Le Statut de Westminster"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "quebec",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel acte de 1791 a créé le Haut-Canada et le Bas-Canada ?",
+      "options": [
+        "L'Acte de Québec",
+        "L'Acte de l'Union",
+        "La Loi sur les langues officielles",
+        "L'Acte constitutionnel"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "quebec",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel acte de 1840 a uni le Haut-Canada et le Bas-Canada ?",
+      "options": [
+        "L'Acte de l'Union",
+        "L'Acte constitutionnel",
+        "L'Acte de Québec",
+        "La Proclamation royale"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "quebec",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel acte de 1867 a intégré le Québec à la Confédération canadienne ?",
+      "options": [
+        "L'Acte de l'Union",
+        "L'Acte de l'Amérique du Nord britannique",
+        "Le Statut de Westminster",
+        "La Loi constitutionnelle de 1982"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "quebec",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel slogan est associé à Jean Lesage en 1960 ?",
+      "options": [
+        "Vive le Québec libre",
+        "Égalité ou indépendance",
+        "Maîtres chez nous",
+        "Je me souviens"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "quebec",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle entreprise est au centre de la nationalisation de l'électricité dans les années 1960 ?",
+      "options": [
+        "Bell Canada",
+        "Bombardier",
+        "La Banque nationale",
+        "Hydro-Québec"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "quebec",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle phrase Charles de Gaulle a-t-il lancée à Montréal en 1967 ?",
+      "options": [
+        "Vive le Québec libre",
+        "Maîtres chez nous",
+        "Je me souviens",
+        "Vive le Canada uni"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "quebec",
+      "level": "hard",
+      "type": "text",
+      "prompt": "En quelle année a eu lieu la crise d'Octobre ?",
+      "options": [
+        "1960",
+        "1970",
+        "1980",
+        "1995"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "quebec",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Que signifient les initiales FLQ ?",
+      "options": [
+        "Front uni du Québec",
+        "Forces libres québécoises",
+        "Front de libération du Québec",
+        "Front patriotique québécois"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "quebec",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quels deux hommes ont été enlevés par le FLQ pendant la crise d'Octobre ?",
+      "options": [
+        "Jean Lesage et René Lévesque",
+        "James Wolfe et Montcalm",
+        "Pierre Trudeau et Jean Chrétien",
+        "James Cross et Pierre Laporte"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "quebec",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel otage du FLQ a été assassiné en 1970 ?",
+      "options": [
+        "Pierre Laporte",
+        "James Cross",
+        "Jean Lesage",
+        "Camille Laurin"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "quebec",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle loi fédérale a été invoquée pendant la crise d'Octobre ?",
+      "options": [
+        "La Loi sur les langues officielles",
+        "La Loi sur les mesures de guerre",
+        "La Loi sur la clarté",
+        "La Charte des droits"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "quebec",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel ministre est associé à la rédaction de la loi 101 ?",
+      "options": [
+        "René Lévesque",
+        "Jean Lesage",
+        "Camille Laurin",
+        "Robert Bourassa"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "quebec",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel projet était proposé dans la question du référendum de 1980 ?",
+      "options": [
+        "L'annexion aux États-Unis",
+        "La création d'une province anglaise",
+        "La séparation du Canada sans négociation",
+        "La souveraineté-association"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "quebec",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel projet était proposé dans la question du référendum de 1995 ?",
+      "options": [
+        "La souveraineté avec une offre de partenariat",
+        "Le maintien du statut quo",
+        "L'indépendance immédiate sans offre",
+        "La fusion avec l'Ontario"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "quebec",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle loi fédérale de 2000 encadre une éventuelle sécession d'une province ?",
+      "options": [
+        "La Loi sur les mesures de guerre",
+        "La Loi sur la clarté",
+        "La Loi constitutionnelle de 1982",
+        "Le Statut de Westminster"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "quebec",
+      "level": "hard",
+      "type": "text",
+      "prompt": "En 2006, quelle motion la Chambre des communes a-t-elle reconnue ?",
+      "options": [
+        "Que le Québec est indépendant",
+        "Que le français est la seule langue du Canada",
+        "Que les Québécois forment une nation au sein d'un Canada uni",
+        "Que Montréal est la capitale du Canada"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "quebec",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle loi de 2022 a réformé la protection du français au Québec ?",
+      "options": [
+        "La loi 101",
+        "La loi 21",
+        "La loi 62",
+        "La loi 96"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "quebec",
+      "level": "hard",
+      "type": "truefalse",
+      "prompt": "La crise d'Octobre a eu lieu en 1970.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "quebec",
+      "level": "hard",
+      "type": "truefalse",
+      "prompt": "Expo 67 a eu lieu à Québec.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "star_academy",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Qui a remporté la saison 1 de Star Academy ?",
+      "options": [
+        "Jenifer",
+        "Nolwenn Leroy",
+        "Magalie Vaé",
+        "Mickels Réa"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "star_academy",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Qui a remporté la saison 2 de Star Academy ?",
+      "options": [
+        "Élodie Frégé",
+        "Nolwenn Leroy",
+        "Cyril Cinélu",
+        "Laurène Bourvon"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "star_academy",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Qui a remporté la saison 3 de Star Academy ?",
+      "options": [
+        "Grégory Lemarchal",
+        "Quentin Mosimann",
+        "Élodie Frégé",
+        "Anisha Jo"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "star_academy",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Qui a remporté la saison 4 de Star Academy ?",
+      "options": [
+        "Magalie Vaé",
+        "Mickels Réa",
+        "Pierre Garnier",
+        "Grégory Lemarchal"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "star_academy",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Qui a remporté la saison 5 de Star Academy ?",
+      "options": [
+        "Magalie Vaé",
+        "Cyril Cinélu",
+        "Laurène Bourvon",
+        "Marine"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "star_academy",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Qui a remporté la saison 6 de Star Academy ?",
+      "options": [
+        "Quentin Mosimann",
+        "Cyril Cinélu",
+        "Anisha Jo",
+        "Ambre"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "star_academy",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Qui a remporté la saison 7 de Star Academy ?",
+      "options": [
+        "Mickels Réa",
+        "Pierre Garnier",
+        "Quentin Mosimann",
+        "Jenifer"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "star_academy",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Qui a remporté la saison 8 de Star Academy ?",
+      "options": [
+        "Laurène Bourvon",
+        "Marine",
+        "Nolwenn Leroy",
+        "Mickels Réa"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "star_academy",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Qui a remporté la saison 9 de Star Academy ?",
+      "options": [
+        "Laurène Bourvon",
+        "Anisha Jo",
+        "Ambre",
+        "Élodie Frégé"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "star_academy",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Qui a remporté la saison 10 de Star Academy ?",
+      "options": [
+        "Pierre Garnier",
+        "Anisha Jo",
+        "Jenifer",
+        "Grégory Lemarchal"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "star_academy",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Qui a remporté la saison 11 de Star Academy ?",
+      "options": [
+        "Marine",
+        "Nolwenn Leroy",
+        "Pierre Garnier",
+        "Magalie Vaé"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "star_academy",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Qui a remporté la saison 12 de Star Academy ?",
+      "options": [
+        "Ambre",
+        "Élodie Frégé",
+        "Cyril Cinélu",
+        "Marine"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "star_academy",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Qui a remporté la saison 13 de Star Academy ?",
+      "options": [
+        "Ambre",
+        "Jenifer",
+        "Grégory Lemarchal",
+        "Quentin Mosimann"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "star_academy",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Qui présente les primes des saisons 10 à 13 de Star Academy ?",
+      "options": [
+        "Karima Charni",
+        "Nikos Aliagas",
+        "Matthieu Delormeau",
+        "Camille Combal"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "star_academy",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Sur quelle chaîne les huit premières saisons ont-elles été diffusées ?",
+      "options": [
+        "NRJ 12",
+        "France 2",
+        "TF1",
+        "M6"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "star_academy",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Dans quel château les élèves des saisons 10 à 13 vivent-ils ?",
+      "options": [
+        "Le château de la Geneste",
+        "Le château de Versailles",
+        "L'hôtel Brossier",
+        "Le château des Vives-Eaux"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "star_academy",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelles disciplines les élèves étudient-ils notamment à l'Academy ?",
+      "options": [
+        "Le chant et la danse",
+        "La cuisine et le sport",
+        "Le dessin et la sculpture",
+        "Le droit et l'économie"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "star_academy",
+      "level": "easy",
+      "type": "text",
+      "prompt": "En quelle année la première saison a-t-elle commencé ?",
+      "options": [
+        "1995",
+        "2001",
+        "2008",
+        "2022"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "star_academy",
+      "level": "easy",
+      "type": "truefalse",
+      "prompt": "Nikos Aliagas présente les primes de Star Academy.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "star_academy",
+      "level": "easy",
+      "type": "truefalse",
+      "prompt": "La saison 9 a été diffusée sur TF1.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "star_academy",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui dirigeait la première promotion de Star Academy ?",
+      "options": [
+        "Nathalie André",
+        "Armande Altaï",
+        "Alexia Laroche-Joubert",
+        "Charlotte Valandrey"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "star_academy",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui dirigeait la troisième promotion ?",
+      "options": [
+        "Alexia Laroche-Joubert",
+        "Gérard Louvin",
+        "Michael Goldman",
+        "Nathalie André"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "star_academy",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui dirigeait la quatrième promotion ?",
+      "options": [
+        "Gérard Louvin",
+        "Nathalie André",
+        "Armande Altaï",
+        "Alexia Laroche-Joubert"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "star_academy",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui était la marraine de la saison 5 ?",
+      "options": [
+        "Rihanna",
+        "Mariah Carey",
+        "Vitaa",
+        "Clara Luciani"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "star_academy",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui étaient les parrains de la saison 6 ?",
+      "options": [
+        "Michel Sardou et Jenifer",
+        "Robbie Williams et M. Pokora",
+        "Yannick Noah et Lionel Richie",
+        "James Blunt et Vitaa"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "star_academy",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui dirigeait la saison 8 ?",
+      "options": [
+        "Charlotte Valandrey",
+        "Alexia Laroche-Joubert",
+        "Nathalie André",
+        "Armande Altaï"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "star_academy",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui étaient le parrain et la marraine de la saison 8 ?",
+      "options": [
+        "Christophe Maé et Rihanna",
+        "Yannick Noah et Lionel Richie",
+        "Ed Sheeran et Charlotte Cardin",
+        "James Blunt et Vitaa"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "star_academy",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui dirigeait Star Academy Revolution ?",
+      "options": [
+        "Armande Altaï",
+        "Charlotte Valandrey",
+        "Nathalie André",
+        "Alexia Laroche-Joubert"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "star_academy",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui animait Star Academy Revolution ?",
+      "options": [
+        "Nikos Aliagas et Karima Charni",
+        "Camille Combal et Denis Brogniart",
+        "Matthieu Delormeau et Tonya Kinzinger",
+        "Laurence Boccolini et Arthur"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "star_academy",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui était le directeur des saisons 10 à 13 ?",
+      "options": [
+        "Gérard Louvin",
+        "Armande Altaï",
+        "Charlotte Valandrey",
+        "Michael Goldman"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "star_academy",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui était le parrain de la saison 10 ?",
+      "options": [
+        "Robbie Williams",
+        "Ed Sheeran",
+        "James Blunt",
+        "Elton John"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "star_academy",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui étaient le parrain et la marraine de la saison 11 ?",
+      "options": [
+        "Robbie Williams et Mariah Carey",
+        "James Blunt et Vitaa",
+        "Ed Sheeran et Charlotte Cardin",
+        "Christophe Maé et Rihanna"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "star_academy",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui était la marraine de la saison 12 ?",
+      "options": [
+        "Vitaa",
+        "Charlotte Cardin",
+        "Clara Luciani",
+        "Rihanna"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "star_academy",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel était l'hymne de la saison 12 ?",
+      "options": [
+        "Voulez-Vous",
+        "Love Generation",
+        "Dans un autre monde",
+        "Recommence-moi"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "star_academy",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui étaient les parrains de la saison 13 ?",
+      "options": [
+        "Ed Sheeran et Charlotte Cardin",
+        "James Blunt et Vitaa",
+        "Robbie Williams et M. Pokora",
+        "Yannick Noah et Lionel Richie"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "star_academy",
+      "level": "medium",
+      "type": "text",
+      "prompt": "De quelle chanson ABBA l'hymne de la saison 13 est-il adapté ?",
+      "options": [
+        "Dancing Queen",
+        "Voulez-Vous",
+        "Mamma Mia",
+        "Waterloo"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "star_academy",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Que remportait le gagnant des saisons 10 à 13 ?",
+      "options": [
+        "1 000 000 € sans contrat",
+        "Uniquement un voyage",
+        "100 000 € et un album",
+        "500 000 € et une voiture"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "star_academy",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Comment s'appelle la mascotte emblématique du programme ?",
+      "options": [
+        "Starboy",
+        "Le Petit Prince",
+        "Capitaine Château",
+        "Starman"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "star_academy",
+      "level": "medium",
+      "type": "truefalse",
+      "prompt": "Le retour de 2022 correspond à la saison 10.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "star_academy",
+      "level": "medium",
+      "type": "truefalse",
+      "prompt": "L'hymne de la saison 13 est Love Generation.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "star_academy",
+      "level": "hard",
+      "type": "text",
+      "prompt": "À quelle date la finale de la saison 1 a-t-elle eu lieu ?",
+      "options": [
+        "12 janvier 2002",
+        "21 décembre 2002",
+        "22 décembre 2006",
+        "26 novembre 2022"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "star_academy",
+      "level": "hard",
+      "type": "text",
+      "prompt": "À quelle date la finale de la saison 2 a-t-elle eu lieu ?",
+      "options": [
+        "20 décembre 2003",
+        "21 décembre 2002",
+        "15 février 2008",
+        "3 février 2024"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "star_academy",
+      "level": "hard",
+      "type": "text",
+      "prompt": "À quelle date la finale de la saison 3 a-t-elle eu lieu ?",
+      "options": [
+        "22 décembre 2004",
+        "19 décembre 2008",
+        "20 décembre 2003",
+        "25 janvier 2025"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "star_academy",
+      "level": "hard",
+      "type": "text",
+      "prompt": "À quelle date la finale de la saison 4 a-t-elle eu lieu ?",
+      "options": [
+        "16 décembre 2005",
+        "28 février 2013",
+        "7 février 2026",
+        "22 décembre 2004"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "star_academy",
+      "level": "hard",
+      "type": "text",
+      "prompt": "À quelle date la finale de la saison 5 a-t-elle eu lieu ?",
+      "options": [
+        "16 décembre 2005",
+        "22 décembre 2006",
+        "26 novembre 2022",
+        "12 janvier 2002"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "star_academy",
+      "level": "hard",
+      "type": "text",
+      "prompt": "À quelle date la finale de la saison 6 a-t-elle eu lieu ?",
+      "options": [
+        "15 février 2008",
+        "22 décembre 2006",
+        "3 février 2024",
+        "21 décembre 2002"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "star_academy",
+      "level": "hard",
+      "type": "text",
+      "prompt": "À quelle date la finale de la saison 7 a-t-elle eu lieu ?",
+      "options": [
+        "19 décembre 2008",
+        "25 janvier 2025",
+        "15 février 2008",
+        "20 décembre 2003"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "star_academy",
+      "level": "hard",
+      "type": "text",
+      "prompt": "À quelle date la finale de la saison 8 a-t-elle eu lieu ?",
+      "options": [
+        "28 février 2013",
+        "7 février 2026",
+        "22 décembre 2004",
+        "19 décembre 2008"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "star_academy",
+      "level": "hard",
+      "type": "text",
+      "prompt": "À quelle date la finale de la saison 9 a-t-elle eu lieu ?",
+      "options": [
+        "28 février 2013",
+        "26 novembre 2022",
+        "12 janvier 2002",
+        "16 décembre 2005"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "star_academy",
+      "level": "hard",
+      "type": "text",
+      "prompt": "À quelle date la finale de la saison 10 a-t-elle eu lieu ?",
+      "options": [
+        "3 février 2024",
+        "26 novembre 2022",
+        "21 décembre 2002",
+        "22 décembre 2006"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "star_academy",
+      "level": "hard",
+      "type": "text",
+      "prompt": "À quelle date la finale de la saison 11 a-t-elle eu lieu ?",
+      "options": [
+        "25 janvier 2025",
+        "20 décembre 2003",
+        "3 février 2024",
+        "15 février 2008"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "star_academy",
+      "level": "hard",
+      "type": "text",
+      "prompt": "À quelle date la finale de la saison 12 a-t-elle eu lieu ?",
+      "options": [
+        "7 février 2026",
+        "22 décembre 2004",
+        "19 décembre 2008",
+        "25 janvier 2025"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "star_academy",
+      "level": "hard",
+      "type": "text",
+      "prompt": "À quelle date la finale de la saison 13 a-t-elle eu lieu ?",
+      "options": [
+        "7 février 2026",
+        "12 janvier 2002",
+        "16 décembre 2005",
+        "28 février 2013"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "star_academy",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Avec quel pourcentage Marine a-t-elle remporté la saison 12 ?",
+      "options": [
+        "59 %",
+        "65 %",
+        "51,1 %",
+        "80 %"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "star_academy",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Avec quel pourcentage Ambre a-t-elle remporté la saison 13 ?",
+      "options": [
+        "65 %",
+        "57 %",
+        "59 %",
+        "51,1 %"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "star_academy",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Avec quel pourcentage Élodie Frégé a-t-elle remporté la saison 3 ?",
+      "options": [
+        "49,9 %",
+        "57 %",
+        "65 %",
+        "51,1 %"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "star_academy",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Qui était l'autre finaliste face à Marine lors de la saison 12 ?",
+      "options": [
+        "Ebony",
+        "Franck",
+        "Charles",
+        "Maureen"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "star_academy",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Qui était l'autre finaliste face à Ambre lors de la saison 13 ?",
+      "options": [
+        "Victor",
+        "Léa",
+        "Sarah",
+        "Bastiaan"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "star_academy",
+      "level": "hard",
+      "type": "truefalse",
+      "prompt": "Grégory Lemarchal est le premier homme à avoir remporté Star Academy.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "star_academy",
+      "level": "hard",
+      "type": "truefalse",
+      "prompt": "Anisha Jo a remporté la saison 11.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "harry_potter",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel est le nom de famille de Harry ?",
+      "options": [
+        "Weasley",
+        "Malfoy",
+        "Potter",
+        "Londubat"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "harry_potter",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Dans quelle école Harry étudie-t-il ?",
+      "options": [
+        "Beauxbâtons",
+        "Durmstrang",
+        "Ilvermorny",
+        "Poudlard"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "harry_potter",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Dans quelle maison Harry est-il réparti ?",
+      "options": [
+        "Gryffondor",
+        "Serpentard",
+        "Poufsouffle",
+        "Serdaigle"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "harry_potter",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Comment s'appelle le meilleur ami roux de Harry ?",
+      "options": [
+        "Drago Malefoy",
+        "Ron Weasley",
+        "Neville Londubat",
+        "Seamus Finnigan"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "harry_potter",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Comment s'appelle la chouette de Harry ?",
+      "options": [
+        "Errol",
+        "Pigwidgeon",
+        "Hedwige",
+        "Maugrey"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "harry_potter",
+      "level": "easy",
+      "type": "text",
+      "prompt": "De quelle voie part le Poudlard Express ?",
+      "options": [
+        "La voie 4 9/7",
+        "La voie 7 3/8",
+        "La voie 12 1/2",
+        "La voie 9 3/4"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "harry_potter",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Comment s'appelle le train qui mène à Poudlard ?",
+      "options": [
+        "Le Poudlard Express",
+        "Le Magic Express",
+        "Le Train de minuit",
+        "Le Poudlard Rapid"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "harry_potter",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Qui est le directeur de Poudlard au début de la série ?",
+      "options": [
+        "Severus Rogue",
+        "Albus Dumbledore",
+        "Minerva McGonagall",
+        "Gilderoy Lockhart"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "harry_potter",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel sport se joue sur des balais volants ?",
+      "options": [
+        "Le Moldu-ball",
+        "Le Sortilège-ball",
+        "Le Quidditch",
+        "Le Broomball"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "harry_potter",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel balai Harry reçoit-il pour sa première année ?",
+      "options": [
+        "Le Firebolt",
+        "Le Cleansweep",
+        "L'Éclair de feu",
+        "Le Nimbus 2000"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "harry_potter",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel poste Harry occupe-t-il au Quidditch ?",
+      "options": [
+        "Attrapeur",
+        "Gardien",
+        "Batteur",
+        "Poursuiveur"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "harry_potter",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Comment s'appelle le fantôme de la maison Gryffondor ?",
+      "options": [
+        "Le Moine gras",
+        "Nick Quasi-Sans-Tête",
+        "La Dame grise",
+        "Myrtle"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "harry_potter",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle balle faut-il attraper pour gagner au Quidditch ?",
+      "options": [
+        "Le Cognard",
+        "La Souaffle",
+        "Le Vif d'or",
+        "La Balle magique"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "harry_potter",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Dans quelle rue se trouvent les boutiques de sorciers ?",
+      "options": [
+        "Le Chemin de traverse noir",
+        "La rue Maggle",
+        "L'allée des Baguettes",
+        "Le Chemin de Traverse"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "harry_potter",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Comment s'appelle la banque des sorciers ?",
+      "options": [
+        "Gringotts",
+        "Grimmauld & Co",
+        "Ollivander Bank",
+        "La Banque de Poudlard"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "harry_potter",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelles créatures travaillent à Gringotts ?",
+      "options": [
+        "Les elfes de maison",
+        "Les gobelins",
+        "Les centaures",
+        "Les géants"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "harry_potter",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Qui fabrique et vend les baguettes magiques au Chemin de Traverse ?",
+      "options": [
+        "M. Borgin",
+        "M. Florean",
+        "M. Ollivander",
+        "Mme Guimauve"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "harry_potter",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle forme a la cicatrice de Harry ?",
+      "options": [
+        "Une étoile",
+        "Un croissant",
+        "Un cercle",
+        "Un éclair"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "harry_potter",
+      "level": "easy",
+      "type": "truefalse",
+      "prompt": "Hermione Granger est dans la maison Gryffondor.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "harry_potter",
+      "level": "easy",
+      "type": "truefalse",
+      "prompt": "Ron Weasley possède un chat nommé Hedwige.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "harry_potter",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Comment s'appellent les parents de Harry ?",
+      "options": [
+        "James et Lily Potter",
+        "Arthur et Molly Weasley",
+        "Lucius et Narcisse Malefoy",
+        "Sirius et Regina Black"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "harry_potter",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui est le parrain de Harry ?",
+      "options": [
+        "Albus Dumbledore",
+        "Sirius Black",
+        "Remus Lupin",
+        "Arthur Weasley"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "harry_potter",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Comment s'appelle le cousin de Harry ?",
+      "options": [
+        "Drago Malefoy",
+        "Bud Weasley",
+        "Dudley Dursley",
+        "Teddy Lupin"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "harry_potter",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel est le Patronus de Harry ?",
+      "options": [
+        "Une loutre",
+        "Un phénix",
+        "Un loup",
+        "Un cerf"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "harry_potter",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel est le Patronus d'Hermione ?",
+      "options": [
+        "Une loutre",
+        "Une biche",
+        "Un chat",
+        "Un cerf"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "harry_potter",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel est le Patronus de Ron ?",
+      "options": [
+        "Un corgi",
+        "Un terrier Jack Russell",
+        "Un loup",
+        "Un chat"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "harry_potter",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel est le Patronus de Dumbledore ?",
+      "options": [
+        "Un aigle",
+        "Un cerf",
+        "Un phénix",
+        "Un lion"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "harry_potter",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel est le Patronus de Severus Rogue ?",
+      "options": [
+        "Un cerf",
+        "Une panthère",
+        "Un hibou",
+        "Une biche"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "harry_potter",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle potion permet de prendre l'apparence d'une autre personne ?",
+      "options": [
+        "Le Polynectar",
+        "Le Felix Felicis",
+        "Le Veritaserum",
+        "L'Amortentia"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "harry_potter",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Comment appelle-t-on les quatre créateurs de la carte du Maraudeur ?",
+      "options": [
+        "Les Mangemorts",
+        "Les Maraudeurs",
+        "Les Aurors",
+        "Les Professeurs de Poudlard"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "harry_potter",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel balai Sirius offre-t-il à Harry ?",
+      "options": [
+        "Le Nimbus 2000",
+        "Le Cleansweep Seven",
+        "Le Firebolt",
+        "Le Comète 260"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "harry_potter",
+      "level": "medium",
+      "type": "text",
+      "prompt": "À quel tournoi Harry participe-t-il dans le quatrième livre ?",
+      "options": [
+        "La Coupe de Quidditch",
+        "Le Tournoi des Maisons",
+        "La Coupe du Monde de Magie",
+        "Le Tournoi des Trois Sorciers"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "harry_potter",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Laquelle de ces épreuves ne fait pas partie du Tournoi des Trois Sorciers ?",
+      "options": [
+        "Un match de Quidditch",
+        "L'affrontement avec un dragon",
+        "La tâche sous-marine",
+        "Le labyrinthe"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "harry_potter",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel est le nom de naissance de Voldemort dans la version française ?",
+      "options": [
+        "Tom Marvolo Riddle",
+        "Tom Elvis Jedusor",
+        "Gellert Grindelwald",
+        "Salazar Serpentard"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "harry_potter",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel objet du quotidien est le premier Horcruxe détruit dans le deuxième livre ?",
+      "options": [
+        "La bague des Gaunt",
+        "Le médaillon de Serpentard",
+        "Le journal de Tom Jedusor",
+        "La coupe de Poufsouffle"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "harry_potter",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quels sont les trois artefacts des Reliques de la Mort ?",
+      "options": [
+        "L'Épée de Gryffondor, le Choixpeau et la Carte du Maraudeur",
+        "La Baguette de Sureau, le Vif d'or et le Miroir du RISED",
+        "La Pierre philosophale, la Cape d'invisibilité et le Journal de Tom",
+        "La Baguette de Sureau, la Pierre de Résurrection et la Cape d'invisibilité"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "harry_potter",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui est ministre de la Magie au début du septième livre ?",
+      "options": [
+        "Rufus Scrimgeour",
+        "Cornelius Fudge",
+        "Pius Thicknesse",
+        "Kingsley Shacklebolt"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "harry_potter",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelles créatures gardent la prison d'Azkaban ?",
+      "options": [
+        "Les gobelins",
+        "Les détraqueurs",
+        "Les elfes",
+        "Les sphinges"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "harry_potter",
+      "level": "medium",
+      "type": "truefalse",
+      "prompt": "Voldemort s'appelait Tom Elvis Jedusor avant de changer de nom.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "harry_potter",
+      "level": "medium",
+      "type": "truefalse",
+      "prompt": "Les détraqueurs gardent la banque Gringotts.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "harry_potter",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel alchimiste est associé à la pierre philosophale ?",
+      "options": [
+        "Paracelse",
+        "Merlin",
+        "Nicolas Flamel",
+        "Gellert Grindelwald"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "harry_potter",
+      "level": "hard",
+      "type": "text",
+      "prompt": "En quelle année Dumbledore a-t-il vaincu Grindelwald ?",
+      "options": [
+        "1926",
+        "1981",
+        "1998",
+        "1945"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "harry_potter",
+      "level": "hard",
+      "type": "text",
+      "prompt": "À quelle date Harry est-il né ?",
+      "options": [
+        "31 juillet 1980",
+        "31 octobre 1981",
+        "1er septembre 1980",
+        "31 juillet 1981"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "harry_potter",
+      "level": "hard",
+      "type": "text",
+      "prompt": "En quelle année les parents de Harry ont-ils été tués ?",
+      "options": [
+        "1980",
+        "1981",
+        "1998",
+        "1979"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "harry_potter",
+      "level": "hard",
+      "type": "text",
+      "prompt": "En quelle année se déroule la bataille de Poudlard ?",
+      "options": [
+        "1997",
+        "1996",
+        "1998",
+        "2001"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "harry_potter",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel serpent tue Severus Rogue ?",
+      "options": [
+        "Basilic",
+        "Aragog",
+        "Pattenrond",
+        "Nagini"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "harry_potter",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Avec quel objet le journal de Tom Jedusor est-il détruit ?",
+      "options": [
+        "Un croc de basilic",
+        "L'Épée de Gryffondor",
+        "Le Feudeymon",
+        "La Baguette de Sureau"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "harry_potter",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Qui détruit la coupe de Poufsouffle ?",
+      "options": [
+        "Ron Weasley",
+        "Hermione Granger",
+        "Neville Londubat",
+        "Harry Potter"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "harry_potter",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Qui détruit le médaillon de Serpentard ?",
+      "options": [
+        "Hermione Granger",
+        "Harry Potter",
+        "Ron Weasley",
+        "Dobby"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "harry_potter",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Comment le diadème de Serdaigle est-il détruit ?",
+      "options": [
+        "Par un croc de basilic",
+        "Par l'Épée de Gryffondor",
+        "Par le sortilège de mort",
+        "Par le Feudeymon"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "harry_potter",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Qui tue Nagini avec l'Épée de Gryffondor ?",
+      "options": [
+        "Neville Londubat",
+        "Ron Weasley",
+        "Harry Potter",
+        "Hermione Granger"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "harry_potter",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Dans le roman, que fait Harry de la Baguette de Sureau à la fin ?",
+      "options": [
+        "Il la casse en deux",
+        "Il la replace dans le tombeau de Dumbledore",
+        "Il la donne à Ron",
+        "Il la vend à Borgin"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "harry_potter",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Dans quel objet Dumbledore a-t-il caché la Pierre de Résurrection ?",
+      "options": [
+        "Dans une bague",
+        "Dans une coupe",
+        "Dans un Vif d'or",
+        "Dans un médaillon"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "harry_potter",
+      "level": "hard",
+      "type": "text",
+      "prompt": "De qui Harry a-t-il hérité de la Cape d'invisibilité ?",
+      "options": [
+        "De Lily Potter",
+        "De Sirius Black",
+        "D'Albus Dumbledore",
+        "De James Potter"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "harry_potter",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Comment s'appellent les trois frères à l'origine des Reliques de la Mort ?",
+      "options": [
+        "Les frères Peverell",
+        "Les frères Weasley",
+        "Les frères Black",
+        "Les frères Malefoy"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "harry_potter",
+      "level": "hard",
+      "type": "text",
+      "prompt": "À quel numéro se trouve la maison des Black, square Grimmaurd ?",
+      "options": [
+        "Le 4",
+        "Le 12",
+        "Le 9 3/4",
+        "Le 31"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "harry_potter",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quels sont les trois enfants de Harry et Ginny ?",
+      "options": [
+        "Rose, Hugo et Teddy",
+        "Albus Severus, Rose et Hugo",
+        "James Sirius, Albus Severus et Lily Luna",
+        "James Sirius, Lily Luna et Teddy"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "harry_potter",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Combien d'années après la bataille de Poudlard se déroule l'épilogue du septième livre ?",
+      "options": [
+        "Dix ans",
+        "Vingt-cinq ans",
+        "Trente ans",
+        "Dix-neuf ans"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "harry_potter",
+      "level": "hard",
+      "type": "truefalse",
+      "prompt": "Le Prince de sang-mêlé est Severus Rogue.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "harry_potter",
+      "level": "hard",
+      "type": "truefalse",
+      "prompt": "Harry est le fils biologique de Sirius Black.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "news",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Dans quelle ville se trouve le siège de l'ONU ?",
+      "options": [
+        "New York",
+        "Genève",
+        "Paris",
+        "Londres"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "news",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Dans quelle ville le Parlement européen tient-il ses sessions plénières ?",
+      "options": [
+        "Bruxelles",
+        "Strasbourg",
+        "Luxembourg",
+        "Francfort"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "news",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel type d'alliance est l'OTAN ?",
+      "options": [
+        "Une alliance commerciale",
+        "Une fédération sportive",
+        "Une alliance militaire",
+        "Un traité climatique"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "news",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel sujet principal est abordé lors des COP ?",
+      "options": [
+        "Le football",
+        "La musique",
+        "L'exploration spatiale",
+        "Le climat"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "news",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Combien de pays sont membres du G7 ?",
+      "options": [
+        "Sept",
+        "Cinq",
+        "Huit",
+        "Vingt"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "news",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel domaine relève principalement de l'OMS ?",
+      "options": [
+        "L'éducation",
+        "La santé",
+        "Le commerce",
+        "Le sport"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "news",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quels domaines sont notamment associés à l'UNESCO ?",
+      "options": [
+        "La défense et la monnaie",
+        "Le football et les Jeux olympiques",
+        "L'éducation, la science et la culture",
+        "Le pétrole et la finance"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "news",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel type de concours est l'Eurovision ?",
+      "options": [
+        "Un tournoi de tennis",
+        "Une course cycliste",
+        "Un concours de cuisine",
+        "Un concours de chanson"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "news",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Tous les combien d'années ont lieu les Jeux olympiques d'été ?",
+      "options": [
+        "Quatre ans",
+        "Deux ans",
+        "Trois ans",
+        "Cinq ans"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "news",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel sport est au centre de la Coupe du monde FIFA ?",
+      "options": [
+        "Le rugby",
+        "Le football",
+        "Le basketball",
+        "Le hockey"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "news",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Dans quel sport s'illustre le Tour de France ?",
+      "options": [
+        "La natation",
+        "L'athlétisme",
+        "Le cyclisme",
+        "L'aviron"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "news",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel sport se joue à Roland-Garros ?",
+      "options": [
+        "Le golf",
+        "Le rugby",
+        "Le handball",
+        "Le tennis"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "news",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Dans quelle ville se déroule le tournoi de Wimbledon ?",
+      "options": [
+        "Londres",
+        "Paris",
+        "New York",
+        "Melbourne"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "news",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel sport décide du Super Bowl ?",
+      "options": [
+        "Le soccer",
+        "Le football américain",
+        "Le baseball",
+        "Le basketball"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "news",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Dans quel sport le Ballon d'Or est-il décerné ?",
+      "options": [
+        "Le rugby",
+        "Le tennis",
+        "Le football",
+        "Le handball"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "news",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel domaine récompensent les Grammy Awards ?",
+      "options": [
+        "Le cinéma",
+        "La littérature",
+        "La science",
+        "La musique"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "news",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel domaine récompensent les Oscars ?",
+      "options": [
+        "Le cinéma",
+        "La musique",
+        "Le théâtre",
+        "La télévision"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "news",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel festival décerne la Palme d'or ?",
+      "options": [
+        "La Berlinale",
+        "Le Festival de Cannes",
+        "La Mostra de Venise",
+        "Le Festival de Sundance"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "news",
+      "level": "easy",
+      "type": "truefalse",
+      "prompt": "Les COP sont des conférences consacrées au climat.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "news",
+      "level": "easy",
+      "type": "truefalse",
+      "prompt": "L'Eurovision est une compétition sportive.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "news",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui a remporté l'Eurovision 2025 ?",
+      "options": [
+        "Nemo",
+        "Loreen",
+        "JJ",
+        "Måneskin"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "news",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel pays JJ a-t-il représenté à l'Eurovision 2025 ?",
+      "options": [
+        "La Suisse",
+        "La Suède",
+        "L'Italie",
+        "L'Autriche"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "news",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle chanson a gagné l'Eurovision 2025 ?",
+      "options": [
+        "Wasted Love",
+        "The Code",
+        "Tattoo",
+        "Arcade"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "news",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Dans quelle ville l'Eurovision 2025 a-t-elle eu lieu ?",
+      "options": [
+        "Vienne",
+        "Bâle",
+        "Malmö",
+        "Turin"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "news",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel film a reçu la Palme d'or à Cannes en 2025 ?",
+      "options": [
+        "Anora",
+        "Anatomie d'une chute",
+        "Un simple accident",
+        "Titane"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "news",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui a réalisé Un simple accident ?",
+      "options": [
+        "Sean Baker",
+        "Justine Triet",
+        "Julia Ducournau",
+        "Jafar Panahi"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "news",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel film a reçu l'Oscar du meilleur film en 2025 ?",
+      "options": [
+        "Anora",
+        "The Brutalist",
+        "Emilia Pérez",
+        "Dune : Deuxième partie"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "news",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui a reçu l'Oscar du meilleur réalisateur en 2025 pour Anora ?",
+      "options": [
+        "Brady Corbet",
+        "Sean Baker",
+        "Jacques Audiard",
+        "Denis Villeneuve"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "news",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui a reçu l'Oscar de la meilleure actrice en 2025 ?",
+      "options": [
+        "Demi Moore",
+        "Karla Sofía Gascón",
+        "Mikey Madison",
+        "Fernanda Torres"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "news",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui a reçu l'Oscar du meilleur acteur en 2025 ?",
+      "options": [
+        "Timothée Chalamet",
+        "Colman Domingo",
+        "Ralph Fiennes",
+        "Adrien Brody"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "news",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel album a reçu le Grammy de l'album de l'année en 2025 ?",
+      "options": [
+        "Cowboy Carter",
+        "Short n' Sweet",
+        "Brat",
+        "Hit Me Hard and Soft"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "news",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle chanson de Kendrick Lamar a reçu le Grammy de l'enregistrement de l'année en 2025 ?",
+      "options": [
+        "HUMBLE.",
+        "Not Like Us",
+        "Alright",
+        "DNA."
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "news",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui a remporté le Ballon d'Or masculin en 2025 ?",
+      "options": [
+        "Lamine Yamal",
+        "Vitinha",
+        "Ousmane Dembélé",
+        "Mohamed Salah"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "news",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui a remporté le Ballon d'Or féminin en 2025 ?",
+      "options": [
+        "Mariona Caldentey",
+        "Alessia Russo",
+        "Alexia Putellas",
+        "Aitana Bonmatí"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "news",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui a remporté le Tour de France 2025 pour la quatrième fois ?",
+      "options": [
+        "Tadej Pogačar",
+        "Jonas Vingegaard",
+        "Remco Evenepoel",
+        "Mathieu van der Poel"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "news",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle équipe a remporté le Super Bowl 2025 et sur quel score ?",
+      "options": [
+        "Les Kansas City Chiefs, 38-35",
+        "Les Philadelphia Eagles, 40-22",
+        "Les San Francisco 49ers, 31-20",
+        "Les Detroit Lions, 27-24"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "news",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Dans quelle ville la COP30 s'est-elle tenue en 2025 ?",
+      "options": [
+        "Bakou",
+        "Dubaï",
+        "Belém",
+        "Paris"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "news",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui est devenu chancelier allemand en mai 2025 ?",
+      "options": [
+        "Olaf Scholz",
+        "Robert Habeck",
+        "Christian Lindner",
+        "Friedrich Merz"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "news",
+      "level": "medium",
+      "type": "truefalse",
+      "prompt": "Mark Carney et les libéraux ont remporté l'élection fédérale canadienne d'avril 2025.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "news",
+      "level": "medium",
+      "type": "truefalse",
+      "prompt": "La COP30 s'est tenue à Paris en 2025.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "news",
+      "level": "hard",
+      "type": "text",
+      "prompt": "À quelle date l'élection fédérale canadienne de 2025 a-t-elle eu lieu ?",
+      "options": [
+        "28 avril 2025",
+        "14 octobre 2025",
+        "23 février 2025",
+        "6 mai 2025"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "news",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Combien de sièges les libéraux canadiens ont-ils remportés en 2025 ?",
+      "options": [
+        "144",
+        "169",
+        "343",
+        "158"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "news",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Combien de députés compte la Chambre des communes canadienne élue en 2025 ?",
+      "options": [
+        "338",
+        "365",
+        "343",
+        "308"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "news",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Qui a reçu le prix Nobel de la paix en 2025 ?",
+      "options": [
+        "Narges Mohammadi",
+        "Malala Yousafzai",
+        "António Guterres",
+        "María Corina Machado"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "news",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Qui a reçu le prix Nobel de littérature en 2025 ?",
+      "options": [
+        "László Krasznahorkai",
+        "Han Kang",
+        "Jon Fosse",
+        "Annie Ernaux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "news",
+      "level": "hard",
+      "type": "text",
+      "prompt": "De quelle nationalité est László Krasznahorkai ?",
+      "options": [
+        "Polonaise",
+        "Hongroise",
+        "Roumaine",
+        "Tchèque"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "news",
+      "level": "hard",
+      "type": "text",
+      "prompt": "De quel pays María Corina Machado est-elle originaire ?",
+      "options": [
+        "Colombie",
+        "Nicaragua",
+        "Venezuela",
+        "Cuba"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "news",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelles étaient les dates officielles de la COP30 ?",
+      "options": [
+        "1-12 novembre 2025",
+        "10-21 décembre 2025",
+        "23 février-6 mars 2025",
+        "10-21 novembre 2025"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "news",
+      "level": "hard",
+      "type": "text",
+      "prompt": "À quelle date les élections fédérales allemandes de 2025 ont-elles eu lieu ?",
+      "options": [
+        "23 février 2025",
+        "28 avril 2025",
+        "6 mai 2025",
+        "26 septembre 2025"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "news",
+      "level": "hard",
+      "type": "text",
+      "prompt": "À quelle date Friedrich Merz est-il entré en fonction comme chancelier ?",
+      "options": [
+        "23 février 2025",
+        "6 mai 2025",
+        "1er janvier 2025",
+        "28 avril 2025"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "news",
+      "level": "hard",
+      "type": "text",
+      "prompt": "À quel parti Friedrich Merz appartient-il ?",
+      "options": [
+        "SPD",
+        "Verts",
+        "CDU",
+        "FDP"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "news",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Dans quelle ville le Super Bowl 2025 a-t-il eu lieu ?",
+      "options": [
+        "Los Angeles",
+        "Miami",
+        "Las Vegas",
+        "La Nouvelle-Orléans"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "news",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Qui a été nommé MVP du Super Bowl 2025 ?",
+      "options": [
+        "Jalen Hurts",
+        "Patrick Mahomes",
+        "Saquon Barkley",
+        "A. J. Brown"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "news",
+      "level": "hard",
+      "type": "text",
+      "prompt": "À quelle date la cérémonie des Grammy Awards 2025 a-t-elle eu lieu ?",
+      "options": [
+        "2 mars 2025",
+        "2 février 2025",
+        "12 février 2025",
+        "1er février 2025"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "news",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Qui a reçu le trophée Kopa masculin au Ballon d'Or 2025 ?",
+      "options": [
+        "Vicky López",
+        "Ousmane Dembélé",
+        "Lamine Yamal",
+        "Vitinha"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "news",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quels pays coorganisent la Coupe du monde FIFA 2026 ?",
+      "options": [
+        "France, Belgique et Suisse",
+        "Qatar, Arabie saoudite et Émirats",
+        "Brésil, Argentine et Uruguay",
+        "Canada, Mexique et États-Unis"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "news",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Combien d'équipes participent à la Coupe du monde FIFA 2026 ?",
+      "options": [
+        "48",
+        "32",
+        "24",
+        "64"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "news",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Dans quel pays ont lieu les Jeux olympiques d'hiver de Milan-Cortina 2026 ?",
+      "options": [
+        "France",
+        "Italie",
+        "Suisse",
+        "Autriche"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "news",
+      "level": "hard",
+      "type": "truefalse",
+      "prompt": "Le G7 2026 se tient à Évian-les-Bains, en France.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "news",
+      "level": "hard",
+      "type": "truefalse",
+      "prompt": "La COP30 s'est tenue à Bakou en 2025.",
+      "options": [
+        "Vrai",
+        "Faux"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "blind_test",
+      "level": "easy",
+      "type": "audio",
+      "prompt": "Quel artiste interprète ce titre ?",
+      "visual": "66609426",
+      "source": "Daft Punk — Get Lucky",
+      "options": [
+        "Daft Punk",
+        "Pharrell Williams",
+        "Ed Sheeran",
+        "ZAZ"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "blind_test",
+      "level": "easy",
+      "type": "audio",
+      "prompt": "Quel est le titre de ce morceau ?",
+      "visual": "394338442",
+      "source": "Pharrell Williams — Happy",
+      "options": [
+        "Umbrella",
+        "Happy",
+        "Balance ton quoi",
+        "Macarena"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "blind_test",
+      "level": "easy",
+      "type": "audio",
+      "prompt": "Quel artiste interprète ce titre ?",
+      "visual": "2525537871",
+      "source": "Dua Lipa — Houdini",
+      "options": [
+        "Imagine Dragons",
+        "Bigflo & Oli",
+        "Dua Lipa",
+        "Black M"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "blind_test",
+      "level": "easy",
+      "type": "audio",
+      "prompt": "Quel est le titre de ce morceau ?",
+      "visual": "908604632",
+      "source": "The Weeknd — Save Your Tears",
+      "options": [
+        "Dernière danse",
+        "Réseaux",
+        "Je t'aime... moi non plus",
+        "Save Your Tears"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "blind_test",
+      "level": "easy",
+      "type": "audio",
+      "prompt": "Quel artiste interprète ce titre ?",
+      "visual": "655095912",
+      "source": "Billie Eilish — Bad Guy",
+      "options": [
+        "Billie Eilish",
+        "Ninho",
+        "Johnny Hallyday",
+        "Michael Jackson"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "blind_test",
+      "level": "easy",
+      "type": "audio",
+      "prompt": "Quel est le titre de ce morceau ?",
+      "visual": "4601933",
+      "source": "Lady Gaga — Bad Romance",
+      "options": [
+        "Le coach",
+        "Bad Romance",
+        "Dreams",
+        "Là-bas"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "blind_test",
+      "level": "easy",
+      "type": "audio",
+      "prompt": "Quel artiste interprète ce titre ?",
+      "visual": "8011850",
+      "source": "Bruno Mars — Just the Way You Are",
+      "options": [
+        "Charles Aznavour",
+        "Whitney Houston",
+        "Bruno Mars",
+        "Lady Gaga"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "blind_test",
+      "level": "easy",
+      "type": "audio",
+      "prompt": "Quel est le titre de ce morceau ?",
+      "visual": "71645431",
+      "source": "Katy Perry — Roar",
+      "options": [
+        "Stayin' Alive",
+        "Happy",
+        "Rolling in the Deep",
+        "Roar"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "blind_test",
+      "level": "easy",
+      "type": "audio",
+      "prompt": "Quel artiste interprète ce titre ?",
+      "visual": "925106",
+      "source": "Rihanna — Umbrella",
+      "options": [
+        "Rihanna",
+        "Patrick Bruel",
+        "Beyoncé",
+        "Aya Nakamura"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "blind_test",
+      "level": "easy",
+      "type": "audio",
+      "prompt": "Quel est le titre de ce morceau ?",
+      "visual": "609244",
+      "source": "Beyoncé — Crazy in Love",
+      "options": [
+        "Bad Guy",
+        "Crazy in Love",
+        "Sugar",
+        "Reuf"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "blind_test",
+      "level": "easy",
+      "type": "audio",
+      "prompt": "Quel artiste interprète ce titre ?",
+      "visual": "3663852612",
+      "source": "Shakira — Hips Don't Lie",
+      "options": [
+        "Ed Sheeran",
+        "ZAZ",
+        "Shakira",
+        "Booba"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "blind_test",
+      "level": "easy",
+      "type": "audio",
+      "prompt": "Quel est le titre de ce morceau ?",
+      "visual": "124237488",
+      "source": "Justin Timberlake — Can't Stop the Feeling!",
+      "options": [
+        "Balance ton quoi",
+        "Macarena",
+        "Non, je ne regrette rien",
+        "Can't Stop the Feeling!"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "blind_test",
+      "level": "easy",
+      "type": "audio",
+      "prompt": "Quel artiste interprète ce titre ?",
+      "visual": "139470659",
+      "source": "Ed Sheeran — Shape of You",
+      "options": [
+        "Ed Sheeran",
+        "Bigflo & Oli",
+        "Black M",
+        "Earth, Wind & Fire"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "blind_test",
+      "level": "easy",
+      "type": "audio",
+      "prompt": "Quel est le titre de ce morceau ?",
+      "visual": "8086126",
+      "source": "Adele — Rolling in the Deep",
+      "options": [
+        "Réseaux",
+        "Rolling in the Deep",
+        "Je t'aime... moi non plus",
+        "Pour que tu m'aimes encore"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "blind_test",
+      "level": "easy",
+      "type": "audio",
+      "prompt": "Quel artiste interprète ce titre ?",
+      "visual": "13444256",
+      "source": "Coldplay — Viva la Vida",
+      "options": [
+        "Johnny Hallyday",
+        "Michael Jackson",
+        "Coldplay",
+        "Dua Lipa"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "blind_test",
+      "level": "easy",
+      "type": "audio",
+      "prompt": "Quel est le titre de ce morceau ?",
+      "visual": "528330441",
+      "source": "Imagine Dragons — Believer",
+      "options": [
+        "Dreams",
+        "Là-bas",
+        "Crazy in Love",
+        "Believer"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "blind_test",
+      "level": "easy",
+      "type": "audio",
+      "prompt": "Quel artiste interprète ce titre ?",
+      "visual": "100052800",
+      "source": "Maroon 5 — Sugar",
+      "options": [
+        "Maroon 5",
+        "Whitney Houston",
+        "Lady Gaga",
+        "Taylor Swift"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "blind_test",
+      "level": "easy",
+      "type": "audio",
+      "prompt": "Quel est le titre de ce morceau ?",
+      "visual": "89077555",
+      "source": "Taylor Swift — Shake It Off",
+      "options": [
+        "Happy",
+        "Shake It Off",
+        "Shape of You",
+        "Tilted"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "blind_test",
+      "level": "easy",
+      "type": "audio",
+      "prompt": "Quel artiste interprète ce titre ?",
+      "visual": "69879250",
+      "source": "Stromae — Papaoutai",
+      "options": [
+        "Rihanna",
+        "Aya Nakamura",
+        "Stromae",
+        "Hamza"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "blind_test",
+      "level": "easy",
+      "type": "audio",
+      "prompt": "Quel est le titre de ce morceau ?",
+      "visual": "546875572",
+      "source": "Angèle — Balance ton quoi",
+      "options": [
+        "Believer",
+        "Reuf",
+        "Andalouse",
+        "Balance ton quoi"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "blind_test",
+      "level": "medium",
+      "type": "audio",
+      "prompt": "Quel artiste interprète ce titre ?",
+      "visual": "576851222",
+      "source": "Aya Nakamura — Djadja",
+      "options": [
+        "Aya Nakamura",
+        "ZAZ",
+        "Booba",
+        "France Gall"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "blind_test",
+      "level": "medium",
+      "type": "audio",
+      "prompt": "Quel est le titre de ce morceau ?",
+      "visual": "72717420",
+      "source": "GIMS — Bella",
+      "options": [
+        "Macarena",
+        "Bella",
+        "Non, je ne regrette rien",
+        "Purple Rain"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "blind_test",
+      "level": "medium",
+      "type": "audio",
+      "prompt": "Quel artiste interprète ce titre ?",
+      "visual": "74427067",
+      "source": "Indila — Dernière danse",
+      "options": [
+        "Black M",
+        "Earth, Wind & Fire",
+        "Indila",
+        "Charles Trenet"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "blind_test",
+      "level": "medium",
+      "type": "audio",
+      "prompt": "Quel est le titre de ce morceau ?",
+      "visual": "17199784",
+      "source": "ZAZ — Je veux",
+      "options": [
+        "Je t'aime... moi non plus",
+        "Pour que tu m'aimes encore",
+        "Just the Way You Are",
+        "Je veux"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "blind_test",
+      "level": "medium",
+      "type": "audio",
+      "prompt": "Quel artiste interprète ce titre ?",
+      "visual": "447093202",
+      "source": "Christine and the Queens — Tilted",
+      "options": [
+        "Christine and the Queens",
+        "Michael Jackson",
+        "Dua Lipa",
+        "Adele"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "blind_test",
+      "level": "medium",
+      "type": "audio",
+      "prompt": "Quel est le titre de ce morceau ?",
+      "visual": "414838122",
+      "source": "Orelsan — Basique",
+      "options": [
+        "Là-bas",
+        "Basique",
+        "Crazy in Love",
+        "Djadja"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "blind_test",
+      "level": "medium",
+      "type": "audio",
+      "prompt": "Quel artiste interprète ce titre ?",
+      "visual": "422283402",
+      "source": "Bigflo & Oli — Dommage",
+      "options": [
+        "Lady Gaga",
+        "Maroon 5",
+        "Bigflo & Oli",
+        "Jul"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "blind_test",
+      "level": "medium",
+      "type": "audio",
+      "prompt": "Quel est le titre de ce morceau ?",
+      "visual": "121125880",
+      "source": "Nekfeu — Reuf",
+      "options": [
+        "Shape of You",
+        "Je veux",
+        "Zoo",
+        "Reuf"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "blind_test",
+      "level": "medium",
+      "type": "audio",
+      "prompt": "Quel artiste interprète ce titre ?",
+      "visual": "1101875142",
+      "source": "Jul — Je suis Marseille",
+      "options": [
+        "Jul",
+        "Angèle",
+        "Hamza",
+        "Jacques Brel"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "blind_test",
+      "level": "medium",
+      "type": "audio",
+      "prompt": "Quel est le titre de ce morceau ?",
+      "visual": "652380182",
+      "source": "Ninho — Goutte d'eau",
+      "options": [
+        "Dommage",
+        "Goutte d'eau",
+        "Andalouse",
+        "Le Freak"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "blind_test",
+      "level": "medium",
+      "type": "audio",
+      "prompt": "Quel artiste interprète ce titre ?",
+      "visual": "354918041",
+      "source": "Damso — Macarena",
+      "options": [
+        "Booba",
+        "France Gall",
+        "Damso",
+        "Garou"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "blind_test",
+      "level": "medium",
+      "type": "audio",
+      "prompt": "Quel est le titre de ce morceau ?",
+      "visual": "417195042",
+      "source": "Hamza — Life",
+      "options": [
+        "Non, je ne regrette rien",
+        "Purple Rain",
+        "Save Your Tears",
+        "Life"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "blind_test",
+      "level": "medium",
+      "type": "audio",
+      "prompt": "Quel artiste interprète ce titre ?",
+      "visual": "112736674",
+      "source": "SCH — A7",
+      "options": [
+        "SCH",
+        "Earth, Wind & Fire",
+        "Charles Trenet",
+        "Shakira"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "blind_test",
+      "level": "medium",
+      "type": "audio",
+      "prompt": "Quel est le titre de ce morceau ?",
+      "visual": "408868832",
+      "source": "Niska — Réseaux",
+      "options": [
+        "Pour que tu m'aimes encore",
+        "Réseaux",
+        "Just the Way You Are",
+        "Shake It Off"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "blind_test",
+      "level": "medium",
+      "type": "audio",
+      "prompt": "Quel artiste interprète ce titre ?",
+      "visual": "133165774",
+      "source": "Booba — DKR",
+      "options": [
+        "Dua Lipa",
+        "Adele",
+        "Booba",
+        "Christine and the Queens"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "blind_test",
+      "level": "medium",
+      "type": "audio",
+      "prompt": "Quel est le titre de ce morceau ?",
+      "visual": "71678124",
+      "source": "Kaaris — Zoo",
+      "options": [
+        "Crazy in Love",
+        "Djadja",
+        "Life",
+        "Zoo"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "blind_test",
+      "level": "medium",
+      "type": "audio",
+      "prompt": "Quel artiste interprète ce titre ?",
+      "visual": "581222452",
+      "source": "Soprano — Le coach",
+      "options": [
+        "Soprano",
+        "Maroon 5",
+        "Nekfeu",
+        "Charlotte Cardin"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "blind_test",
+      "level": "medium",
+      "type": "audio",
+      "prompt": "Quel est le titre de ce morceau ?",
+      "visual": "76395825",
+      "source": "Black M — Mme Pavoshko",
+      "options": [
+        "Je veux",
+        "Mme Pavoshko",
+        "DKR",
+        "Heroes"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "blind_test",
+      "level": "medium",
+      "type": "audio",
+      "prompt": "Quel artiste interprète ce titre ?",
+      "visual": "98356864",
+      "source": "Kendji Girac — Andalouse",
+      "options": [
+        "Damso",
+        "Jacques Brel",
+        "Kendji Girac",
+        "Madonna"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "blind_test",
+      "level": "medium",
+      "type": "audio",
+      "prompt": "Quel est le titre de ce morceau ?",
+      "visual": "2402734245",
+      "source": "Charlotte Cardin — Confetti",
+      "options": [
+        "Mme Pavoshko",
+        "Le Freak",
+        "Get Lucky",
+        "Confetti"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "blind_test",
+      "level": "hard",
+      "type": "audio",
+      "prompt": "Quel artiste interprète ce titre ?",
+      "visual": "14113667",
+      "source": "Johnny Hallyday — Que je t'aime",
+      "options": [
+        "Johnny Hallyday",
+        "France Gall",
+        "Garou",
+        "Katy Perry"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "blind_test",
+      "level": "hard",
+      "type": "audio",
+      "prompt": "Quel est le titre de ce morceau ?",
+      "visual": "3156614",
+      "source": "Édith Piaf — Non, je ne regrette rien",
+      "options": [
+        "Purple Rain",
+        "Non, je ne regrette rien",
+        "Save Your Tears",
+        "Viva la Vida"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "blind_test",
+      "level": "hard",
+      "type": "audio",
+      "prompt": "Quel artiste interprète ce titre ?",
+      "visual": "2296855",
+      "source": "Jacques Brel — Ne me quitte pas",
+      "options": [
+        "Charles Trenet",
+        "Shakira",
+        "Jacques Brel",
+        "GIMS"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "blind_test",
+      "level": "hard",
+      "type": "audio",
+      "prompt": "Quel est le titre de ce morceau ?",
+      "visual": "3413187",
+      "source": "Charles Aznavour — La Bohème",
+      "options": [
+        "Just the Way You Are",
+        "Shake It Off",
+        "Je suis Marseille",
+        "La Bohème"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "blind_test",
+      "level": "hard",
+      "type": "audio",
+      "prompt": "Quel artiste interprète ce titre ?",
+      "visual": "119874134",
+      "source": "Serge Gainsbourg — Je t'aime... moi non plus",
+      "options": [
+        "Serge Gainsbourg",
+        "Adele",
+        "Christine and the Queens",
+        "Kaaris"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "blind_test",
+      "level": "hard",
+      "type": "audio",
+      "prompt": "Quel est le titre de ce morceau ?",
+      "visual": "61397214",
+      "source": "France Gall — Ella, elle l'a",
+      "options": [
+        "Djadja",
+        "Ella, elle l'a",
+        "Life",
+        "Ne me quitte pas"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "blind_test",
+      "level": "hard",
+      "type": "audio",
+      "prompt": "Quel artiste interprète ce titre ?",
+      "visual": "461043312",
+      "source": "David Bowie — Heroes",
+      "options": [
+        "Nekfeu",
+        "Kendji Girac",
+        "David Bowie",
+        "Bee Gees"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "blind_test",
+      "level": "hard",
+      "type": "audio",
+      "prompt": "Quel est le titre de ce morceau ?",
+      "visual": "664450",
+      "source": "Fleetwood Mac — Dreams",
+      "options": [
+        "DKR",
+        "Ella, elle l'a",
+        "Casser la voix",
+        "Dreams"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "blind_test",
+      "level": "hard",
+      "type": "audio",
+      "prompt": "Quel artiste interprète ce titre ?",
+      "visual": "487484142",
+      "source": "Earth, Wind & Fire — September",
+      "options": [
+        "Earth, Wind & Fire",
+        "Édith Piaf",
+        "Madonna",
+        "Billie Eilish"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "blind_test",
+      "level": "hard",
+      "type": "audio",
+      "prompt": "Quel est le titre de ce morceau ?",
+      "visual": "72060062",
+      "source": "Chic — Le Freak",
+      "options": [
+        "September",
+        "Le Freak",
+        "Get Lucky",
+        "Can't Stop the Feeling!"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "blind_test",
+      "level": "hard",
+      "type": "audio",
+      "prompt": "Quel artiste interprète ce titre ?",
+      "visual": "139138743",
+      "source": "Bee Gees — Stayin' Alive",
+      "options": [
+        "Garou",
+        "Katy Perry",
+        "Bee Gees",
+        "Stromae"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "blind_test",
+      "level": "hard",
+      "type": "audio",
+      "prompt": "Quel est le titre de ce morceau ?",
+      "visual": "555639",
+      "source": "Michael Jackson — Thriller",
+      "options": [
+        "Save Your Tears",
+        "Viva la Vida",
+        "Basique",
+        "Thriller"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "blind_test",
+      "level": "hard",
+      "type": "audio",
+      "prompt": "Quel artiste interprète ce titre ?",
+      "visual": "2806039702",
+      "source": "Prince — Purple Rain",
+      "options": [
+        "Prince",
+        "Shakira",
+        "GIMS",
+        "SCH"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "blind_test",
+      "level": "hard",
+      "type": "audio",
+      "prompt": "Quel est le titre de ce morceau ?",
+      "visual": "664507",
+      "source": "Madonna — Like a Prayer",
+      "options": [
+        "Shake It Off",
+        "Like a Prayer",
+        "Je suis Marseille",
+        "Confetti"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "blind_test",
+      "level": "hard",
+      "type": "audio",
+      "prompt": "Quel artiste interprète ce titre ?",
+      "visual": "7675403",
+      "source": "Whitney Houston — I Will Always Love You",
+      "options": [
+        "Christine and the Queens",
+        "Kaaris",
+        "Whitney Houston",
+        "David Bowie"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "blind_test",
+      "level": "hard",
+      "type": "audio",
+      "prompt": "Quel est le titre de ce morceau ?",
+      "visual": "4762933",
+      "source": "Céline Dion — Pour que tu m'aimes encore",
+      "options": [
+        "Life",
+        "Ne me quitte pas",
+        "Like a Prayer",
+        "Pour que tu m'aimes encore"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "blind_test",
+      "level": "hard",
+      "type": "audio",
+      "prompt": "Quel artiste interprète ce titre ?",
+      "visual": "871452",
+      "source": "Garou — Seul",
+      "options": [
+        "Garou",
+        "Kendji Girac",
+        "Chic",
+        "Pharrell Williams"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "blind_test",
+      "level": "hard",
+      "type": "audio",
+      "prompt": "Quel est le titre de ce morceau ?",
+      "visual": "600876",
+      "source": "Patrick Bruel — Casser la voix",
+      "options": [
+        "Ella, elle l'a",
+        "Casser la voix",
+        "Seul",
+        "Umbrella"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "blind_test",
+      "level": "hard",
+      "type": "audio",
+      "prompt": "Quel artiste interprète ce titre ?",
+      "visual": "582157",
+      "source": "Jean-Jacques Goldman — Là-bas",
+      "options": [
+        "Prince",
+        "Billie Eilish",
+        "Jean-Jacques Goldman",
+        "Imagine Dragons"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "blind_test",
+      "level": "hard",
+      "type": "audio",
+      "prompt": "Quel est le titre de ce morceau ?",
+      "visual": "16485670",
+      "source": "Charles Trenet — La Mer",
+      "options": [
+        "Get Lucky",
+        "Can't Stop the Feeling!",
+        "Dernière danse",
+        "La Mer"
+      ],
+      "answer": 3
     }
   ]
 }
