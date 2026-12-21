@@ -153,7 +153,7 @@ export default function PlayerPad() {
               ? `⚔️ Duel${state.players.find((p) => p.name !== user) ? ` contre ${state.players.find((p) => p.name !== user).name}` : ""}`
               : spectating ? "Entrée dans le lobby…" : `Choisis ton thème ${me?.theme ? "" : "(ou aléatoire)"}`}
           </h2>
-          {state.mode === "duel" && (
+          {(state.mode === "duel" || state.mode === "party") && (
             <p className="tagline">
               {state.numQuestions} questions · Niveau : {LEVELS[state.level] ?? "Tous"}
             </p>

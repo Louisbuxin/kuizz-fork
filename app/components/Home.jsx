@@ -35,6 +35,7 @@ export default function Home() {
   const [authLoading, setAuthLoading] = useState(true);
   const [numQ, setNumQ] = useState(10);
   const [qTimeout, setQTimeout] = useState(20);
+  const [partyLevel, setPartyLevel] = useState("all");
   const [partyCode, setPartyCode] = useState(null);
   const [live, setLive] = useState([]);
   const [joinCode, setJoinCode] = useState("");
@@ -163,7 +164,11 @@ export default function Home() {
   });
 
   const createParty = () => run("create-party", async () => {
-    const d = await api("/api/party/create", { numQuestions: Number(numQ), questionMs: Number(qTimeout) * 1000 });
+    const d = await api("/api/party/create", {
+      numQuestions: Number(numQ),
+      questionMs: Number(qTimeout) * 1000,
+      level: partyLevel === "all" ? null : partyLevel,
+    });
     setPartyCode(d.code);
   });
 
@@ -294,6 +299,12 @@ export default function Home() {
           </select>
           <select aria-label="Temps par question" value={qTimeout} onChange={(e) => setQTimeout(e.target.value)}>
             {[10, 15, 20, 30, 45, 60].map((s) => <option key={s} value={s}>{s}s par question</option>)}
+          </select>
+          <select aria-label="Niveau de la soirée" value={partyLevel} onChange={(e) => setPartyLevel(e.target.value)}>
+            <option value="all">Tous niveaux</option>
+            <option value="easy">Facile</option>
+            <option value="medium">Moyen</option>
+            <option value="hard">Difficile</option>
           </select>
           <button onClick={createParty} disabled={Boolean(busy)}>{busy === "create-party" ? "Création…" : "Créer une soirée"}</button>
           <input

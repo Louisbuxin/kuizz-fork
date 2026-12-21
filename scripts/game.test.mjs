@@ -147,6 +147,30 @@ test("party question count is capped at 50 on the server", () => {
   }
 });
 
+test("party level filters every drawn question and falls back to all levels", () => {
+  for (const level of ["easy", "medium", "hard"]) {
+    const room = party.create({ username: "alice", numQuestions: 20, questionMs: 1000, level });
+    try {
+      party.actions.pickTheme(room, { username: "alice", theme: "arts" });
+      assert.equal(party.actions.start(room, { username: "alice" }), true);
+      assert.equal(room.meta.level, level);
+      assert.equal(publicState(room).level, level);
+      assert.ok(room.queue.every((q) => q.level === level));
+    } finally {
+      clearTimers(room);
+      rooms.delete(room.code);
+    }
+  }
+  const room = party.create({ username: "alice", numQuestions: 3, questionMs: 1000, level: "expert" });
+  try {
+    assert.equal(room.meta.level, null);
+    assert.equal(publicState(room).level, null);
+  } finally {
+    clearTimers(room);
+    rooms.delete(room.code);
+  }
+});
+
 test("a 50-question party draws unique questions and reveals answers only at reveal", () => {
   const room = party.create({ username: "alice", numQuestions: 50, questionMs: 1000 });
   try {
