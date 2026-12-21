@@ -29,6 +29,7 @@ const clips = {};
 const problems = [];
 
 for (const id of ids) {
+  await new Promise((resolve) => setTimeout(resolve, 150));
   if (!/^\d+$/.test(id)) {
     problems.push(`"${id}" is not a Deezer track id`);
     continue;
