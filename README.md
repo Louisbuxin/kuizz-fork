@@ -6,7 +6,7 @@ Multiplayer trivia game to play with friends, built with Next.js (App Router), R
 - **Live parties** — signed-in players see ongoing parties (code, host, players, progress) on the home page. The room-list API also requires an account.
 - **Duel mode** — challenge a registered player from live autocomplete. Challenges have configurable question count/difficulty, expire after one hour by default, and persist across restarts. The home page restores incoming challenges and offers a Reprendre link for active duels, including after a push notification opened a closed app.
 - **Fair results** — options are shuffled server-side at draw time with the answer index remapped. Ties produce shared ranks and an explicit draw; Elo updates are zero-sum and transactional.
-- **Blindtest** — audio questions use 30-second Deezer previews. Party phones direct players to the TV; duel phones can play the clip themselves. Pause/resume preserves the clip position, and blocked autoplay offers a manual retry button.
+- **Blindtest** — audio questions use 30-second Deezer previews. Party phones direct players to the TV; duel phones can play the clip themselves. Pause/resume preserves the clip position. The TV host's Start action unlocks a persistent audio element, and blocked autoplay still offers a manual retry button.
 - **Image questions** — local photos appear on TVs and phones with the usual shuffled answer choices; image credits are revealed with the answer.
 - **Leaderboard** — global Elo rankings.
 - **Public gallery** (`/gallery`) — the complete answer key, grouped by type and filtered by theme/level. Anyone can open it without an account and reveal answers.
@@ -46,7 +46,7 @@ Map silhouettes are generated with `npm run countries`; audio catalogue metadata
 `npm run lint:questions` checks:
 
 - valid answers, 2/4 options, no duplicate options or duplicate questions;
-- at least 30 questions per theme and 10 per theme/difficulty, covering the maximum party/duel draw without repetition;
+- at least 60 questions per theme and 20 per theme/difficulty, covering the maximum party/duel draw without repetition;
 - true/false balance globally and within each theme.
 
 The raw bank does not need balanced answer positions because every served question is shuffled server-side. The unit and smoke tests verify that shuffling always preserves the correct option.

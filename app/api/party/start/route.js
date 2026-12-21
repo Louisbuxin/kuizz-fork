@@ -6,5 +6,9 @@ export async function POST(req) {
   const { code } = await jsonBody(req);
   const player = await currentPlayer();
   if (!player) return err("sign in required", 401);
-  return startParty(code, player.name) ? ok({ ok: true }) : err("cannot start", 400);
+  try {
+    return startParty(code, player.name) ? ok({ ok: true }) : err("cannot start", 400);
+  } catch (e) {
+    return err(e.message, 400);
+  }
 }

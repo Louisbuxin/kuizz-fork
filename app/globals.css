@@ -250,6 +250,16 @@ button.danger { background: linear-gradient(140deg, #ff7076, var(--bad)); color:
   animation: correct-pulse 0.5s ease;
 }
 .opt.wrong { outline: 4px solid var(--bad); animation: shake 0.4s ease; }
+.answer-players { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+.answer-player {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px; border-radius: 50%;
+  border: 2px solid #ffffffaa; color: #fff;
+  font-size: 0.9rem; font-weight: 800; line-height: 1;
+  box-shadow: 0 3px 10px #00000055;
+}
+.tv .opt.dim { opacity: 0.55; }
+.tv .answer-player { width: 44px; height: 44px; font-size: 1.15rem; }
 @keyframes correct-pulse {
   0% { transform: scale(1); }
   40% { transform: scale(1.04); }

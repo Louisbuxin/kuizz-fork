@@ -6,10 +6,10 @@ const questions = ALL_QUESTIONS;
 
 for (const theme of THEMES) {
   const themed = questions.filter((q) => q.theme === theme.id);
-  if (themed.length < 30) errors.push(`${theme.id}: ${themed.length} questions, at least 30 required`);
+  if (themed.length < 60) errors.push(`${theme.id}: ${themed.length} questions, at least 60 required`);
   for (const level of Object.keys(LEVELS)) {
     const count = themed.filter((q) => q.level === level).length;
-    if (count < 10) errors.push(`${theme.id}/${level}: ${count} questions, at least 10 required`);
+    if (count < 20) errors.push(`${theme.id}/${level}: ${count} questions, at least 20 required`);
   }
   const trueFalse = themed.filter((q) => q.type === "truefalse");
   const answers = new Set(trueFalse.map((q) => q.answer));

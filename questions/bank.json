@@ -5842,6 +5842,1384 @@
         "Le dessin au fusain"
       ],
       "answer": 1
+    },
+    {
+      "theme": "science",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle partie de la plante absorbe généralement l’eau du sol ?",
+      "options": [
+        "La fleur",
+        "La feuille",
+        "Les racines",
+        "Le fruit"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "science",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle étoile se trouve au centre de notre système solaire ?",
+      "options": [
+        "Sirius",
+        "Le Soleil",
+        "Polaris",
+        "Bételgeuse"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "science",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel matériau est généralement attiré par un aimant ?",
+      "options": [
+        "Le bois",
+        "Le verre",
+        "Le plastique",
+        "Le fer"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "science",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel organe produit l’insuline ?",
+      "options": [
+        "Le pancréas",
+        "Le foie",
+        "La rate",
+        "Le rein"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "science",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle est l’unité SI de la fréquence ?",
+      "options": [
+        "Le volt",
+        "Le hertz",
+        "Le joule",
+        "Le watt"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "science",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel principe limite la précision avec laquelle on peut connaître simultanément la position et la quantité de mouvement d’une particule ?",
+      "options": [
+        "Le principe d’Archimède",
+        "Le principe d’incertitude de Heisenberg",
+        "Le principe de Pascal",
+        "Le principe de conservation de Lavoisier"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "science",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle enzyme joue un rôle central dans la réplication de l’ADN ?",
+      "options": [
+        "L’amylase",
+        "La lipase",
+        "La pepsine",
+        "L’ADN polymérase"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "science",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Comment appelle-t-on la division d’une cellule somatique en deux cellules génétiquement identiques ?",
+      "options": [
+        "La mitose",
+        "La méiose",
+        "La phagocytose",
+        "L’osmose"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "history",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Qui était le roi de France au début de la Révolution française ?",
+      "options": [
+        "Louis XIV",
+        "Louis XVI",
+        "Napoléon Ier",
+        "Henri IV"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "history",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel général français a lancé l’appel du 18 Juin 1940 ?",
+      "options": [
+        "Charles de Gaulle",
+        "Philippe Pétain",
+        "Georges Clemenceau",
+        "Ferdinand Foch"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "history",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel monument parisien a été construit pour l’Exposition universelle de 1889 ?",
+      "options": [
+        "L’Arc de Triomphe",
+        "La tour Eiffel",
+        "Le Panthéon",
+        "L’Opéra Garnier"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "history",
+      "level": "easy",
+      "type": "text",
+      "prompt": "De quelle région les Vikings sont-ils notamment originaires ?",
+      "options": [
+        "La Scandinavie",
+        "La Grèce",
+        "L’Égypte",
+        "Le Japon"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "history",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle assemblée a adopté la Déclaration des droits de l’homme et du citoyen en 1789 ?",
+      "options": [
+        "Le Directoire",
+        "Le Consulat",
+        "L’Assemblée nationale constituante",
+        "La Convention nationale"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "history",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle organisation a été créée en 1945 pour maintenir la paix internationale ?",
+      "options": [
+        "L’ONU",
+        "L’OTAN",
+        "La Ligue hanséatique",
+        "Le pacte de Varsovie"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "history",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Comment appelle-t-on l’empire dirigé par Charlemagne ?",
+      "options": [
+        "L’Empire ottoman",
+        "L’Empire britannique",
+        "L’Empire austro-hongrois",
+        "L’Empire carolingien"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "history",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle révolution a commencé en 1917 par le renversement du tsar ?",
+      "options": [
+        "La Révolution mexicaine",
+        "La Révolution russe",
+        "La Révolution industrielle",
+        "La Révolution haïtienne"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "history",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel congrès de 1814-1815 a redessiné la carte de l’Europe après Napoléon ?",
+      "options": [
+        "Le congrès de Berlin",
+        "Le congrès de Vienne",
+        "Le congrès de Versailles",
+        "Le congrès d’Aix-la-Chapelle"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "history",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Qui est devenu empereur d’Haïti sous le nom de Jacques Ier ?",
+      "options": [
+        "Toussaint Louverture",
+        "André Rigaud",
+        "Henri Christophe",
+        "Jean-Jacques Dessalines"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "history",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel ensemble de traités de 1648 a contribué à mettre fin à la guerre de Trente Ans ?",
+      "options": [
+        "Les traités de Westphalie",
+        "Le traité de Paris",
+        "Le traité d’Utrecht",
+        "Le traité de Tordesillas"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "history",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Lors de quelle bataille navale de 1805 la flotte de Nelson a-t-elle vaincu la flotte franco-espagnole ?",
+      "options": [
+        "Austerlitz",
+        "Iéna",
+        "Trafalgar",
+        "Wagram"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "movies",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Qui a réalisé « Pulp Fiction » ?",
+      "options": [
+        "Martin Scorsese",
+        "Quentin Tarantino",
+        "Joel Coen",
+        "David Fincher"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "movies",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel acteur incarne le Joker dans « The Dark Knight » de 2008 ?",
+      "options": [
+        "Jack Nicholson",
+        "Jared Leto",
+        "Joaquin Phoenix",
+        "Heath Ledger"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "movies",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle actrice joue Mia Wallace dans « Pulp Fiction » ?",
+      "options": [
+        "Uma Thurman",
+        "Pam Grier",
+        "Nancy Allen",
+        "Daryl Hannah"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "movies",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Qui a réalisé « Stalker » en 1979 ?",
+      "options": [
+        "Andreï Tarkovski",
+        "Sergueï Eisenstein",
+        "Akira Kurosawa",
+        "Ingmar Bergman"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "movies",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel film d’Akira Kurosawa a inspiré « Pour une poignée de dollars » ?",
+      "options": [
+        "Rashomon",
+        "Yojimbo",
+        "Kagemusha",
+        "Ran"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "music",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel compositeur a écrit « L’Art de la fugue » ?",
+      "options": [
+        "Jean-Sébastien Bach",
+        "Georg Friedrich Haendel",
+        "Domenico Scarlatti",
+        "Antonio Vivaldi"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "music",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel jazzman est surnommé « Satchmo » ?",
+      "options": [
+        "Duke Ellington",
+        "Miles Davis",
+        "Louis Armstrong",
+        "Charlie Parker"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "music",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel musicien a popularisé l’afrobeat avec l’album « Zombie » ?",
+      "options": [
+        "Fela Kuti",
+        "King Sunny Adé",
+        "Youssou N’Dour",
+        "Manu Dibango"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "music",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel jazzman a enregistré l’album « Kind of Blue » ?",
+      "options": [
+        "John Coltrane",
+        "Miles Davis",
+        "Bill Evans",
+        "Thelonious Monk"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "music",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Qui a composé l’opéra « La traviata » ?",
+      "options": [
+        "Giacomo Puccini",
+        "Gioachino Rossini",
+        "Giuseppe Verdi",
+        "Gaetano Donizetti"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "sports",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Dans quelle activité utilise-t-on des fléchettes et une cible ?",
+      "options": [
+        "Le tir à l’arc",
+        "Les fléchettes",
+        "Le biathlon",
+        "Le curling"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "sports",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Sur quelle surface se joue le tournoi de Roland-Garros ?",
+      "options": [
+        "La terre battue",
+        "L’herbe",
+        "Le béton",
+        "Le sable"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "sports",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Dans quel sport envoie-t-on un palet dans un but sur la glace ?",
+      "options": [
+        "Le curling",
+        "Le patinage artistique",
+        "Le hockey sur glace",
+        "Le bobsleigh"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "sports",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Combien de joueurs composent une équipe de volley-ball sur le terrain ?",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "sports",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Combien de points vaut un drop au rugby à XV ?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "sports",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Combien de périodes de 20 minutes compte un match de hockey sur glace ?",
+      "options": [
+        "4",
+        "2",
+        "3",
+        "5"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "sports",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel pays a accueilli la Coupe du monde de rugby 2023 ?",
+      "options": [
+        "L’Afrique du Sud",
+        "Le Japon",
+        "L’Angleterre",
+        "La France"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "sports",
+      "level": "medium",
+      "type": "text",
+      "prompt": "À quelle distance du but est tiré un penalty au football ?",
+      "options": [
+        "9 mètres",
+        "11 mètres",
+        "12 mètres",
+        "16 mètres"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "sports",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel club espagnol joue traditionnellement ses matchs au Camp Nou ?",
+      "options": [
+        "Le Real Madrid",
+        "L’Atlético de Madrid",
+        "Le FC Barcelone",
+        "Le Séville FC"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "sports",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel athlète détient le record du monde masculin du 400 m haies ?",
+      "options": [
+        "Karsten Warholm",
+        "Edwin Moses",
+        "Kevin Young",
+        "Rai Benjamin"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "sports",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle équipe a remporté le tout premier Super Bowl en 1967 ?",
+      "options": [
+        "Les Green Bay Packers",
+        "Les Kansas City Chiefs",
+        "Les Dallas Cowboys",
+        "Les Miami Dolphins"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "sports",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel pilote a remporté le championnat du monde de Formule 1 en 2007 ?",
+      "options": [
+        "Fernando Alonso",
+        "Lewis Hamilton",
+        "Kimi Räikkönen",
+        "Felipe Massa"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "sports",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel pays a remporté la Coupe du monde de rugby 2015 ?",
+      "options": [
+        "L’Australie",
+        "L’Angleterre",
+        "L’Afrique du Sud",
+        "La Nouvelle-Zélande"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "sports",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel golfeur a remporté 18 tournois majeurs professionnels ?",
+      "options": [
+        "Tiger Woods",
+        "Jack Nicklaus",
+        "Arnold Palmer",
+        "Gary Player"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "sports",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel tennisman a réalisé le Grand Chelem calendaire en 1969 ?",
+      "options": [
+        "Rod Laver",
+        "Ken Rosewall",
+        "John Newcombe",
+        "Roy Emerson"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "food",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel fruit est utilisé pour préparer une tarte Tatin ?",
+      "options": [
+        "La poire",
+        "La pomme",
+        "La prune",
+        "L’abricot"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "food",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel fromage est traditionnellement râpé sur une salade César ?",
+      "options": [
+        "Le parmesan",
+        "Le roquefort",
+        "Le chèvre",
+        "Le bleu"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "food",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle céréale utilise-t-on pour préparer le pop-corn ?",
+      "options": [
+        "Le blé",
+        "Le riz",
+        "Le maïs",
+        "L’avoine"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "food",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel légume est l’ingrédient principal du houmous ?",
+      "options": [
+        "La lentille",
+        "Le pois chiche",
+        "Le haricot blanc",
+        "Le petit pois"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "food",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle pâte italienne en forme de petits carrés est souvent farcie ?",
+      "options": [
+        "Les raviolis",
+        "Les spaghetti",
+        "Les penne",
+        "Les fusilli"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "food",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel fromage italien est utilisé dans le tiramisu ?",
+      "options": [
+        "Le gorgonzola",
+        "La mozzarella",
+        "Le mascarpone",
+        "Le pecorino"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "food",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle épice est obtenue à partir des stigmates du crocus ?",
+      "options": [
+        "Le curcuma",
+        "Le safran",
+        "Le cumin",
+        "Le paprika"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "food",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel légume est fermenté pour obtenir la choucroute ?",
+      "options": [
+        "Le chou",
+        "Le concombre",
+        "La carotte",
+        "L’oignon"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "food",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle soupe froide espagnole associe notamment tomates et poivrons ?",
+      "options": [
+        "La bouillabaisse",
+        "Le gaspacho",
+        "La minestrone",
+        "Le bortsch"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "food",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle molécule est principalement responsable du piquant du wasabi ?",
+      "options": [
+        "La capsaïcine",
+        "La pipérine",
+        "L’isothiocyanate d’allyle",
+        "L’allicine"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "food",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle épice est obtenue à partir de l’écorce séchée du cannelier ?",
+      "options": [
+        "La cannelle",
+        "La muscade",
+        "Le clou de girofle",
+        "La cardamome"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "food",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle protéine du blé donne à la pâte son élasticité ?",
+      "options": [
+        "La caséine",
+        "Le gluten",
+        "La gélatine",
+        "L’albumine"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "food",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Comment appelle-t-on la réaction chimique qui brunit de nombreux aliments pendant la cuisson ?",
+      "options": [
+        "La réaction de Maillard",
+        "La fermentation lactique",
+        "L’hydrolyse",
+        "La saponification"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "food",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel gaz produit par la levure fait lever la pâte à pain ?",
+      "options": [
+        "L’oxygène",
+        "L’azote",
+        "Le dioxyde de carbone",
+        "L’hydrogène"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "food",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle huile est traditionnellement utilisée pour monter un aïoli ?",
+      "options": [
+        "L’huile d’olive",
+        "L’huile de colza",
+        "L’huile de coco",
+        "L’huile de sésame"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "food",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel agrume est traditionnellement utilisé pour parfumer le curaçao ?",
+      "options": [
+        "Le citron vert",
+        "L’orange amère",
+        "La bergamote",
+        "Le pamplemousse"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "animals",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel oiseau est surtout connu pour reproduire des sons et des paroles ?",
+      "options": [
+        "Le perroquet",
+        "Le hibou",
+        "L’aigle",
+        "Le cygne"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "animals",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel insecte vit dans une ruche ?",
+      "options": [
+        "La fourmi",
+        "L’abeille",
+        "Le grillon",
+        "La libellule"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "animals",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel petit rongeur a une queue touffue et aime les noix ?",
+      "options": [
+        "Le hérisson",
+        "La souris",
+        "L’écureuil",
+        "Le hamster"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "animals",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel est le plus grand félin vivant ?",
+      "options": [
+        "Le lion",
+        "Le jaguar",
+        "Le léopard",
+        "Le tigre"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "animals",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel oiseau peut notamment voler en arrière ?",
+      "options": [
+        "Le colibri",
+        "L’autruche",
+        "Le manchot",
+        "Le pélican"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "animals",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel mammifère australien pond des œufs ?",
+      "options": [
+        "Le koala",
+        "L’ornithorynque",
+        "Le wombat",
+        "Le wallaby"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "animals",
+      "level": "medium",
+      "type": "text",
+      "prompt": "De quelle feuille le koala se nourrit-il principalement ?",
+      "options": [
+        "Du bambou",
+        "De l’eucalyptus",
+        "Du chêne",
+        "Du palmier"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "animals",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Combien de bras possède une pieuvre ?",
+      "options": [
+        "6",
+        "8",
+        "10",
+        "12"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "animals",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel oiseau incapable de voler figure aux côtés du kangourou sur les armoiries de l’Australie ?",
+      "options": [
+        "Le kiwi",
+        "Le casoar",
+        "L’émeu",
+        "Le nandou"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "animals",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel oiseau possède la plus grande envergure parmi les oiseaux vivants ?",
+      "options": [
+        "Le condor",
+        "L’albatros hurleur",
+        "Le pélican frisé",
+        "La grue couronnée"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "animals",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle méduse peut revenir à un stade antérieur de son cycle de vie ?",
+      "options": [
+        "Turritopsis dohrnii",
+        "Physalia physalis",
+        "Aurelia aurita",
+        "Cyanea capillata"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "animals",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel lézard est capable de courir brièvement sur l’eau ?",
+      "options": [
+        "Le gecko",
+        "Le basilic",
+        "L’iguane",
+        "Le caméléon"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "animals",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel amphibien mexicain régénère ses membres tout en conservant ses branchies à l’âge adulte ?",
+      "options": [
+        "L’axolotl",
+        "Le crapaud commun",
+        "La grenouille rousse",
+        "La salamandre tachetée"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "animals",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel poisson possède un rostre allongé bordé de dents ?",
+      "options": [
+        "Le poisson-scie",
+        "Le poisson-clown",
+        "Le poisson-lune",
+        "Le poisson-volant"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "animals",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel est le seul marsupial présent naturellement en Amérique du Nord ?",
+      "options": [
+        "L’opossum de Virginie",
+        "Le koala",
+        "Le wallaby",
+        "Le numbat"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "animals",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel poisson produit des décharges électriques grâce à des électroplaques ?",
+      "options": [
+        "L’anguille électrique",
+        "Le requin-marteau",
+        "Le thon rouge",
+        "Le poisson-clown"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "arts",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Qui a écrit les aventures du « Petit Nicolas » ?",
+      "options": [
+        "René Goscinny",
+        "Marcel Aymé",
+        "Paul Féval",
+        "Eugène Sue"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "arts",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Qui a peint la série des « Tournesols » ?",
+      "options": [
+        "Claude Monet",
+        "Vincent van Gogh",
+        "Paul Cézanne",
+        "Paul Gauguin"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "arts",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Qui a composé « Für Elise » ?",
+      "options": [
+        "Wolfgang Amadeus Mozart",
+        "Ludwig van Beethoven",
+        "Frédéric Chopin",
+        "Joseph Haydn"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "arts",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel écrivain a créé le personnage de Sherlock Holmes ?",
+      "options": [
+        "Arthur Conan Doyle",
+        "Agatha Christie",
+        "Edgar Allan Poe",
+        "Maurice Leblanc"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "arts",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Qui a réalisé « La Grande Vague de Kanagawa » ?",
+      "options": [
+        "Hokusai",
+        "Hiroshige",
+        "Utamaro",
+        "Kuniyoshi"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "arts",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Qui a écrit la fable « Le Corbeau et le Renard » ?",
+      "options": [
+        "Jean de La Fontaine",
+        "Charles Perrault",
+        "Victor Hugo",
+        "Jean Racine"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "arts",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle couleur obtient-on en mélangeant du bleu et du jaune ?",
+      "options": [
+        "Le violet",
+        "L’orange",
+        "Le vert",
+        "Le rose"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "arts",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Comment appelle-t-on le récit de la vie d’une personne écrit par un tiers ?",
+      "options": [
+        "Un roman",
+        "Une biographie",
+        "Un poème",
+        "Une pièce de théâtre"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "arts",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel instrument à cordes pincées est souvent associé à la musique celtique ?",
+      "options": [
+        "La harpe",
+        "Le tambour",
+        "La flûte",
+        "Le saxophone"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "arts",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Qui a peint « Le Déjeuner sur l’herbe » ?",
+      "options": [
+        "Édouard Manet",
+        "Edgar Degas",
+        "Auguste Renoir",
+        "Paul Signac"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "arts",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui a peint « La Persistance de la mémoire » avec ses montres molles ?",
+      "options": [
+        "Salvador Dalí",
+        "René Magritte",
+        "Joan Miró",
+        "Max Ernst"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "arts",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel écrivain a créé « Le Seigneur des anneaux » ?",
+      "options": [
+        "C. S. Lewis",
+        "J. R. R. Tolkien",
+        "Ursula K. Le Guin",
+        "Robert Jordan"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "arts",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel architecte a conçu la pyramide du Louvre ?",
+      "options": [
+        "Ieoh Ming Pei",
+        "Norman Foster",
+        "Frank Gehry",
+        "Renzo Piano"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "arts",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Avec Georges Braque, quel peintre a fondé le cubisme ?",
+      "options": [
+        "Pablo Picasso",
+        "Henri Matisse",
+        "André Derain",
+        "Fernand Léger"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "arts",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui a écrit « L’Alchimiste » ?",
+      "options": [
+        "Paulo Coelho",
+        "Jorge Luis Borges",
+        "Isabel Allende",
+        "Gabriel García Márquez"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "arts",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui a composé la « Neuvième Symphonie » avec l’« Ode à la joie » ?",
+      "options": [
+        "Ludwig van Beethoven",
+        "Franz Schubert",
+        "Johannes Brahms",
+        "Antonín Dvořák"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "arts",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel sculpteur a créé le groupe en marbre « Le Baiser » conservé au musée Rodin à Paris ?",
+      "options": [
+        "Auguste Rodin",
+        "Constantin Brâncuși",
+        "Alberto Giacometti",
+        "Henry Moore"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "arts",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Dans quel musée florentin se trouve « La Naissance de Vénus » ?",
+      "options": [
+        "Le Louvre",
+        "Les Offices",
+        "Le Prado",
+        "La National Gallery"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "arts",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui a écrit « Don Quichotte » ?",
+      "options": [
+        "Miguel de Cervantes",
+        "Lope de Vega",
+        "Calderón de la Barca",
+        "Tirso de Molina"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "arts",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui a écrit « Le Nom de la rose » ?",
+      "options": [
+        "Umberto Eco",
+        "Italo Calvino",
+        "Leonardo Sciascia",
+        "Antonio Tabucchi"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "arts",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Qui a peint « Le Radeau de la Méduse » ?",
+      "options": [
+        "Théodore Géricault",
+        "Eugène Delacroix",
+        "Jean-Auguste-Dominique Ingres",
+        "Honoré Daumier"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "arts",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel architecte a conçu la villa Savoye ?",
+      "options": [
+        "Le Corbusier",
+        "Robert Mallet-Stevens",
+        "Pierre Chareau",
+        "Charlotte Perriand"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "arts",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Qui a écrit « La Montagne magique » ?",
+      "options": [
+        "Thomas Mann",
+        "Hermann Hesse",
+        "Franz Kafka",
+        "Robert Musil"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "arts",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Qui a composé « L’Anneau du Nibelung » ?",
+      "options": [
+        "Richard Wagner",
+        "Gustav Mahler",
+        "Richard Strauss",
+        "Anton Bruckner"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "arts",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Qui a peint « La Liberté guidant le peuple » ?",
+      "options": [
+        "Eugène Delacroix",
+        "Théodore Géricault",
+        "Gustave Courbet",
+        "Jean-Louis-Ernest Meissonier"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "arts",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel sculpteur a réalisé « L’Homme qui marche I » ?",
+      "options": [
+        "Alberto Giacometti",
+        "Auguste Rodin",
+        "Constantin Brâncuși",
+        "Jean Arp"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "arts",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Qui a écrit « Le Maître et Marguerite » ?",
+      "options": [
+        "Mikhaïl Boulgakov",
+        "Boris Pasternak",
+        "Alexandre Soljenitsyne",
+        "Vassili Grossman"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "arts",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Qui a écrit « Les Bienveillantes » ?",
+      "options": [
+        "Jonathan Littell",
+        "Michel Houellebecq",
+        "Jean Echenoz",
+        "Laurent Mauvignier"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "arts",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Qui a peint « Le Jugement dernier » de la chapelle Sixtine ?",
+      "options": [
+        "Michel-Ange",
+        "Raphaël",
+        "Le Corrège",
+        "Le Greco"
+      ],
+      "answer": 0
     }
   ]
 }
