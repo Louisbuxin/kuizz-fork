@@ -16628,6 +16628,826 @@
         "La Mer"
       ],
       "answer": 3
+    },
+    {
+      "theme": "geography",
+      "level": "easy",
+      "type": "flag",
+      "prompt": "Quel pays est représenté par ce drapeau ?",
+      "visual": "🇨🇦",
+      "options": [
+        "Canada",
+        "États-Unis",
+        "Mexique",
+        "Royaume-Uni"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "geography",
+      "level": "easy",
+      "type": "flag",
+      "prompt": "Quel pays est représenté par ce drapeau ?",
+      "visual": "🇺🇸",
+      "options": [
+        "Canada",
+        "États-Unis",
+        "Mexique",
+        "Royaume-Uni"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "easy",
+      "type": "flag",
+      "prompt": "Quel pays est représenté par ce drapeau ?",
+      "visual": "🇲🇽",
+      "options": [
+        "Brésil",
+        "Argentine",
+        "Mexique",
+        "Pérou"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "geography",
+      "level": "easy",
+      "type": "flag",
+      "prompt": "Quel pays est représenté par ce drapeau ?",
+      "visual": "🇩🇪",
+      "options": [
+        "Autriche",
+        "Allemagne",
+        "Belgique",
+        "Suisse"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "easy",
+      "type": "flag",
+      "prompt": "Quel pays est représenté par ce drapeau ?",
+      "visual": "🇪🇸",
+      "options": [
+        "Portugal",
+        "France",
+        "Espagne",
+        "Italie"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "geography",
+      "level": "easy",
+      "type": "flag",
+      "prompt": "Quel pays est représenté par ce drapeau ?",
+      "visual": "🇨🇳",
+      "options": [
+        "Chine",
+        "Japon",
+        "Corée du Sud",
+        "Vietnam"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "geography",
+      "level": "easy",
+      "type": "flag",
+      "prompt": "Quel pays est représenté par ce drapeau ?",
+      "visual": "🇮🇳",
+      "options": [
+        "Pakistan",
+        "Bangladesh",
+        "Inde",
+        "Népal"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "geography",
+      "level": "easy",
+      "type": "flag",
+      "prompt": "Quel pays est représenté par ce drapeau ?",
+      "visual": "🇬🇧",
+      "options": [
+        "Irlande",
+        "France",
+        "Australie",
+        "Royaume-Uni"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "geography",
+      "level": "medium",
+      "type": "flag",
+      "prompt": "Quel pays est représenté par ce drapeau ?",
+      "visual": "🇦🇷",
+      "options": [
+        "Chili",
+        "Argentine",
+        "Uruguay",
+        "Paraguay"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "medium",
+      "type": "flag",
+      "prompt": "Quel pays est représenté par ce drapeau ?",
+      "visual": "🇨🇱",
+      "options": [
+        "Pérou",
+        "Bolivie",
+        "Chili",
+        "Argentine"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "geography",
+      "level": "medium",
+      "type": "flag",
+      "prompt": "Quel pays est représenté par ce drapeau ?",
+      "visual": "🇨🇴",
+      "options": [
+        "Venezuela",
+        "Colombie",
+        "Équateur",
+        "Pérou"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "medium",
+      "type": "flag",
+      "prompt": "Quel pays est représenté par ce drapeau ?",
+      "visual": "🇵🇪",
+      "options": [
+        "Bolivie",
+        "Colombie",
+        "Chili",
+        "Pérou"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "geography",
+      "level": "medium",
+      "type": "flag",
+      "prompt": "Quel pays est représenté par ce drapeau ?",
+      "visual": "🇿🇦",
+      "options": [
+        "Namibie",
+        "Afrique du Sud",
+        "Botswana",
+        "Zimbabwe"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "medium",
+      "type": "flag",
+      "prompt": "Quel pays est représenté par ce drapeau ?",
+      "visual": "🇪🇬",
+      "options": [
+        "Libye",
+        "Soudan",
+        "Égypte",
+        "Maroc"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "geography",
+      "level": "medium",
+      "type": "flag",
+      "prompt": "Quel pays est représenté par ce drapeau ?",
+      "visual": "🇳🇬",
+      "options": [
+        "Ghana",
+        "Niger",
+        "Cameroun",
+        "Nigeria"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "geography",
+      "level": "medium",
+      "type": "flag",
+      "prompt": "Quel pays est représenté par ce drapeau ?",
+      "visual": "🇰🇪",
+      "options": [
+        "Kenya",
+        "Ouganda",
+        "Tanzanie",
+        "Éthiopie"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "geography",
+      "level": "hard",
+      "type": "flag",
+      "prompt": "Quel pays est représenté par ce drapeau ?",
+      "visual": "🇵🇹",
+      "options": [
+        "Espagne",
+        "Portugal",
+        "Grèce",
+        "Maroc"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "hard",
+      "type": "flag",
+      "prompt": "Quel pays est représenté par ce drapeau ?",
+      "visual": "🇳🇱",
+      "options": [
+        "Belgique",
+        "Pays-Bas",
+        "Luxembourg",
+        "Danemark"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "hard",
+      "type": "flag",
+      "prompt": "Quel pays est représenté par ce drapeau ?",
+      "visual": "🇧🇪",
+      "options": [
+        "Belgique",
+        "Pays-Bas",
+        "France",
+        "Allemagne"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "geography",
+      "level": "hard",
+      "type": "flag",
+      "prompt": "Quel pays est représenté par ce drapeau ?",
+      "visual": "🇸🇪",
+      "options": [
+        "Norvège",
+        "Finlande",
+        "Suède",
+        "Danemark"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "geography",
+      "level": "hard",
+      "type": "flag",
+      "prompt": "Quel pays est représenté par ce drapeau ?",
+      "visual": "🇫🇮",
+      "options": [
+        "Finlande",
+        "Suède",
+        "Norvège",
+        "Islande"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "geography",
+      "level": "hard",
+      "type": "flag",
+      "prompt": "Quel pays est représenté par ce drapeau ?",
+      "visual": "🇵🇱",
+      "options": [
+        "Allemagne",
+        "Pologne",
+        "Tchéquie",
+        "Slovaquie"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "hard",
+      "type": "flag",
+      "prompt": "Quel pays est représenté par ce drapeau ?",
+      "visual": "🇺🇦",
+      "options": [
+        "Russie",
+        "Biélorussie",
+        "Ukraine",
+        "Pologne"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "geography",
+      "level": "hard",
+      "type": "flag",
+      "prompt": "Quel pays est représenté par ce drapeau ?",
+      "visual": "🇰🇷",
+      "options": [
+        "Corée du Nord",
+        "Japon",
+        "Corée du Sud",
+        "Chine"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "geography",
+      "level": "easy",
+      "type": "map",
+      "prompt": "Quel pays correspond à cette silhouette ?",
+      "visual": "canada",
+      "options": [
+        "Canada",
+        "Russie",
+        "États-Unis",
+        "Mexique"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "geography",
+      "level": "easy",
+      "type": "map",
+      "prompt": "Quel pays correspond à cette silhouette ?",
+      "visual": "usa",
+      "options": [
+        "Canada",
+        "États-Unis",
+        "Mexique",
+        "Brésil"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "easy",
+      "type": "map",
+      "prompt": "Quel pays correspond à cette silhouette ?",
+      "visual": "mexico",
+      "options": [
+        "Brésil",
+        "Argentine",
+        "Mexique",
+        "Pérou"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "geography",
+      "level": "easy",
+      "type": "map",
+      "prompt": "Quel pays correspond à cette silhouette ?",
+      "visual": "germany",
+      "options": [
+        "France",
+        "Allemagne",
+        "Pologne",
+        "Autriche"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "easy",
+      "type": "map",
+      "prompt": "Quel pays correspond à cette silhouette ?",
+      "visual": "spain",
+      "options": [
+        "Portugal",
+        "France",
+        "Espagne",
+        "Italie"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "geography",
+      "level": "easy",
+      "type": "map",
+      "prompt": "Quel pays correspond à cette silhouette ?",
+      "visual": "china",
+      "options": [
+        "Inde",
+        "Chine",
+        "Russie",
+        "Mongolie"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "medium",
+      "type": "map",
+      "prompt": "Quel pays correspond à cette silhouette ?",
+      "visual": "argentina",
+      "options": [
+        "Brésil",
+        "Argentine",
+        "Chili",
+        "Pérou"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "medium",
+      "type": "map",
+      "prompt": "Quel pays correspond à cette silhouette ?",
+      "visual": "chile",
+      "options": [
+        "Chili",
+        "Argentine",
+        "Bolivie",
+        "Pérou"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "geography",
+      "level": "medium",
+      "type": "map",
+      "prompt": "Quel pays correspond à cette silhouette ?",
+      "visual": "peru",
+      "options": [
+        "Colombie",
+        "Équateur",
+        "Pérou",
+        "Bolivie"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "geography",
+      "level": "medium",
+      "type": "map",
+      "prompt": "Quel pays correspond à cette silhouette ?",
+      "visual": "south-africa",
+      "options": [
+        "Namibie",
+        "Botswana",
+        "Afrique du Sud",
+        "Zimbabwe"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "geography",
+      "level": "medium",
+      "type": "map",
+      "prompt": "Quel pays correspond à cette silhouette ?",
+      "visual": "egypt",
+      "options": [
+        "Libye",
+        "Égypte",
+        "Soudan",
+        "Algérie"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "medium",
+      "type": "map",
+      "prompt": "Quel pays correspond à cette silhouette ?",
+      "visual": "indonesia",
+      "options": [
+        "Malaisie",
+        "Philippines",
+        "Indonésie",
+        "Papouasie-Nouvelle-Guinée"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "geography",
+      "level": "hard",
+      "type": "map",
+      "prompt": "Quel pays correspond à cette silhouette ?",
+      "visual": "iceland",
+      "options": [
+        "Islande",
+        "Irlande",
+        "Norvège",
+        "Finlande"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "geography",
+      "level": "hard",
+      "type": "map",
+      "prompt": "Quel pays correspond à cette silhouette ?",
+      "visual": "kazakhstan",
+      "options": [
+        "Mongolie",
+        "Kazakhstan",
+        "Russie",
+        "Iran"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "hard",
+      "type": "map",
+      "prompt": "Quel pays correspond à cette silhouette ?",
+      "visual": "mongolia",
+      "options": [
+        "Mongolie",
+        "Kazakhstan",
+        "Chine",
+        "Népal"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "geography",
+      "level": "hard",
+      "type": "map",
+      "prompt": "Quel pays correspond à cette silhouette ?",
+      "visual": "nepal",
+      "options": [
+        "Bhoutan",
+        "Népal",
+        "Inde",
+        "Pakistan"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Parmi le Canada, la France, l’Allemagne et le Japon, quel pays a la plus grande superficie ?",
+      "options": [
+        "France",
+        "Canada",
+        "Allemagne",
+        "Japon"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Parmi la Belgique, la France, l’Espagne et l’Italie, quel pays a la plus petite superficie ?",
+      "options": [
+        "France",
+        "Espagne",
+        "Belgique",
+        "Italie"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "geography",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Lequel de ces pays est plus vaste que la France ?",
+      "options": [
+        "Allemagne",
+        "Espagne",
+        "Canada",
+        "Italie"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "geography",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Lequel de ces pays est plus petit que le Brésil ?",
+      "options": [
+        "Canada",
+        "Argentine",
+        "Russie",
+        "Australie"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel est le plus grand pays d’Amérique du Sud en superficie ?",
+      "options": [
+        "Argentine",
+        "Brésil",
+        "Pérou",
+        "Colombie"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel est le plus grand pays d’Océanie en superficie ?",
+      "options": [
+        "Nouvelle-Zélande",
+        "Papouasie-Nouvelle-Guinée",
+        "Australie",
+        "Fidji"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "geography",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel pays d’Afrique du Nord est le plus grand en superficie ?",
+      "options": [
+        "Libye",
+        "Algérie",
+        "Égypte",
+        "Maroc"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Lequel de ces pays européens a la plus grande superficie ?",
+      "options": [
+        "Allemagne",
+        "Espagne",
+        "Ukraine",
+        "Suède"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "geography",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Lequel de ces pays est plus petit que l’Allemagne ?",
+      "options": [
+        "France",
+        "Suisse",
+        "Espagne",
+        "Suède"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel pays a une superficie d’environ 1 million de km² ?",
+      "options": [
+        "Japon",
+        "Allemagne",
+        "Égypte",
+        "France"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "geography",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel est le plus petit pays d’Amérique du Sud en superficie ?",
+      "options": [
+        "Uruguay",
+        "Guyana",
+        "Suriname",
+        "Équateur"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "geography",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Lequel de ces pays a une superficie supérieure à 2 millions de km² ?",
+      "options": [
+        "Mexique",
+        "Argentine",
+        "Indonésie",
+        "Pakistan"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel est le plus petit pays d’Océanie en superficie ?",
+      "options": [
+        "Tuvalu",
+        "Nauru",
+        "Palaos",
+        "Îles Marshall"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Lequel de ces pays a la plus petite superficie ?",
+      "options": [
+        "Belgique",
+        "Pays-Bas",
+        "Luxembourg",
+        "Suisse"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "geography",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel pays a une superficie d’environ 2,4 millions de km² ?",
+      "options": [
+        "Mexique",
+        "Algérie",
+        "Indonésie",
+        "Pakistan"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Lequel de ces pays est le plus vaste ?",
+      "options": [
+        "Mongolie",
+        "Iran",
+        "Kazakhstan",
+        "Arabie saoudite"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "geography",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Lequel de ces pays est plus petit que la Suède ?",
+      "options": [
+        "Canada",
+        "Portugal",
+        "Russie",
+        "Australie"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel est le plus grand pays d’Asie du Sud en superficie ?",
+      "options": [
+        "Pakistan",
+        "Inde",
+        "Afghanistan",
+        "Népal"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Lequel de ces pays a une superficie inférieure à 100 000 km² ?",
+      "options": [
+        "Espagne",
+        "Portugal",
+        "France",
+        "Allemagne"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel est le plus grand de ces quatre pays d’Amérique centrale ?",
+      "options": [
+        "Honduras",
+        "Guatemala",
+        "Nicaragua",
+        "Panama"
+      ],
+      "answer": 2
     }
   ]
 }
