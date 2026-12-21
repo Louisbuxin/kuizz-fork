@@ -70,6 +70,30 @@ test("answer submission rejects invalid indexes and duplicate answers", () => {
   assert.equal(submitAnswer(room, "stranger", 1), false);
 });
 
+test("correct answers score using each player's own response time", (t) => {
+  let now = 1_000_000;
+  t.mock.method(Date, "now", () => now);
+  const room = {
+    ...answerRoom(),
+    code: "P-SCORE",
+    queue: [{}],
+    numQuestions: 1,
+    timers: [],
+    config: { questionMs: 10_000, revealMs: 5000 },
+    rounds: [],
+  };
+  room.current = { ...room.current, deadline: now + 10_000, theme: "arts", owner: "alice" };
+  t.after(() => clearTimers(room));
+
+  assert.equal(submitAnswer(room, "alice", 2), true);
+  now += 4_000;
+  assert.equal(submitAnswer(room, "bob", 2), true);
+
+  assert.equal(room.phase, "reveal");
+  assert.equal(room.results.alice.gained, 100);
+  assert.equal(room.results.bob.gained, 80);
+});
+
 test("ties produce shared ranks and no arbitrary winner", () => {
   const room = endedRoom({ alice: 50, bob: 50, carol: 20 });
   endRoom(room);

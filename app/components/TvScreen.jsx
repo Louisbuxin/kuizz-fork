@@ -181,15 +181,19 @@ export default function TvScreen() {
                   {respondents.length > 0 && (
                     <span className="answer-players" role="group" aria-label={`Joueurs ayant choisi ${opt}`}>
                       {respondents.map((name) => (
-                        <span
-                          key={name}
-                          className="answer-player"
-                          style={{ backgroundColor: playerColor(name) }}
-                          title={name}
-                          role="img"
-                          aria-label={name}
-                        >
-                          {playerInitials(name, state.players)}
+                        <span key={name} className="answer-player-identity">
+                          <span
+                            className="answer-player"
+                            style={{ backgroundColor: playerColor(name) }}
+                            title={name}
+                            role="img"
+                            aria-label={name}
+                          >
+                            {playerInitials(name, state.players)}
+                          </span>
+                          {state.mode === "party" && (
+                            <span className="answer-player-name" aria-hidden="true">{name}</span>
+                          )}
                         </span>
                       ))}
                     </span>
