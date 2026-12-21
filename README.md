@@ -9,7 +9,7 @@ Multiplayer trivia game to play with friends, built with Next.js (App Router), R
 - **Blindtest** — audio questions use 30-second Deezer previews. Party phones direct players to the TV; duel phones can play the clip themselves. Pause/resume preserves the clip position, and blocked autoplay offers a manual retry button.
 - **Image questions** — local photos appear on TVs and phones with the usual shuffled answer choices; image credits are revealed with the answer.
 - **Leaderboard** — global Elo rankings.
-- **Admin gallery** (`/gallery`) — the complete answer key, grouped by type and filtered by theme/level. It is restricted to configured admins so ordinary players cannot look up answers during ranked games.
+- **Public gallery** (`/gallery`) — the complete answer key, grouped by type and filtered by theme/level. Anyone can open it without an account and reveal answers.
 - **Accounts** — username + password sign-up/sign-in (scrypt hashes, 30-day HttpOnly cookie sessions). New passwords require at least 8 characters; login and signup resolve case-variant usernames to the existing account.
 - **PWA + notifications** — installable app, static-shell caching, and Web Push duel challenges. Notification opt-out survives reloads. Offline caching does not make live gameplay available without a server connection.
 
@@ -69,19 +69,19 @@ npm ci
 npm run dev        # http://localhost:3000
 ```
 
-Open `/` to create/join a party or manage duels, `/tv?code=CODE` on the TV, and `/play?code=CODE` on each phone. After creating a party, the host should open both the TV link and the phone join link; the host is also a player.
+Open `/` to create/join a party or manage duels, `/tv?code=CODE` on the TV, and `/play?code=CODE` on each phone. `/gallery` is publicly accessible without an account. After creating a party, the host should open both the TV link and the phone join link; the host is also a player.
 
 ## Accounts and admins
 
 Players create an account on `/` or `/play`. Passwords are stored as scrypt hashes with per-account salts; session tokens are stored hashed. Game actions always use the signed-in account, never a username supplied in the request body.
 
-Set `KUIZZ_ADMIN_USERNAMES` to a comma-separated list of usernames allowed to open the answer-key gallery and read/clear frontend logs:
+Set `KUIZZ_ADMIN_USERNAMES` to a comma-separated list of usernames allowed to read/clear frontend logs:
 
 ```bash
 KUIZZ_ADMIN_USERNAMES=alice,bob
 ```
 
-Without this variable, the game works but gallery/logs are inaccessible. Log ingestion requires a signed-in account, is size/rate limited, and strips URL query strings before storage. Log reading and deletion require an admin.
+Without this variable, the game and public gallery work but logs are inaccessible. Log ingestion requires a signed-in account, is size/rate limited, and strips URL query strings before storage. Log reading and deletion require an admin.
 
 Legacy names without a password can be claimed at first signup for backwards compatibility. Set `KUIZZ_ALLOW_LEGACY_CLAIMS=0` to disable this during a public event; an administrator must then recover those accounts directly in the store.
 
@@ -114,7 +114,7 @@ npm test
 2. question-bank integrity checks (`npm run lint:questions`);
 3. the production-server smoke test (`npm run test:smoke`).
 
-The smoke test uses an isolated SQLite directory, binds to loopback, and covers admin authorization, log redaction, account flows, case-variant names, PWA/push endpoints, complete party/duel flows, option shuffling, invalid answers, pause state, late joins, lobby leave/cancel, challenge inbox recovery, active-duel recovery, restart persistence, and Elo persistence. CI runs the same build and test commands on the pinned Node version.
+The smoke test uses an isolated SQLite directory, binds to loopback, and covers public gallery access, admin log authorization, log redaction, account flows, case-variant names, PWA/push endpoints, complete party/duel flows, option shuffling, invalid answers, pause state, late joins, lobby leave/cancel, challenge inbox recovery, active-duel recovery, restart persistence, and Elo persistence. CI runs the same build and test commands on the pinned Node version.
 
 ## Deploy on Railway
 
