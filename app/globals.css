@@ -258,6 +258,13 @@ button.danger { background: linear-gradient(140deg, #ff7076, var(--bad)); color:
   font-size: 0.9rem; font-weight: 800; line-height: 1;
   box-shadow: 0 3px 10px #00000055;
 }
+.answer-player-identity { display: inline-flex; align-items: center; gap: 7px; }
+.answer-player-name {
+  padding: 4px 9px; border-radius: 999px;
+  background: #00000059; color: #fff;
+  font-size: 0.85rem; font-weight: 800; line-height: 1.2;
+}
+.tv .answer-player-name { font-size: 1rem; }
 .tv .opt.dim { opacity: 0.55; }
 .tv .answer-player { width: 44px; height: 44px; font-size: 1.15rem; }
 @keyframes correct-pulse {
