@@ -8,8 +8,28 @@ const LABELS = {
   error: "↻ Réessayer",
 };
 
-export default function AudioVisual({ visual, autoplay = false, silent = false, stop = false, paused = false }) {
-  const audio = useRef(null);
+const SILENT_WAV = "data:audio/wav;base64,UklGRmQBAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YUABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==";
+
+export async function unlockAudioElement(el) {
+  if (!el) return false;
+  el.pause();
+  el.src = SILENT_WAV;
+  try {
+    await el.play();
+    el.pause();
+    return true;
+  } catch {
+    el.pause();
+    return false;
+  } finally {
+    el.removeAttribute("src");
+    el.load();
+  }
+}
+
+export default function AudioVisual({ visual, autoplay = false, silent = false, stop = false, paused = false, externalAudioRef = null }) {
+  const internalAudio = useRef(null);
+  const audio = externalAudioRef ?? internalAudio;
   const resumeAfterStop = useRef(false);
   const [status, setStatus] = useState("idle");
 
@@ -28,17 +48,19 @@ export default function AudioVisual({ visual, autoplay = false, silent = false, 
       el.removeEventListener("pause", stopped);
       el.removeEventListener("ended", stopped);
       el.removeEventListener("error", failed);
+      el.pause();
     };
-  }, []);
+  }, [audio]);
 
   useEffect(() => {
     resumeAfterStop.current = false;
     setStatus("idle");
     const el = audio.current;
-    if (!el || !autoplay || stop) return;
-    el.currentTime = 0;
+    if (!el) return;
+    if (externalAudioRef) el.src = `/api/clip/${visual}`;
+    if (!autoplay || stop) return;
     el.play().catch(() => setStatus("error"));
-  }, [visual, autoplay]);
+  }, [visual, autoplay, audio, externalAudioRef]);
 
   useEffect(() => {
     const el = audio.current;
@@ -52,7 +74,7 @@ export default function AudioVisual({ visual, autoplay = false, silent = false, 
       resumeAfterStop.current = false;
       el.play().catch(() => setStatus("error"));
     }
-  }, [stop]);
+  }, [stop, audio]);
 
   if (silent) return <div className="audio-hint">🔊 Écoute l'extrait sur l'écran TV</div>;
 
@@ -69,7 +91,7 @@ export default function AudioVisual({ visual, autoplay = false, silent = false, 
 
   return (
     <div className="audio">
-      <audio ref={audio} src={`/api/clip/${visual}`} preload="auto" />
+      {!externalAudioRef && <audio ref={internalAudio} src={`/api/clip/${visual}`} preload="auto" />}
       <button className="audio-btn" onClick={toggle} aria-label="Lecteur de l'extrait" disabled={stop}>
         {paused ? "⏸ Extrait en pause" : LABELS[status]}
       </button>

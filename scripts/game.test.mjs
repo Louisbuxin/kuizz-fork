@@ -2,9 +2,12 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { shuffleQuestion } from "../lib/game/questions.js";
-import { clearTimers, endRoom, pauseRoom, publicState, resumeRoom, submitAnswer } from "../lib/game/engine.js";
+import { clearTimers, endRoom, pauseRoom, publicState, resumeRoom, reveal, submitAnswer } from "../lib/game/engine.js";
 import { eloDelta } from "../lib/game/elo.js";
 import { rateLimit } from "../lib/rate-limit.js";
+import party, { MAX_PARTY_QUESTIONS } from "../lib/game/modes/party.js";
+import { rooms } from "../lib/game/rooms.js";
+import { questionsByTheme } from "../lib/questions/loader.js";
 
 function answerRoom() {
   return {
@@ -131,4 +134,61 @@ test("rate limits reject excess requests and isolate keys", () => {
   assert.equal(rateLimit(req, key, 2).ok, true);
   assert.equal(rateLimit(req, key, 2).ok, false);
   assert.equal(rateLimit(req, `${key}-other`, 2).ok, true);
+});
+
+test("party question count is capped at 50 on the server", () => {
+  const room = party.create({ username: "alice", numQuestions: 500, questionMs: 1000 });
+  try {
+    assert.equal(MAX_PARTY_QUESTIONS, 50);
+    assert.equal(room.numQuestions, 50);
+  } finally {
+    clearTimers(room);
+    rooms.delete(room.code);
+  }
+});
+
+test("a 50-question party draws unique questions and reveals answers only at reveal", () => {
+  const room = party.create({ username: "alice", numQuestions: 50, questionMs: 1000 });
+  try {
+    party.actions.join(room, { username: "bob" });
+    party.actions.pickTheme(room, { username: "alice", theme: "arts" });
+    party.actions.pickTheme(room, { username: "bob", theme: "arts" });
+    assert.equal(party.actions.start(room, { username: "alice" }), true);
+    assert.equal(room.queue.length, 50);
+    assert.ok(room.queue.every((q) => q.theme === "arts"));
+    const keys = room.queue.map((q) => `${q.theme}:${q.prompt}:${q.visual ?? ""}`);
+    assert.equal(new Set(keys).size, 50);
+
+    const initial = publicState(room);
+    assert.equal(initial.question.answer, undefined);
+    assert.equal(initial.results, undefined);
+    assert.equal(submitAnswer(room, "alice", 0), true);
+    const during = publicState(room);
+    assert.equal(during.question.answer, undefined);
+    assert.equal(during.results, undefined);
+    assert.deepEqual(during.question.answered, ["alice"]);
+
+    reveal(room);
+    const revealed = publicState(room);
+    assert.equal(revealed.question.answer, room.current.answer);
+    assert.equal(revealed.results.alice.answer, 0);
+    assert.equal(revealed.results.bob.answer, null);
+    assert.equal(revealed.results.bob.answered, false);
+  } finally {
+    clearTimers(room);
+    rooms.delete(room.code);
+  }
+});
+
+test("question drawing never recycles an exhausted theme", () => {
+  const room = party.create({ username: "alice", numQuestions: 3, questionMs: 1000 });
+  try {
+    party.actions.pickTheme(room, { username: "alice", theme: "arts" });
+    room.numQuestions = questionsByTheme("arts").length + 1;
+    assert.throws(() => party.actions.start(room, { username: "alice" }), /Plus de questions disponibles/);
+    assert.equal(room.phase, "lobby");
+  } finally {
+    clearTimers(room);
+    rooms.delete(room.code);
+  }
 });

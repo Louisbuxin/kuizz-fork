@@ -289,7 +289,7 @@ export default function Home() {
       <div className="card">
         <div className="row">
           <select aria-label="Nombre de questions" value={numQ} onChange={(e) => setNumQ(e.target.value)}>
-            {[5, 10, 15, 20, 30].map((n) => <option key={n} value={n}>{n} questions</option>)}
+            {[5, 10, 15, 20, 30, 40, 50].map((n) => <option key={n} value={n}>{n} questions</option>)}
           </select>
           <select aria-label="Temps par question" value={qTimeout} onChange={(e) => setQTimeout(e.target.value)}>
             {[10, 15, 20, 30, 45, 60].map((s) => <option key={s} value={s}>{s}s par question</option>)}

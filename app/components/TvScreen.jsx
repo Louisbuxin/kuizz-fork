@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useRoomState } from "./useEvents.js";
 import QuestionVisual from "./question/index.jsx";
+import { unlockAudioElement } from "./question/AudioVisual.jsx";
 import TimerBar from "./TimerBar.jsx";
 
 async function api(path, data) {
@@ -17,9 +18,23 @@ async function api(path, data) {
   return d;
 }
 
+function playerInitials(name, players) {
+  const chars = Array.from(name.trim());
+  const first = chars[0]?.toLocaleUpperCase() ?? "?";
+  const collision = players.some((p) => p.name !== name && (Array.from(p.name.trim())[0]?.toLocaleUpperCase() ?? "") === first);
+  return collision ? chars.slice(0, 2).join("").toLocaleUpperCase() : first;
+}
+
+function playerColor(name) {
+  let hash = 0;
+  for (const char of name) hash = (hash * 31 + char.codePointAt(0)) >>> 0;
+  return `hsl(${hash % 360} 65% 38%)`;
+}
+
 export default function TvScreen() {
   const params = useSearchParams();
   const code = (params.get("code") || "").toUpperCase();
+  const tvAudio = useRef(null);
   const [me, setMe] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
   const [origin, setOrigin] = useState("");
@@ -71,7 +86,11 @@ export default function TvScreen() {
 
   const startParty = () => {
     if (ready < state.players.length && !window.confirm("Tous les thèmes ne sont pas choisis. Attribuer les thèmes manquants aléatoirement ?")) return;
-    run("start", () => api("/api/party/start", { code: state.code }));
+    run("start", async () => {
+      const unlocked = await unlockAudioElement(tvAudio.current);
+      if (!unlocked) setNotice("🔊 Lecture automatique bloquée : utilise « Réessayer » sur l’extrait.");
+      await api("/api/party/start", { code: state.code });
+    });
   };
 
   const cancelParty = () => {
@@ -81,6 +100,7 @@ export default function TvScreen() {
 
   return (
     <main className="tv">
+      <audio ref={tvAudio} preload="auto" />
       {!connected && <p className="notice" role="status">Reconnexion au direct…</p>}
       {roomError && state && <p className="notice" role="status">{roomError}</p>}
       <div className="notice" role="status" aria-live="polite">{notice}</div>
@@ -134,6 +154,7 @@ export default function TvScreen() {
             type={state.question.type}
             visual={state.question.visual}
             autoplay
+            externalAudioRef={tvAudio}
             stop={state.phase === "reveal" || state.paused}
             paused={state.paused}
           />
@@ -151,7 +172,30 @@ export default function TvScreen() {
                 if (i === state.question.answer) cls += " correct";
                 else cls += " dim";
               }
-              return <div key={i} className={cls}>{opt}</div>;
+              const respondents = state.question.answer !== undefined && state.results
+                ? Object.entries(state.results).filter(([, r]) => r.answered && r.answer === i).map(([name]) => name)
+                : [];
+              return (
+                <div key={i} className={cls}>
+                  <span>{opt}</span>
+                  {respondents.length > 0 && (
+                    <span className="answer-players" role="group" aria-label={`Joueurs ayant choisi ${opt}`}>
+                      {respondents.map((name) => (
+                        <span
+                          key={name}
+                          className="answer-player"
+                          style={{ backgroundColor: playerColor(name) }}
+                          title={name}
+                          role="img"
+                          aria-label={name}
+                        >
+                          {playerInitials(name, state.players)}
+                        </span>
+                      ))}
+                    </span>
+                  )}
+                </div>
+              );
             })}
           </div>
           {state.phase === "reveal" && state.question.source && (
