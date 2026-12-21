@@ -2,14 +2,11 @@
 
 import { useEffect, useMemo, useState } from "react";
 import QuestionVisual from "./question/index.jsx";
-import AuthCard from "./AuthCard.jsx";
 
 async function fetchCatalogue() {
   const r = await fetch("/api/questions");
-  if (r.status === 401) return { needsAuth: true };
-  if (r.status === 403) return { forbidden: true };
   if (!r.ok) throw new Error("catalogue unavailable");
-  return { needsAuth: false, ...(await r.json()) };
+  return r.json();
 }
 
 function QuestionCard({ q, themeName, picked, revealed, onPick }) {
@@ -44,8 +41,6 @@ function QuestionCard({ q, themeName, picked, revealed, onPick }) {
 
 export default function Gallery() {
   const [data, setData] = useState(null);
-  const [needsAuth, setNeedsAuth] = useState(false);
-  const [forbidden, setForbidden] = useState(false);
   const [error, setError] = useState("");
   const [type, setType] = useState("all");
   const [theme, setTheme] = useState("all");
@@ -56,16 +51,6 @@ export default function Gallery() {
   const load = async () => {
     try {
       const d = await fetchCatalogue();
-      if (d.needsAuth) {
-        setNeedsAuth(true);
-        return;
-      }
-      if (d.forbidden) {
-        setForbidden(true);
-        return;
-      }
-      setNeedsAuth(false);
-      setForbidden(false);
       setError("");
       setData(d);
     } catch {
@@ -94,27 +79,7 @@ export default function Gallery() {
 
   const themeName = (id) => data?.themes.find((t) => t.id === id)?.name ?? id;
 
-  if (!data) {
-    if (forbidden) {
-      return (
-        <main>
-          <h1>🧪 Galerie des questions</h1>
-          <p className="tagline">La galerie et ses réponses sont réservées aux administrateurs pour préserver l'équité des parties.</p>
-          <a href="/">← Retour à l'accueil</a>
-        </main>
-      );
-    }
-    if (!needsAuth) return <main><p className="tagline">{error || "Chargement de la galerie…"}</p></main>;
-    return (
-      <main>
-        <h1>🧪 Galerie des questions</h1>
-        <p className="tagline">La galerie affiche les bonnes réponses. Connecte-toi avec un compte administrateur pour y accéder.</p>
-        <div style={{ maxWidth: 460 }}>
-          <AuthCard onAuth={() => load()} />
-        </div>
-      </main>
-    );
-  }
+  if (!data) return <main><p className="tagline">{error || "Chargement de la galerie…"}</p></main>;
 
   return (
     <main>

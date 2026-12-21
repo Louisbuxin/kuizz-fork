@@ -233,6 +233,7 @@ export default function Home() {
           <h1>🎉 Kuizz</h1>
           <p className="tagline">Quiz soirée sur la TV. Duels avec classement Elo. Connecte-toi avec ton compte, ou crée-en un.</p>
           <AuthCard onAuth={handleAuth} />
+          <p className="tagline"><a href="/gallery">🧪 Voir la galerie des questions</a></p>
         </div>
       </main>
     );
@@ -245,9 +246,9 @@ export default function Home() {
         Connecté en tant que <b>{user}</b> ·{" "}
         <button className="ghost" onClick={logout} disabled={Boolean(busy)}>se déconnecter</button> ·{" "}
         <NotifyToggle />
+        {" · "}<a href="/gallery">🧪 Galerie</a>
         {admin && (
           <>
-            {" · "}<a href="/gallery">🧪 Galerie admin</a>
             {" · "}<a href="/logs">🧾 Logs admin</a>
           </>
         )}

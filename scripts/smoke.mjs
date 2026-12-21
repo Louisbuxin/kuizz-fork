@@ -117,11 +117,11 @@ try {
 
   const galleryPage = await fetch(base + "/gallery");
   check("gallery page served", galleryPage.status === 200);
-  check("question catalogue needs an account", (await fetch(base + "/api/questions")).status === 401);
-  check("question catalogue refuses a regular player", Boolean((await api("/api/questions", null, "bob")).error));
-
-  const catalogue = await api("/api/questions", null, "alice");
-  check("question catalogue unlocked for an admin", Array.isArray(catalogue.questions));
+  const publicCatalogueResponse = await fetch(base + "/api/questions");
+  const catalogue = await publicCatalogueResponse.json();
+  check("question catalogue is public", publicCatalogueResponse.status === 200 && Array.isArray(catalogue.questions));
+  const playerCatalogue = await api("/api/questions", null, "bob");
+  check("question catalogue is available to regular players", Array.isArray(playerCatalogue.questions));
   check("catalogue exposes every registered type", catalogue.types?.length >= 5 && catalogue.questions.every((q) => catalogue.types.some((t) => t.id === q.type)));
   check("every question type has at least one question", catalogue.types.every((t) => t.count > 0));
   check("catalogue carries answers for the gallery", catalogue.questions.every((q) => Number.isInteger(q.answer) && q.options.length >= 2));
