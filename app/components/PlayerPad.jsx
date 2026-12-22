@@ -29,9 +29,11 @@ export default function PlayerPad() {
   const [picked, setPicked] = useState(null);
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState("");
+  const [textAnswer, setTextAnswer] = useState("");
   const { state, error: roomError, connected } = useRoomState(code);
   const me = state?.players.find((p) => p.name === user);
   const joined = Boolean(me);
+  const kicked = Boolean(state?.kicked?.includes(user));
   const phase = state?.phase;
   const mode = state?.mode;
 
@@ -64,7 +66,11 @@ export default function PlayerPad() {
   }, [state, user]);
 
   useEffect(() => {
-    if (!user || phase !== "lobby" || mode !== "party" || joined) return;
+    setTextAnswer("");
+  }, [state?.qIndex, state?.question?.visual]);
+
+  useEffect(() => {
+    if (!user || phase !== "lobby" || mode !== "party" || joined || kicked) return;
     let cancelled = false;
     api("/api/party/join", { code }).catch((error) => {
       if (!cancelled) setNotice(`❌ ${error.message}`);
@@ -72,7 +78,7 @@ export default function PlayerPad() {
     return () => {
       cancelled = true;
     };
-  }, [user, phase, mode, code, joined]);
+  }, [user, phase, mode, code, joined, kicked]);
 
   if (!code) return <main><p>Code de salle manquant.</p></main>;
   if (authLoading) return <main><p className="tagline">Chargement…</p></main>;
@@ -100,12 +106,25 @@ export default function PlayerPad() {
     );
   }
 
+  if (kicked) {
+    return (
+      <main>
+        <div className="card">
+          <h1>🚫 Tu as été expulsé de {state.code}</h1>
+          <p className="tagline">L’hôte t’a retiré de cette partie. Tu ne peux plus y répondre ni la rejoindre.</p>
+          <a className="button ghost" href="/">Retour à l’accueil</a>
+        </div>
+      </main>
+    );
+  }
+
   const q = state.question;
   const myAnswered = Boolean(q && q.answered.includes(user));
   const result = state.results?.[user];
   const spectating = !me;
   const themeName = (id) => themes.find((t) => t.id === id)?.name ?? id;
   const themeIcon = (id) => themes.find((t) => t.id === id)?.icon ?? "";
+  const answerLabel = q?.answerText ?? (q?.answer !== undefined ? q.options?.[q.answer] : "");
 
   const pickTheme = (theme) => run(`theme-${theme}`, async () => {
     await api("/api/party/pick-theme", { code, theme });
@@ -126,6 +145,11 @@ export default function PlayerPad() {
     window.location.href = "/";
   });
 
+  const kickPlayer = (name) => {
+    if (!window.confirm(`Expulser ${name} de la partie ?`)) return;
+    run(`kick-${name}`, () => api("/api/party/kick", { code, username: name }));
+  };
+
   const rematch = () => {
     const opponent = state.players.find((p) => p.name !== user);
     if (!opponent) return;
@@ -138,6 +162,18 @@ export default function PlayerPad() {
       setNotice(`⚔️ Revanche proposée à ${opponent.name}`);
     });
   };
+
+  const hostPlayerControls = state.mode === "party" && state.host === user && state.players.length > 1 ? (
+    <details className="host-players">
+      <summary>Gérer les joueurs</summary>
+      {state.players.filter((p) => p.name !== user).map((p) => (
+        <div className="host-player-row" key={p.name}>
+          <span>{p.name}</span>
+          <button className="ghost kick-button" onClick={() => kickPlayer(p.name)} disabled={Boolean(busy)}>Expulser</button>
+        </div>
+      ))}
+    </details>
+  ) : null;
 
   return (
     <main>
@@ -196,6 +232,7 @@ export default function PlayerPad() {
               <button className="ghost" onClick={leaveLobby} disabled={Boolean(busy)}>Quitter le lobby</button>
             </div>
           ) : null}
+          {hostPlayerControls}
         </div>
       )}
 
@@ -219,37 +256,65 @@ export default function PlayerPad() {
             </>
           )}
           <TimerBar deadline={q.deadline} total={q.total} paused={state.paused} remaining={q.remaining} />
+          {hostPlayerControls}
           {state.paused && <p className="notice">⏸ Pause par l'hôte…</p>}
           {spectating && <p className="notice">👀 Mode spectateur — les réponses sont désactivées.</p>}
-          <div className="opts">
-            {q.options.map((opt, i) => {
-              let cls = `opt opt-${i % 4}`;
-              if (q.answer !== undefined) {
-                if (i === q.answer) cls += " correct";
-                else if (result?.answer === i) cls += " wrong";
-                else cls += " dim";
-              }
-              return (
-                <button
-                  key={i}
-                  className={cls}
+          {q.freeText ? (
+            <form
+              className="free-answer"
+              onSubmit={(event) => {
+                event.preventDefault();
+                if (textAnswer.trim()) submitAnswer(textAnswer);
+              }}
+            >
+              <label htmlFor="free-answer-input">Tape le titre ou l’artiste</label>
+              <div className="free-answer-row">
+                <input
+                  id="free-answer-input"
+                  value={textAnswer}
+                  onChange={(event) => setTextAnswer(event.target.value)}
+                  placeholder="Ex. Daft Punk ou One More Time"
+                  maxLength={120}
+                  autoComplete="off"
                   disabled={spectating || state.phase !== "question" || myAnswered || Boolean(busy)}
-                  onClick={() => submitAnswer(i)}
-                >
-                  {opt}
+                />
+                <button type="submit" disabled={spectating || state.phase !== "question" || myAnswered || Boolean(busy) || !textAnswer.trim()}>
+                  Valider
                 </button>
-              );
-            })}
-          </div>
+              </div>
+              <p className="tagline">Les petites fautes de frappe sont tolérées.</p>
+            </form>
+          ) : (
+            <div className="opts">
+              {q.options.map((opt, i) => {
+                let cls = `opt opt-${i % 4}`;
+                if (q.answer !== undefined) {
+                  if (i === q.answer) cls += " correct";
+                  else if (result?.answer === i) cls += " wrong";
+                  else cls += " dim";
+                }
+                return (
+                  <button
+                    key={i}
+                    className={cls}
+                    disabled={spectating || state.phase !== "question" || myAnswered || Boolean(busy)}
+                    onClick={() => submitAnswer(i)}
+                  >
+                    {opt}
+                  </button>
+                );
+              })}
+            </div>
+          )}
           {state.phase === "question" && myAnswered && <p className="notice">Réponse verrouillée ✅</p>}
           {state.phase === "reveal" && q.type === "image" && q.source && <p className="notice">📷 {q.source}</p>}
           {state.phase === "reveal" && state.results && me && (
             <p className="notice">
               {!result?.answered
-                ? `Pas de réponse · La bonne réponse était ${q.options[q.answer]}`
+                ? `Pas de réponse · La bonne réponse était ${answerLabel}`
                 : result.correct
                   ? `Correct ! +${result.gained}`
-                  : `Faux 😅 · La bonne réponse était ${q.options[q.answer]}`}
+                  : `Faux 😅 · ${q.freeText ? `Ta réponse : ${result.answer} · ` : ""}La bonne réponse était ${answerLabel}`}
             </p>
           )}
         </div>

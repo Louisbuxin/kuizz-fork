@@ -99,7 +99,7 @@ export default function Home() {
           api("/api/duel/challenges"),
         ]);
         if (cancelled) return;
-        setBoard(leaderboard.players ?? []);
+        setBoard([...(leaderboard.players ?? [])].sort((a, b) => b.elo - a.elo || a.name.localeCompare(b.name, "fr", { sensitivity: "base" })));
         setLive(rooms.rooms ?? []);
         setIncoming(duels.challenges ?? []);
         setActiveDuels(duels.active ?? []);

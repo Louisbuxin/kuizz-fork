@@ -104,6 +104,11 @@
       "id": "blind_test",
       "name": "Blind test",
       "icon": "🎧"
+    },
+    {
+      "id": "spelling",
+      "name": "Orthographe",
+      "icon": "✍️"
     }
   ],
   "questions": [
@@ -3177,7 +3182,7 @@
       "theme": "music",
       "level": "easy",
       "type": "audio",
-      "prompt": "Quel artiste interprète ce titre ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "3135553",
       "source": "Daft Punk — One More Time",
       "options": [
@@ -3192,7 +3197,7 @@
       "theme": "music",
       "level": "easy",
       "type": "audio",
-      "prompt": "Quel artiste interprète ce titre ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "4603408",
       "source": "Michael Jackson — Billie Jean",
       "options": [
@@ -3207,7 +3212,7 @@
       "theme": "music",
       "level": "easy",
       "type": "audio",
-      "prompt": "Quel artiste interprète ce titre ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "884025",
       "source": "ABBA — Dancing Queen",
       "options": [
@@ -3222,7 +3227,7 @@
       "theme": "music",
       "level": "easy",
       "type": "audio",
-      "prompt": "Quel artiste interprète ce titre ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "4091937401",
       "source": "Queen — Bohemian Rhapsody",
       "options": [
@@ -3237,7 +3242,7 @@
       "theme": "music",
       "level": "easy",
       "type": "audio",
-      "prompt": "Quel artiste interprète ce titre ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "6297555",
       "source": "Stromae — Alors on danse",
       "options": [
@@ -3252,7 +3257,7 @@
       "theme": "music",
       "level": "easy",
       "type": "audio",
-      "prompt": "Quel artiste interprète ce titre ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "908604612",
       "source": "The Weeknd — Blinding Lights",
       "options": [
@@ -3267,7 +3272,7 @@
       "theme": "music",
       "level": "easy",
       "type": "audio",
-      "prompt": "Quel artiste interprète ce titre ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "116348452",
       "source": "The Beatles — Come Together",
       "options": [
@@ -3282,7 +3287,7 @@
       "theme": "music",
       "level": "medium",
       "type": "audio",
-      "prompt": "Quel artiste interprète ce titre ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "13791930",
       "source": "Nirvana — Smells Like Teen Spirit",
       "options": [
@@ -3297,7 +3302,7 @@
       "theme": "music",
       "level": "medium",
       "type": "audio",
-      "prompt": "Quel artiste interprète ce titre ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "1109731",
       "source": "Eminem — Lose Yourself",
       "options": [
@@ -3312,7 +3317,7 @@
       "theme": "music",
       "level": "medium",
       "type": "audio",
-      "prompt": "Quel artiste interprète ce titre ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "1124841682",
       "source": "Dua Lipa — Levitating",
       "options": [
@@ -3327,7 +3332,7 @@
       "theme": "music",
       "level": "medium",
       "type": "audio",
-      "prompt": "Quel artiste interprète ce titre ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "3129926",
       "source": "Édith Piaf — La Vie en rose",
       "options": [
@@ -3342,7 +3347,7 @@
       "theme": "music",
       "level": "medium",
       "type": "audio",
-      "prompt": "Quel artiste interprète ce titre ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "3129407",
       "source": "Gorillaz — Feel Good Inc.",
       "options": [
@@ -3357,7 +3362,7 @@
       "theme": "music",
       "level": "medium",
       "type": "audio",
-      "prompt": "Quel artiste interprète ce titre ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "92720046",
       "source": "AC/DC — Back In Black",
       "options": [
@@ -3372,7 +3377,7 @@
       "theme": "music",
       "level": "hard",
       "type": "audio",
-      "prompt": "Quel artiste interprète ce titre ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "2542703",
       "source": "Bob Marley & The Wailers — Could You Be Loved",
       "options": [
@@ -3387,7 +3392,7 @@
       "theme": "movies",
       "level": "easy",
       "type": "audio",
-      "prompt": "De quel film provient cette musique ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "897455",
       "source": "Star Wars: A New Hope (1977) — Main Theme, John Williams",
       "options": [
@@ -3402,7 +3407,7 @@
       "theme": "movies",
       "level": "easy",
       "type": "audio",
-      "prompt": "De quel film provient cette musique ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "661779",
       "source": "Harry Potter and the Sorcerer's Stone (2001) — Hedwig's Theme, John Williams",
       "options": [
@@ -3417,7 +3422,7 @@
       "theme": "movies",
       "level": "easy",
       "type": "audio",
-      "prompt": "De quel film provient cette musique ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "24206451",
       "source": "Pirates of the Caribbean (2003) — He's a Pirate, Klaus Badelt",
       "options": [
@@ -3432,7 +3437,7 @@
       "theme": "movies",
       "level": "easy",
       "type": "audio",
-      "prompt": "De quel film provient cette musique ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "14552280",
       "source": "Titanic (1997) — My Heart Will Go On, Céline Dion",
       "options": [
@@ -3447,7 +3452,7 @@
       "theme": "movies",
       "level": "easy",
       "type": "audio",
-      "prompt": "De quel film provient cette musique ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "99127208",
       "source": "Rocky (1976) — Gonna Fly Now, Bill Conti",
       "options": [
@@ -3462,7 +3467,7 @@
       "theme": "movies",
       "level": "medium",
       "type": "audio",
-      "prompt": "De quel film provient cette musique ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "2296192",
       "source": "Jurassic Park (1993) — Main Theme, John Williams",
       "options": [
@@ -3477,7 +3482,7 @@
       "theme": "movies",
       "level": "medium",
       "type": "audio",
-      "prompt": "De quel film provient cette musique ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "3040776",
       "source": "The Godfather (1972) — The Godfather Waltz, Nino Rota",
       "options": [
@@ -3492,7 +3497,7 @@
       "theme": "movies",
       "level": "medium",
       "type": "audio",
-      "prompt": "De quel film provient cette musique ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "876476",
       "source": "Mission: Impossible (1996) — Main Theme, Lalo Schifrin",
       "options": [
@@ -3507,7 +3512,7 @@
       "theme": "movies",
       "level": "medium",
       "type": "audio",
-      "prompt": "De quel film provient cette musique ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "3089012",
       "source": "The Good, the Bad and the Ugly (1966) — Main Theme, Ennio Morricone",
       "options": [
@@ -3522,7 +3527,7 @@
       "theme": "movies",
       "level": "medium",
       "type": "audio",
-      "prompt": "De quel film provient cette musique ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "1412033732",
       "source": "Amélie (2001) — Comptine d'un autre été, Yann Tiersen",
       "options": [
@@ -3537,7 +3542,7 @@
       "theme": "movies",
       "level": "medium",
       "type": "audio",
-      "prompt": "De quel film provient cette musique ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "3148811",
       "source": "Pulp Fiction (1994) — Misirlou, Dick Dale",
       "options": [
@@ -3552,7 +3557,7 @@
       "theme": "movies",
       "level": "medium",
       "type": "audio",
-      "prompt": "De quel film provient cette musique ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "1137370842",
       "source": "Interstellar (2014) — Cornfield Chase, Hans Zimmer",
       "options": [
@@ -3567,7 +3572,7 @@
       "theme": "movies",
       "level": "hard",
       "type": "audio",
-      "prompt": "De quel film provient cette musique ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "6524423",
       "source": "Inception (2010) — Time, Hans Zimmer",
       "options": [
@@ -3582,7 +3587,7 @@
       "theme": "movies",
       "level": "hard",
       "type": "audio",
-      "prompt": "De quel film provient cette musique ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "41319291",
       "source": "Chariots of Fire (1981) — Main Theme, Vangelis",
       "options": [
@@ -15733,7 +15738,7 @@
       "theme": "blind_test",
       "level": "easy",
       "type": "audio",
-      "prompt": "Quel artiste interprète ce titre ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "66609426",
       "source": "Daft Punk — Get Lucky",
       "options": [
@@ -15748,7 +15753,7 @@
       "theme": "blind_test",
       "level": "easy",
       "type": "audio",
-      "prompt": "Quel est le titre de ce morceau ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "394338442",
       "source": "Pharrell Williams — Happy",
       "options": [
@@ -15763,7 +15768,7 @@
       "theme": "blind_test",
       "level": "easy",
       "type": "audio",
-      "prompt": "Quel artiste interprète ce titre ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "2525537871",
       "source": "Dua Lipa — Houdini",
       "options": [
@@ -15778,7 +15783,7 @@
       "theme": "blind_test",
       "level": "easy",
       "type": "audio",
-      "prompt": "Quel est le titre de ce morceau ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "908604632",
       "source": "The Weeknd — Save Your Tears",
       "options": [
@@ -15793,7 +15798,7 @@
       "theme": "blind_test",
       "level": "easy",
       "type": "audio",
-      "prompt": "Quel artiste interprète ce titre ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "655095912",
       "source": "Billie Eilish — Bad Guy",
       "options": [
@@ -15808,7 +15813,7 @@
       "theme": "blind_test",
       "level": "easy",
       "type": "audio",
-      "prompt": "Quel est le titre de ce morceau ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "4601933",
       "source": "Lady Gaga — Bad Romance",
       "options": [
@@ -15823,7 +15828,7 @@
       "theme": "blind_test",
       "level": "easy",
       "type": "audio",
-      "prompt": "Quel artiste interprète ce titre ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "8011850",
       "source": "Bruno Mars — Just the Way You Are",
       "options": [
@@ -15838,7 +15843,7 @@
       "theme": "blind_test",
       "level": "easy",
       "type": "audio",
-      "prompt": "Quel est le titre de ce morceau ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "71645431",
       "source": "Katy Perry — Roar",
       "options": [
@@ -15853,7 +15858,7 @@
       "theme": "blind_test",
       "level": "easy",
       "type": "audio",
-      "prompt": "Quel artiste interprète ce titre ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "925106",
       "source": "Rihanna — Umbrella",
       "options": [
@@ -15868,7 +15873,7 @@
       "theme": "blind_test",
       "level": "easy",
       "type": "audio",
-      "prompt": "Quel est le titre de ce morceau ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "609244",
       "source": "Beyoncé — Crazy in Love",
       "options": [
@@ -15883,7 +15888,7 @@
       "theme": "blind_test",
       "level": "easy",
       "type": "audio",
-      "prompt": "Quel artiste interprète ce titre ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "3663852612",
       "source": "Shakira — Hips Don't Lie",
       "options": [
@@ -15898,7 +15903,7 @@
       "theme": "blind_test",
       "level": "easy",
       "type": "audio",
-      "prompt": "Quel est le titre de ce morceau ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "124237488",
       "source": "Justin Timberlake — Can't Stop the Feeling!",
       "options": [
@@ -15913,7 +15918,7 @@
       "theme": "blind_test",
       "level": "easy",
       "type": "audio",
-      "prompt": "Quel artiste interprète ce titre ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "139470659",
       "source": "Ed Sheeran — Shape of You",
       "options": [
@@ -15928,7 +15933,7 @@
       "theme": "blind_test",
       "level": "easy",
       "type": "audio",
-      "prompt": "Quel est le titre de ce morceau ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "8086126",
       "source": "Adele — Rolling in the Deep",
       "options": [
@@ -15943,7 +15948,7 @@
       "theme": "blind_test",
       "level": "easy",
       "type": "audio",
-      "prompt": "Quel artiste interprète ce titre ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "13444256",
       "source": "Coldplay — Viva la Vida",
       "options": [
@@ -15958,7 +15963,7 @@
       "theme": "blind_test",
       "level": "easy",
       "type": "audio",
-      "prompt": "Quel est le titre de ce morceau ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "528330441",
       "source": "Imagine Dragons — Believer",
       "options": [
@@ -15973,7 +15978,7 @@
       "theme": "blind_test",
       "level": "easy",
       "type": "audio",
-      "prompt": "Quel artiste interprète ce titre ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "100052800",
       "source": "Maroon 5 — Sugar",
       "options": [
@@ -15988,7 +15993,7 @@
       "theme": "blind_test",
       "level": "easy",
       "type": "audio",
-      "prompt": "Quel est le titre de ce morceau ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "89077555",
       "source": "Taylor Swift — Shake It Off",
       "options": [
@@ -16003,7 +16008,7 @@
       "theme": "blind_test",
       "level": "easy",
       "type": "audio",
-      "prompt": "Quel artiste interprète ce titre ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "69879250",
       "source": "Stromae — Papaoutai",
       "options": [
@@ -16018,7 +16023,7 @@
       "theme": "blind_test",
       "level": "easy",
       "type": "audio",
-      "prompt": "Quel est le titre de ce morceau ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "546875572",
       "source": "Angèle — Balance ton quoi",
       "options": [
@@ -16033,7 +16038,7 @@
       "theme": "blind_test",
       "level": "medium",
       "type": "audio",
-      "prompt": "Quel artiste interprète ce titre ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "576851222",
       "source": "Aya Nakamura — Djadja",
       "options": [
@@ -16048,7 +16053,7 @@
       "theme": "blind_test",
       "level": "medium",
       "type": "audio",
-      "prompt": "Quel est le titre de ce morceau ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "72717420",
       "source": "GIMS — Bella",
       "options": [
@@ -16063,7 +16068,7 @@
       "theme": "blind_test",
       "level": "medium",
       "type": "audio",
-      "prompt": "Quel artiste interprète ce titre ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "74427067",
       "source": "Indila — Dernière danse",
       "options": [
@@ -16078,7 +16083,7 @@
       "theme": "blind_test",
       "level": "medium",
       "type": "audio",
-      "prompt": "Quel est le titre de ce morceau ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "17199784",
       "source": "ZAZ — Je veux",
       "options": [
@@ -16093,7 +16098,7 @@
       "theme": "blind_test",
       "level": "medium",
       "type": "audio",
-      "prompt": "Quel artiste interprète ce titre ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "447093202",
       "source": "Christine and the Queens — Tilted",
       "options": [
@@ -16108,7 +16113,7 @@
       "theme": "blind_test",
       "level": "medium",
       "type": "audio",
-      "prompt": "Quel est le titre de ce morceau ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "414838122",
       "source": "Orelsan — Basique",
       "options": [
@@ -16123,7 +16128,7 @@
       "theme": "blind_test",
       "level": "medium",
       "type": "audio",
-      "prompt": "Quel artiste interprète ce titre ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "422283402",
       "source": "Bigflo & Oli — Dommage",
       "options": [
@@ -16138,7 +16143,7 @@
       "theme": "blind_test",
       "level": "medium",
       "type": "audio",
-      "prompt": "Quel est le titre de ce morceau ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "121125880",
       "source": "Nekfeu — Reuf",
       "options": [
@@ -16153,7 +16158,7 @@
       "theme": "blind_test",
       "level": "medium",
       "type": "audio",
-      "prompt": "Quel artiste interprète ce titre ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "1101875142",
       "source": "Jul — Je suis Marseille",
       "options": [
@@ -16168,7 +16173,7 @@
       "theme": "blind_test",
       "level": "medium",
       "type": "audio",
-      "prompt": "Quel est le titre de ce morceau ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "652380182",
       "source": "Ninho — Goutte d'eau",
       "options": [
@@ -16183,7 +16188,7 @@
       "theme": "blind_test",
       "level": "medium",
       "type": "audio",
-      "prompt": "Quel artiste interprète ce titre ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "354918041",
       "source": "Damso — Macarena",
       "options": [
@@ -16198,7 +16203,7 @@
       "theme": "blind_test",
       "level": "medium",
       "type": "audio",
-      "prompt": "Quel est le titre de ce morceau ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "417195042",
       "source": "Hamza — Life",
       "options": [
@@ -16213,7 +16218,7 @@
       "theme": "blind_test",
       "level": "medium",
       "type": "audio",
-      "prompt": "Quel artiste interprète ce titre ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "112736674",
       "source": "SCH — A7",
       "options": [
@@ -16228,7 +16233,7 @@
       "theme": "blind_test",
       "level": "medium",
       "type": "audio",
-      "prompt": "Quel est le titre de ce morceau ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "408868832",
       "source": "Niska — Réseaux",
       "options": [
@@ -16243,7 +16248,7 @@
       "theme": "blind_test",
       "level": "medium",
       "type": "audio",
-      "prompt": "Quel artiste interprète ce titre ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "133165774",
       "source": "Booba — DKR",
       "options": [
@@ -16258,7 +16263,7 @@
       "theme": "blind_test",
       "level": "medium",
       "type": "audio",
-      "prompt": "Quel est le titre de ce morceau ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "71678124",
       "source": "Kaaris — Zoo",
       "options": [
@@ -16273,7 +16278,7 @@
       "theme": "blind_test",
       "level": "medium",
       "type": "audio",
-      "prompt": "Quel artiste interprète ce titre ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "581222452",
       "source": "Soprano — Le coach",
       "options": [
@@ -16288,7 +16293,7 @@
       "theme": "blind_test",
       "level": "medium",
       "type": "audio",
-      "prompt": "Quel est le titre de ce morceau ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "76395825",
       "source": "Black M — Mme Pavoshko",
       "options": [
@@ -16303,7 +16308,7 @@
       "theme": "blind_test",
       "level": "medium",
       "type": "audio",
-      "prompt": "Quel artiste interprète ce titre ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "98356864",
       "source": "Kendji Girac — Andalouse",
       "options": [
@@ -16318,7 +16323,7 @@
       "theme": "blind_test",
       "level": "medium",
       "type": "audio",
-      "prompt": "Quel est le titre de ce morceau ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "2402734245",
       "source": "Charlotte Cardin — Confetti",
       "options": [
@@ -16333,7 +16338,7 @@
       "theme": "blind_test",
       "level": "hard",
       "type": "audio",
-      "prompt": "Quel artiste interprète ce titre ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "14113667",
       "source": "Johnny Hallyday — Que je t'aime",
       "options": [
@@ -16348,7 +16353,7 @@
       "theme": "blind_test",
       "level": "hard",
       "type": "audio",
-      "prompt": "Quel est le titre de ce morceau ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "3156614",
       "source": "Édith Piaf — Non, je ne regrette rien",
       "options": [
@@ -16363,7 +16368,7 @@
       "theme": "blind_test",
       "level": "hard",
       "type": "audio",
-      "prompt": "Quel artiste interprète ce titre ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "2296855",
       "source": "Jacques Brel — Ne me quitte pas",
       "options": [
@@ -16378,7 +16383,7 @@
       "theme": "blind_test",
       "level": "hard",
       "type": "audio",
-      "prompt": "Quel est le titre de ce morceau ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "3413187",
       "source": "Charles Aznavour — La Bohème",
       "options": [
@@ -16393,7 +16398,7 @@
       "theme": "blind_test",
       "level": "hard",
       "type": "audio",
-      "prompt": "Quel artiste interprète ce titre ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "119874134",
       "source": "Serge Gainsbourg — Je t'aime... moi non plus",
       "options": [
@@ -16408,7 +16413,7 @@
       "theme": "blind_test",
       "level": "hard",
       "type": "audio",
-      "prompt": "Quel est le titre de ce morceau ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "61397214",
       "source": "France Gall — Ella, elle l'a",
       "options": [
@@ -16423,7 +16428,7 @@
       "theme": "blind_test",
       "level": "hard",
       "type": "audio",
-      "prompt": "Quel artiste interprète ce titre ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "461043312",
       "source": "David Bowie — Heroes",
       "options": [
@@ -16438,7 +16443,7 @@
       "theme": "blind_test",
       "level": "hard",
       "type": "audio",
-      "prompt": "Quel est le titre de ce morceau ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "664450",
       "source": "Fleetwood Mac — Dreams",
       "options": [
@@ -16453,7 +16458,7 @@
       "theme": "blind_test",
       "level": "hard",
       "type": "audio",
-      "prompt": "Quel artiste interprète ce titre ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "487484142",
       "source": "Earth, Wind & Fire — September",
       "options": [
@@ -16468,7 +16473,7 @@
       "theme": "blind_test",
       "level": "hard",
       "type": "audio",
-      "prompt": "Quel est le titre de ce morceau ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "72060062",
       "source": "Chic — Le Freak",
       "options": [
@@ -16483,7 +16488,7 @@
       "theme": "blind_test",
       "level": "hard",
       "type": "audio",
-      "prompt": "Quel artiste interprète ce titre ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "139138743",
       "source": "Bee Gees — Stayin' Alive",
       "options": [
@@ -16498,7 +16503,7 @@
       "theme": "blind_test",
       "level": "hard",
       "type": "audio",
-      "prompt": "Quel est le titre de ce morceau ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "555639",
       "source": "Michael Jackson — Thriller",
       "options": [
@@ -16513,7 +16518,7 @@
       "theme": "blind_test",
       "level": "hard",
       "type": "audio",
-      "prompt": "Quel artiste interprète ce titre ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "2806039702",
       "source": "Prince — Purple Rain",
       "options": [
@@ -16528,7 +16533,7 @@
       "theme": "blind_test",
       "level": "hard",
       "type": "audio",
-      "prompt": "Quel est le titre de ce morceau ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "664507",
       "source": "Madonna — Like a Prayer",
       "options": [
@@ -16543,7 +16548,7 @@
       "theme": "blind_test",
       "level": "hard",
       "type": "audio",
-      "prompt": "Quel artiste interprète ce titre ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "7675403",
       "source": "Whitney Houston — I Will Always Love You",
       "options": [
@@ -16558,7 +16563,7 @@
       "theme": "blind_test",
       "level": "hard",
       "type": "audio",
-      "prompt": "Quel est le titre de ce morceau ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "4762933",
       "source": "Céline Dion — Pour que tu m'aimes encore",
       "options": [
@@ -16573,7 +16578,7 @@
       "theme": "blind_test",
       "level": "hard",
       "type": "audio",
-      "prompt": "Quel artiste interprète ce titre ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "871452",
       "source": "Garou — Seul",
       "options": [
@@ -16588,7 +16593,7 @@
       "theme": "blind_test",
       "level": "hard",
       "type": "audio",
-      "prompt": "Quel est le titre de ce morceau ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "600876",
       "source": "Patrick Bruel — Casser la voix",
       "options": [
@@ -16603,7 +16608,7 @@
       "theme": "blind_test",
       "level": "hard",
       "type": "audio",
-      "prompt": "Quel artiste interprète ce titre ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "582157",
       "source": "Jean-Jacques Goldman — Là-bas",
       "options": [
@@ -16618,7 +16623,7 @@
       "theme": "blind_test",
       "level": "hard",
       "type": "audio",
-      "prompt": "Quel est le titre de ce morceau ?",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
       "visual": "16485670",
       "source": "Charles Trenet — La Mer",
       "options": [
@@ -17448,6 +17453,2316 @@
         "Panama"
       ],
       "answer": 2
+    },
+    {
+      "theme": "geography",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle est la capitale de l’Australie ?",
+      "options": [
+        "Canberra",
+        "Sydney",
+        "Melbourne",
+        "Perth"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "geography",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel océan borde la côte ouest des États-Unis ?",
+      "options": [
+        "Atlantique",
+        "Pacifique",
+        "Indien",
+        "Arctique"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel pays possède la plus grande superficie d’Amérique du Sud ?",
+      "options": [
+        "Pérou",
+        "Argentine",
+        "Brésil",
+        "Colombie"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "geography",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel désert s’étend sur une grande partie de l’Afrique du Nord ?",
+      "options": [
+        "Atacama",
+        "Gobi",
+        "Kalahari",
+        "Sahara"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "geography",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel est le lac le plus profond du monde ?",
+      "options": [
+        "Baïkal",
+        "Supérieur",
+        "Titicaca",
+        "Victoria"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "geography",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle rivière traverse Budapest ?",
+      "options": [
+        "Rhin",
+        "Danube",
+        "Vistule",
+        "Pô"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "science",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel gaz les plantes absorbent-elles pour la photosynthèse ?",
+      "options": [
+        "Azote",
+        "Oxygène",
+        "Dioxyde de carbone",
+        "Hydrogène"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "science",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle planète est surnommée la planète rouge ?",
+      "options": [
+        "Mercure",
+        "Vénus",
+        "Jupiter",
+        "Mars"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "science",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel vaisseau transporte le sang oxygéné du cœur vers le corps ?",
+      "options": [
+        "Artère",
+        "Veine",
+        "Capillaire",
+        "Vaisseau lymphatique"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "science",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel état de la matière a un volume défini mais pas de forme définie ?",
+      "options": [
+        "Solide",
+        "Liquide",
+        "Gaz",
+        "Plasma"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "science",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle est l’unité du système international de la force ?",
+      "options": [
+        "Watt",
+        "Joule",
+        "Newton",
+        "Pascal"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "science",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel scientifique a proposé la théorie de l’évolution par sélection naturelle ?",
+      "options": [
+        "Marie Curie",
+        "Gregor Mendel",
+        "Louis Pasteur",
+        "Charles Darwin"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "history",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle assemblée les députés du tiers état ont-ils formée en juin 1789 ?",
+      "options": [
+        "Assemblée nationale",
+        "Convention",
+        "Sénat",
+        "Assemblée constituante"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "history",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle ville antique a été ensevelie par l’éruption du Vésuve en 79 ?",
+      "options": [
+        "Athènes",
+        "Pompéi",
+        "Carthage",
+        "Sparte"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "history",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel traité a officiellement terminé la Première Guerre mondiale ?",
+      "options": [
+        "Traité de Paris",
+        "Traité de Rome",
+        "Traité de Versailles",
+        "Paix de Westphalie"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "history",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle civilisation a construit Machu Picchu ?",
+      "options": [
+        "Olmèque",
+        "Maya",
+        "Aztèque",
+        "Inca"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "history",
+      "level": "hard",
+      "type": "text",
+      "prompt": "En quelle année le mur de Berlin est-il tombé ?",
+      "options": [
+        "1989",
+        "1991",
+        "1987",
+        "1990"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "history",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Qui était une figure majeure de la Terreur pendant la Révolution française ?",
+      "options": [
+        "Danton",
+        "Robespierre",
+        "Napoléon",
+        "Louis XVI"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "movies",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel studio a produit le film « Le Roi Lion » de 1994 ?",
+      "options": [
+        "DreamWorks",
+        "Pixar",
+        "Walt Disney Pictures",
+        "Studio Ghibli"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "movies",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Dans quelle saga apparaît Dark Vador ?",
+      "options": [
+        "Retour vers le futur",
+        "Star Trek",
+        "Indiana Jones",
+        "Star Wars"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "movies",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui a réalisé « Inception » ?",
+      "options": [
+        "Christopher Nolan",
+        "Steven Spielberg",
+        "James Cameron",
+        "Ridley Scott"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "movies",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel film a reçu l’Oscar du meilleur film en 2020 ?",
+      "options": [
+        "1917",
+        "Parasite",
+        "Joker",
+        "Once Upon a Time in Hollywood"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "movies",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel réalisateur est associé au film « Rashomon » ?",
+      "options": [
+        "Kenji Mizoguchi",
+        "Hayao Miyazaki",
+        "Akira Kurosawa",
+        "Yasujirō Ozu"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "movies",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel acteur incarne le Joker dans « The Dark Knight » ?",
+      "options": [
+        "Jared Leto",
+        "Joaquin Phoenix",
+        "Jack Nicholson",
+        "Heath Ledger"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "music",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Combien de cordes possède une guitare classique ?",
+      "options": [
+        "6",
+        "4",
+        "7",
+        "12"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "music",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel instrument à clavier produit le son avec des marteaux ?",
+      "options": [
+        "Orgue",
+        "Piano",
+        "Synthétiseur",
+        "Clavecin"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "music",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel compositeur a écrit « La Flûte enchantée » ?",
+      "options": [
+        "Bach",
+        "Beethoven",
+        "Mozart",
+        "Vivaldi"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "music",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Dans quel pays le tango est-il né ?",
+      "options": [
+        "Cuba",
+        "Brésil",
+        "Espagne",
+        "Argentine"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "music",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel compositeur a écrit les « Variations Goldberg » ?",
+      "options": [
+        "Jean-Sébastien Bach",
+        "Frédéric Chopin",
+        "Ludwig van Beethoven",
+        "Antonio Vivaldi"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "music",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Comment appelle-t-on une composition pour un seul instrument et un orchestre ?",
+      "options": [
+        "Sonate",
+        "Concerto",
+        "Fugue",
+        "Symphonie"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "sports",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Combien de joueurs une équipe de football aligne-t-elle sur le terrain ?",
+      "options": [
+        "12",
+        "10",
+        "11",
+        "9"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "sports",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Dans quel sport porte-t-on un kimono ?",
+      "options": [
+        "Golf",
+        "Tennis",
+        "Natation",
+        "Judo"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "sports",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Tous les combien d’années ont lieu les Jeux olympiques d’été ?",
+      "options": [
+        "4",
+        "2",
+        "6",
+        "8"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "sports",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Dans quel sport marque-t-on des « touchdowns » ?",
+      "options": [
+        "Rugby",
+        "Football américain",
+        "Basket-ball",
+        "Handball"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "sports",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle est la distance officielle d’un marathon ?",
+      "options": [
+        "45 km",
+        "40 km",
+        "42,195 km",
+        "50 km"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "sports",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Dans quel sport le terme « birdie » désigne-t-il un score ?",
+      "options": [
+        "Baseball",
+        "Tennis",
+        "Basket-ball",
+        "Golf"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "food",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel est l’ingrédient principal du guacamole ?",
+      "options": [
+        "Avocat",
+        "Tomate",
+        "Poivron",
+        "Maïs"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "food",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle boisson chaude est faite à partir de feuilles infusées ?",
+      "options": [
+        "Café",
+        "Thé",
+        "Chocolat",
+        "Jus d’orange"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "food",
+      "level": "medium",
+      "type": "text",
+      "prompt": "De quel pays vient le plat « pad thaï » ?",
+      "options": [
+        "Corée",
+        "Vietnam",
+        "Thaïlande",
+        "Japon"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "food",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel fromage est traditionnellement utilisé dans une carbonara ?",
+      "options": [
+        "Chèvre",
+        "Mozzarella",
+        "Brie",
+        "Pecorino romano"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "food",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel est l’ingrédient principal de la pâte de miso ?",
+      "options": [
+        "Soja fermenté",
+        "Riz cru",
+        "Blé non fermenté",
+        "Maïs"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "food",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle épice donne souvent sa couleur jaune au curry ?",
+      "options": [
+        "Paprika",
+        "Curcuma",
+        "Cannelle",
+        "Cumin"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "animals",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel est le plus grand mammifère terrestre ?",
+      "options": [
+        "Rhinocéros",
+        "Girafe",
+        "Éléphant d’Afrique",
+        "Hippopotame"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "animals",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Combien de pattes possède une araignée ?",
+      "options": [
+        "12",
+        "6",
+        "10",
+        "8"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "animals",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel oiseau est capable de voler en arrière ?",
+      "options": [
+        "Colibri",
+        "Aigle",
+        "Pingouin",
+        "Autruche"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "animals",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel est le régime alimentaire principal du panda géant ?",
+      "options": [
+        "Eucalyptus",
+        "Bambou",
+        "Poissons",
+        "Insectes"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "animals",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel est le seul mammifère capable de voler ?",
+      "options": [
+        "Lémurien",
+        "Écureuil volant",
+        "Chauve-souris",
+        "Pangolin"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "animals",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Combien de chambres compte le cœur d’un crocodile ?",
+      "options": [
+        "5",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "arts",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Qui a peint « La Nuit étoilée » ?",
+      "options": [
+        "Vincent van Gogh",
+        "Claude Monet",
+        "Pablo Picasso",
+        "Salvador Dalí"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "arts",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel instrument possède généralement 88 touches ?",
+      "options": [
+        "Violon",
+        "Piano",
+        "Flûte",
+        "Trompette"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "arts",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui a écrit « Les Misérables » ?",
+      "options": [
+        "Honoré de Balzac",
+        "Émile Zola",
+        "Victor Hugo",
+        "Alexandre Dumas"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "arts",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel mouvement artistique est associé à Salvador Dalí ?",
+      "options": [
+        "Romantisme",
+        "Impressionnisme",
+        "Cubisme",
+        "Surréalisme"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "arts",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Dans quel musée parisien est exposée « La Joconde » ?",
+      "options": [
+        "Louvre",
+        "Orsay",
+        "Pompidou",
+        "Orangerie"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "arts",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel écrivain a créé Sherlock Holmes ?",
+      "options": [
+        "Agatha Christie",
+        "Arthur Conan Doyle",
+        "Edgar Allan Poe",
+        "Maurice Leblanc"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "space",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle planète est la plus proche du Soleil ?",
+      "options": [
+        "Terre",
+        "Vénus",
+        "Mercure",
+        "Mars"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "space",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Comment appelle-t-on l’explosion d’une étoile ?",
+      "options": [
+        "Aurore",
+        "Éclipse",
+        "Nébuleuse",
+        "Supernova"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "space",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Comment appelle-t-on une région où la gravité est si forte que rien ne s’en échappe ?",
+      "options": [
+        "Trou noir",
+        "Nébuleuse",
+        "Comète",
+        "Astéroïde"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "space",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle force maintient les planètes en orbite autour du Soleil ?",
+      "options": [
+        "Magnétisme",
+        "Gravité",
+        "Friction",
+        "Électricité"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "space",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel télescope spatial a été lancé en 2021 ?",
+      "options": [
+        "Kepler",
+        "Hubble",
+        "James Webb",
+        "Spitzer"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "space",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle est la première femme à être allée dans l’espace ?",
+      "options": [
+        "Eileen Collins",
+        "Sally Ride",
+        "Mae Jemison",
+        "Valentina Tereshkova"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "computing",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Que signifie l’acronyme CPU ?",
+      "options": [
+        "Unité centrale de traitement",
+        "Unité de contrôle graphique",
+        "Programme de calcul universel",
+        "Carte de périphérique externe"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "computing",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel langage sert principalement à styliser une page web ?",
+      "options": [
+        "HTML",
+        "CSS",
+        "SQL",
+        "Python"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "computing",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Que permet une adresse IP ?",
+      "options": [
+        "Chiffrer un mot de passe",
+        "Compiler un programme",
+        "Identifier une interface sur un réseau",
+        "Dessiner une page web"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "computing",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel outil permet de suivre les versions d’un code source ?",
+      "options": [
+        "VLC",
+        "Photoshop",
+        "Excel",
+        "Git"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "computing",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle structure de données fonctionne selon le principe LIFO ?",
+      "options": [
+        "Pile",
+        "File",
+        "Arbre",
+        "Graphe"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "computing",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Que signifie le protocole HTTP ?",
+      "options": [
+        "Protocole de transfert de fichiers",
+        "Protocole de transfert d’hypertexte",
+        "Protocole de messagerie",
+        "Protocole de routage"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "mythology",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel dieu grec est associé à la foudre ?",
+      "options": [
+        "Hadès",
+        "Poséidon",
+        "Zeus",
+        "Apollon"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "mythology",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel héros a accompli douze travaux ?",
+      "options": [
+        "Persée",
+        "Achille",
+        "Ulysse",
+        "Hercule"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "mythology",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Dans quelle mythologie trouve-t-on Odin ?",
+      "options": [
+        "Mythologie nordique",
+        "Mythologie grecque",
+        "Mythologie égyptienne",
+        "Mythologie aztèque"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "mythology",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel dieu grec est le messager des dieux ?",
+      "options": [
+        "Arès",
+        "Hermès",
+        "Hadès",
+        "Dionysos"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "mythology",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Comment s’appelle l’arbre-monde de la mythologie nordique ?",
+      "options": [
+        "Avalon",
+        "Olympe",
+        "Yggdrasil",
+        "Asgard"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "mythology",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel dieu grec règne sur les Enfers ?",
+      "options": [
+        "Dionysos",
+        "Arès",
+        "Hermès",
+        "Hadès"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "video_games",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Dans quelle série de jeux trouve-t-on Mario ?",
+      "options": [
+        "Super Mario",
+        "Sonic",
+        "Zelda",
+        "Tetris"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "video_games",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Dans quel jeu construit-on des mondes avec des blocs ?",
+      "options": [
+        "FIFA",
+        "Minecraft",
+        "Pac-Man",
+        "Tetris"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "video_games",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle entreprise a créé la console PlayStation ?",
+      "options": [
+        "Microsoft",
+        "Nintendo",
+        "Sony",
+        "Sega"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "video_games",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Comment appelle-t-on les créatures à capturer dans la série éponyme de Nintendo ?",
+      "options": [
+        "Temtem",
+        "Digimon",
+        "Yo-kai Watch",
+        "Pokémon"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "video_games",
+      "level": "hard",
+      "type": "text",
+      "prompt": "En quelle année le premier « The Legend of Zelda » est-il sorti au Japon ?",
+      "options": [
+        "1986",
+        "1985",
+        "1987",
+        "1990"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "video_games",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle plateforme de distribution de jeux a été développée par Valve ?",
+      "options": [
+        "Origin",
+        "Steam",
+        "Uplay",
+        "Epic Games Store"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "languages",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Comment dit-on « bonjour » en espagnol ?",
+      "options": [
+        "Hallo",
+        "Bonjour",
+        "Hola",
+        "Ciao"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "languages",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle langue utilise couramment l’alphabet cyrillique ?",
+      "options": [
+        "Turc",
+        "Italien",
+        "Portugais",
+        "Russe"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "languages",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel est le pluriel de « child » en anglais ?",
+      "options": [
+        "Children",
+        "Childs",
+        "Childrens",
+        "Child"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "languages",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Dans quelle langue « merci » se dit « danke » ?",
+      "options": [
+        "Néerlandais",
+        "Allemand",
+        "Danois",
+        "Suédois"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "languages",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle langue ancienne utilise des cas comme le nominatif et l’accusatif ?",
+      "options": [
+        "Espagnol",
+        "Français",
+        "Latin",
+        "Anglais"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "languages",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Comment dit-on « bibliothèque » en anglais ?",
+      "options": [
+        "Bookcase",
+        "Bookshop",
+        "Libraries",
+        "Library"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "inventions",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle invention permet de transmettre des images et du son à distance ?",
+      "options": [
+        "Télévision",
+        "Téléphone",
+        "Imprimerie",
+        "Boussole"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "inventions",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Qui est associé à la mise au point d’une lampe électrique pratique ?",
+      "options": [
+        "Isaac Newton",
+        "Thomas Edison",
+        "Galilée",
+        "Louis Pasteur"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "inventions",
+      "level": "medium",
+      "type": "text",
+      "prompt": "En quel siècle Gutenberg a-t-il développé sa presse à imprimer ?",
+      "options": [
+        "XVIIIe siècle",
+        "XIIe siècle",
+        "XVe siècle",
+        "XIXe siècle"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "inventions",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle invention de 1876 est associée à Alexander Graham Bell ?",
+      "options": [
+        "Ordinateur",
+        "Radio",
+        "Télévision",
+        "Téléphone"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "inventions",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel scientifique est associé à la découverte de la pénicilline ?",
+      "options": [
+        "Alexander Fleming",
+        "Louis Pasteur",
+        "Marie Curie",
+        "Albert Einstein"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "inventions",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle machine de Charles Babbage est considérée comme un ancêtre de l’ordinateur ?",
+      "options": [
+        "Machine à vapeur",
+        "Machine analytique",
+        "Métier à tisser",
+        "Télégraphe"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "canada",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle est la plus grande ville du Canada ?",
+      "options": [
+        "Vancouver",
+        "Ottawa",
+        "Toronto",
+        "Montréal"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "canada",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel est le sport national d’hiver du Canada ?",
+      "options": [
+        "Patinage artistique",
+        "Curling",
+        "Ski",
+        "Hockey sur glace"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "canada",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle province canadienne est majoritairement francophone ?",
+      "options": [
+        "Québec",
+        "Ontario",
+        "Alberta",
+        "Colombie-Britannique"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "canada",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel symbole figure au centre du drapeau canadien ?",
+      "options": [
+        "Fleur de lys",
+        "Feuille d’érable",
+        "Castor",
+        "Étoile"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "canada",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel est l’hymne national du Canada ?",
+      "options": [
+        "God Save the King",
+        "La Marseillaise",
+        "Ô Canada",
+        "Le Chant des Canadiens"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "canada",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle ville canadienne a accueilli les Jeux olympiques d’été de 1976 ?",
+      "options": [
+        "Calgary",
+        "Toronto",
+        "Vancouver",
+        "Montréal"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "quebec",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle ville accueille le Carnaval de Québec ?",
+      "options": [
+        "Québec",
+        "Montréal",
+        "Laval",
+        "Sherbrooke"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "quebec",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel fleuve traverse Montréal ?",
+      "options": [
+        "Mississippi",
+        "Saint-Laurent",
+        "Fraser",
+        "Niger"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "quebec",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle fête nationale célèbre-t-on au Québec le 24 juin ?",
+      "options": [
+        "Action de grâce",
+        "Fête du Canada",
+        "Saint-Jean-Baptiste",
+        "Saint-Patrick"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "quebec",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle chaîne de montagnes se trouve au sud du Québec ?",
+      "options": [
+        "Alpes",
+        "Rocheuses",
+        "Andes",
+        "Appalaches"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "quebec",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle est la langue officielle du Québec ?",
+      "options": [
+        "Français",
+        "Anglais",
+        "Espagnol",
+        "Allemand"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "quebec",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel explorateur a fondé la ville de Québec en 1608 ?",
+      "options": [
+        "Jacques Cartier",
+        "Samuel de Champlain",
+        "John Cabot",
+        "Henry Hudson"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "star_academy",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Sur quelle chaîne la première Star Academy française a-t-elle été diffusée ?",
+      "options": [
+        "M6",
+        "France 2",
+        "TF1",
+        "Canal+"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "star_academy",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Dans quel pays la Star Academy française est-elle produite ?",
+      "options": [
+        "Canada",
+        "Belgique",
+        "Suisse",
+        "France"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "star_academy",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui a remporté la première saison de la Star Academy française ?",
+      "options": [
+        "Jenifer",
+        "Nopéra",
+        "Jonatan",
+        "Marek"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "star_academy",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Comment appelle-t-on le lieu où vivent les candidats de la Star Academy ?",
+      "options": [
+        "Le village",
+        "Le château",
+        "L’île",
+        "La tour"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "star_academy",
+      "level": "hard",
+      "type": "text",
+      "prompt": "En quelle année la première Star Academy française a-t-elle commencé ?",
+      "options": [
+        "2003",
+        "1999",
+        "2001",
+        "2005"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "star_academy",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Qui a remporté la saison 4 de la Star Academy française ?",
+      "options": [
+        "Emmanuel Moire",
+        "Jenifer",
+        "Nolwenn Leroy",
+        "Grégory Lemarchal"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "harry_potter",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Dans quelle maison Harry Potter est-il trié ?",
+      "options": [
+        "Gryffondor",
+        "Serpentard",
+        "Poufsouffle",
+        "Serdaigle"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "harry_potter",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Comment s’appelle le hibou de Harry ?",
+      "options": [
+        "Crookshanks",
+        "Hedwige",
+        "Errol",
+        "Pigwidgeon"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "harry_potter",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui dirige Poudlard au début de la série ?",
+      "options": [
+        "Minerva McGonagall",
+        "Severus Rogue",
+        "Albus Dumbledore",
+        "Gilderoy Lockhart"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "harry_potter",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel sort permet de désarmer un adversaire ?",
+      "options": [
+        "Expecto Patronum",
+        "Wingardium Leviosa",
+        "Lumos",
+        "Expelliarmus"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "harry_potter",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel est le nom français de naissance de Voldemort ?",
+      "options": [
+        "Tom Elvis Jedusor",
+        "Tom Marvolo Riddle",
+        "Dragomir Jedusor",
+        "Elvis Marvolo"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "harry_potter",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Dans quel livre Harry découvre-t-il le journal de Jedusor ?",
+      "options": [
+        "L’École des sorciers",
+        "La Chambre des secrets",
+        "Le Prisonnier d’Azkaban",
+        "La Coupe de feu"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "news",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel métier consiste à recueillir et vérifier des informations ?",
+      "options": [
+        "Pharmacien",
+        "Architecte",
+        "Journaliste",
+        "Pilote"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "news",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Que signifie le sigle AFP ?",
+      "options": [
+        "Archive de la presse française",
+        "Association française de presse",
+        "Agence de communication publique",
+        "Agence France-Presse"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "news",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Comment appelle-t-on un reportage audio disponible en ligne ?",
+      "options": [
+        "Podcast",
+        "Éditorial",
+        "Sondage",
+        "Communiqué"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "news",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Comment appelle-t-on une information fausse diffusée volontairement ?",
+      "options": [
+        "Archivage",
+        "Désinformation",
+        "Rédaction",
+        "Syndication"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "news",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle institution française régule l’audiovisuel ?",
+      "options": [
+        "CNIL",
+        "Insee",
+        "Arcom",
+        "Conseil d’État"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "news",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Comment appelle-t-on la vérification d’une information auprès de plusieurs sources ?",
+      "options": [
+        "Diffusion",
+        "Sondage",
+        "Mise en page",
+        "Recoupement"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "spelling",
+      "level": "easy",
+      "type": "spelling",
+      "prompt": "Complète : « ___ est mon frère. »",
+      "options": [
+        "C’est",
+        "S’est"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "easy",
+      "type": "spelling",
+      "prompt": "Complète : « Il a perdu ___ clés. »",
+      "options": [
+        "ces",
+        "ses"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "spelling",
+      "level": "easy",
+      "type": "spelling",
+      "prompt": "Complète : « ___ livres sont intéressants. »",
+      "options": [
+        "Ces",
+        "Ses"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "easy",
+      "type": "spelling",
+      "prompt": "Complète : « Il ___ parti hier. »",
+      "options": [
+        "et",
+        "est"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "spelling",
+      "level": "easy",
+      "type": "spelling",
+      "prompt": "Complète : « Paul et Marie ___ contents. »",
+      "options": [
+        "sont",
+        "son"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "easy",
+      "type": "spelling",
+      "prompt": "Complète : « Je ___ un chien. »",
+      "options": [
+        "est",
+        "ai"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "spelling",
+      "level": "easy",
+      "type": "spelling",
+      "prompt": "Complète : « Tu ___ grand. »",
+      "options": [
+        "es",
+        "est"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "easy",
+      "type": "spelling",
+      "prompt": "Complète : « Nous ___ à Paris. »",
+      "options": [
+        "somme",
+        "sommes"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "spelling",
+      "level": "easy",
+      "type": "spelling",
+      "prompt": "Complète : « Ils ___ leurs devoirs. »",
+      "options": [
+        "font",
+        "fond"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "easy",
+      "type": "spelling",
+      "prompt": "Complète : « Elle ___ à l’école. »",
+      "options": [
+        "vas",
+        "va"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "spelling",
+      "level": "easy",
+      "type": "spelling",
+      "prompt": "Complète : « Nous ___ au cinéma. »",
+      "options": [
+        "allons",
+        "allon"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "easy",
+      "type": "spelling",
+      "prompt": "Complète : « Vous ___ gentils. »",
+      "options": [
+        "etes",
+        "êtes"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "spelling",
+      "level": "easy",
+      "type": "spelling",
+      "prompt": "Complète : « J’___ faim. »",
+      "options": [
+        "ai",
+        "est"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "easy",
+      "type": "spelling",
+      "prompt": "Complète : « Le chat ___ sur le tapis. »",
+      "options": [
+        "dorme",
+        "dort"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "spelling",
+      "level": "easy",
+      "type": "spelling",
+      "prompt": "Complète : « Les oiseaux ___ dans le ciel. »",
+      "options": [
+        "volent",
+        "volen"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "easy",
+      "type": "spelling",
+      "prompt": "Complète : « Je ___ un livre. »",
+      "options": [
+        "lit",
+        "lis"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "spelling",
+      "level": "easy",
+      "type": "spelling",
+      "prompt": "Complète : « Il ___ un livre. »",
+      "options": [
+        "lit",
+        "lis"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "easy",
+      "type": "spelling",
+      "prompt": "Complète : « Nous ___ le dîner. »",
+      "options": [
+        "préparon",
+        "préparons"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "spelling",
+      "level": "easy",
+      "type": "spelling",
+      "prompt": "Complète : « ___ va à la plage. »",
+      "options": [
+        "Il",
+        "Ils"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "easy",
+      "type": "spelling",
+      "prompt": "Complète : « ___ sont mes amis. »",
+      "options": [
+        "Se sont",
+        "Ce sont"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "spelling",
+      "level": "medium",
+      "type": "spelling",
+      "prompt": "Complète : « Il a ___ à son frère. »",
+      "options": [
+        "téléphoné",
+        "téléphoner"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "medium",
+      "type": "spelling",
+      "prompt": "Complète : « Les fleurs que j’ai ___ sont belles. »",
+      "options": [
+        "cueilli",
+        "cueillies"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "spelling",
+      "level": "medium",
+      "type": "spelling",
+      "prompt": "Complète : « Elle s’est ___ les mains. »",
+      "options": [
+        "lavé",
+        "lavée"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "medium",
+      "type": "spelling",
+      "prompt": "Complète : « Elles se sont ___ dans la rue. »",
+      "options": [
+        "rencontré",
+        "rencontrées"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "spelling",
+      "level": "medium",
+      "type": "spelling",
+      "prompt": "Complète : « Il pleut, ___ je reste ici. »",
+      "options": [
+        "donc",
+        "dont"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "medium",
+      "type": "spelling",
+      "prompt": "Complète : « Le livre ___ je parle est intéressant. »",
+      "options": [
+        "donc",
+        "dont"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "spelling",
+      "level": "medium",
+      "type": "spelling",
+      "prompt": "Complète : « ___ tu viens ? »",
+      "options": [
+        "Pourquoi",
+        "Parce que"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "medium",
+      "type": "spelling",
+      "prompt": "Complète : « Je viendrai ___ il fera beau. »",
+      "options": [
+        "s’y",
+        "si"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "spelling",
+      "level": "medium",
+      "type": "spelling",
+      "prompt": "Complète : « ___ sont les clés ? »",
+      "options": [
+        "Où",
+        "Ou"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "medium",
+      "type": "spelling",
+      "prompt": "Complète : « Je veux du thé ___ du café. »",
+      "options": [
+        "où",
+        "ou"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "spelling",
+      "level": "medium",
+      "type": "spelling",
+      "prompt": "Complète : « ___ la pluie, ils sortent. »",
+      "options": [
+        "Malgré",
+        "Malgrés"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "medium",
+      "type": "spelling",
+      "prompt": "Complète : « ___, il nous rend visite. »",
+      "options": [
+        "Par foie",
+        "Parfois"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "spelling",
+      "level": "medium",
+      "type": "spelling",
+      "prompt": "Complète : « Il a beaucoup ___. »",
+      "options": [
+        "travaillé",
+        "travailler"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "medium",
+      "type": "spelling",
+      "prompt": "Complète : « Les enfants ___ leurs devoirs. »",
+      "options": [
+        "finissont",
+        "finissent"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "spelling",
+      "level": "medium",
+      "type": "spelling",
+      "prompt": "Complète : « Nous ___ nos affaires. »",
+      "options": [
+        "rangeons",
+        "rangeon"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "medium",
+      "type": "spelling",
+      "prompt": "Complète : « Tu ___ ta chambre. »",
+      "options": [
+        "range",
+        "ranges"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "spelling",
+      "level": "medium",
+      "type": "spelling",
+      "prompt": "Complète : « Il ___ ses devoirs. »",
+      "options": [
+        "finit",
+        "fini"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "medium",
+      "type": "spelling",
+      "prompt": "Complète : « Elles ___ leurs valises. »",
+      "options": [
+        "prennet",
+        "prennent"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "spelling",
+      "level": "medium",
+      "type": "spelling",
+      "prompt": "Complète : « Je ___ à apprendre. »",
+      "options": [
+        "continue",
+        "continus"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "hard",
+      "type": "spelling",
+      "prompt": "Complète : « Les efforts qu’il a ___ ont payé. »",
+      "options": [
+        "fourni",
+        "fournis"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "spelling",
+      "level": "hard",
+      "type": "spelling",
+      "prompt": "Complète : « Elle s’est ___ les cheveux. »",
+      "options": [
+        "coupé",
+        "coupée"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "hard",
+      "type": "spelling",
+      "prompt": "Complète : « Ils se sont ___ dessus. »",
+      "options": [
+        "mise",
+        "mis"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "spelling",
+      "level": "hard",
+      "type": "spelling",
+      "prompt": "Complète : « Les lettres que nous avons ___ sont parties. »",
+      "options": [
+        "envoyées",
+        "envoyé"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "hard",
+      "type": "spelling",
+      "prompt": "Complète : « Il a ___ que tu viendrais. »",
+      "options": [
+        "dis",
+        "dit"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "spelling",
+      "level": "hard",
+      "type": "spelling",
+      "prompt": "Complète : « ___ que je sache, il est parti. »",
+      "options": [
+        "Autant",
+        "Au tant"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "hard",
+      "type": "spelling",
+      "prompt": "Complète : « Il est arrivé ___ terme. »",
+      "options": [
+        "a",
+        "à"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "spelling",
+      "level": "hard",
+      "type": "spelling",
+      "prompt": "Complète : « Il a ___ ans. »",
+      "options": [
+        "vingt",
+        "vingts"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "hard",
+      "type": "spelling",
+      "prompt": "Complète : « Les quatre-___ ! »",
+      "options": [
+        "vingt",
+        "vingts"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "spelling",
+      "level": "hard",
+      "type": "spelling",
+      "prompt": "Complète : « Il est ___ grand que moi. »",
+      "options": [
+        "moins",
+        "moin"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "hard",
+      "type": "spelling",
+      "prompt": "Complète : « ___ le froid, ils sortent. »",
+      "options": [
+        "Malgrés",
+        "Malgré"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "spelling",
+      "level": "hard",
+      "type": "spelling",
+      "prompt": "Complète : « Il faut ___ ses erreurs. »",
+      "options": [
+        "reconnaître",
+        "reconnaissons"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "hard",
+      "type": "spelling",
+      "prompt": "Complète : « Elle a ___ de le faire. »",
+      "options": [
+        "eus",
+        "eu"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "spelling",
+      "level": "hard",
+      "type": "spelling",
+      "prompt": "Complète : « Ils ont ___ partir. »",
+      "options": [
+        "dû",
+        "du"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "hard",
+      "type": "spelling",
+      "prompt": "Complète : « C’est ___ qui a raison. »",
+      "options": [
+        "luy",
+        "lui"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "spelling",
+      "level": "hard",
+      "type": "spelling",
+      "prompt": "Complète : « Je suis ___ de vous rencontrer. »",
+      "options": [
+        "heureux",
+        "hereux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "hard",
+      "type": "spelling",
+      "prompt": "Complète : « Ils sont ___ contents. »",
+      "options": [
+        "vrement",
+        "vraiment"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "spelling",
+      "level": "hard",
+      "type": "spelling",
+      "prompt": "Complète : « Elle parle ___ français. »",
+      "options": [
+        "couramment",
+        "courament"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "hard",
+      "type": "spelling",
+      "prompt": "Complète : « Il a une attitude sans aucun reproche : ___ . »",
+      "options": [
+        "irresponsable",
+        "irréprochable"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "spelling",
+      "level": "hard",
+      "type": "spelling",
+      "prompt": "Complète : « C’est une situation dont on ne peut pas sortir : ___ . »",
+      "options": [
+        "inextricable",
+        "inexplicable"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "blind_test",
+      "level": "easy",
+      "type": "audio",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
+      "visual": "3135553",
+      "source": "Daft Punk — One More Time",
+      "options": [
+        "Justice",
+        "Daft Punk",
+        "Air",
+        "The Chemical Brothers"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "blind_test",
+      "level": "easy",
+      "type": "audio",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
+      "visual": "4603408",
+      "source": "Michael Jackson — Billie Jean",
+      "options": [
+        "Prince",
+        "Stevie Wonder",
+        "Michael Jackson",
+        "Lionel Richie"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "blind_test",
+      "level": "medium",
+      "type": "audio",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
+      "visual": "13791930",
+      "source": "Nirvana — Smells Like Teen Spirit",
+      "options": [
+        "Pearl Jam",
+        "Soundgarden",
+        "Nirvana",
+        "Alice in Chains"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "blind_test",
+      "level": "medium",
+      "type": "audio",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
+      "visual": "1109731",
+      "source": "Eminem — Lose Yourself",
+      "options": [
+        "Dr. Dre",
+        "50 Cent",
+        "Eminem",
+        "Jay-Z"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "blind_test",
+      "level": "hard",
+      "type": "audio",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
+      "visual": "2542703",
+      "source": "Bob Marley & The Wailers — Could You Be Loved",
+      "options": [
+        "Jimmy Cliff",
+        "Bob Marley & The Wailers",
+        "Toots and the Maytals",
+        "Peter Tosh"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "blind_test",
+      "level": "hard",
+      "type": "audio",
+      "prompt": "Tape le titre ou l’artiste de ce morceau ?",
+      "visual": "6524423",
+      "source": "Inception (2010) — Time, Hans Zimmer",
+      "options": [
+        "Interstellar",
+        "The Dark Knight",
+        "Inception",
+        "Blade Runner 2049"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "spelling",
+      "level": "medium",
+      "type": "spelling",
+      "prompt": "Complète : « Vous ___ de la chance. »",
+      "options": [
+        "avait",
+        "avez"
+      ],
+      "answer": 1
     }
   ]
 }
