@@ -6,6 +6,10 @@ import { useRoomState } from "./useEvents.js";
 import QuestionVisual from "./question/index.jsx";
 import { unlockAudioElement } from "./question/AudioVisual.jsx";
 import TimerBar from "./TimerBar.jsx";
+import Header from "./Header.jsx";
+import Podium from "./Podium.jsx";
+import Standings from "./Standings.jsx";
+import Waveform from "./question/Waveform.jsx";
 
 async function api(path, data) {
   const r = await fetch(path, {
@@ -18,22 +22,12 @@ async function api(path, data) {
   return d;
 }
 
-function playerInitials(name, players) {
-  const chars = Array.from(name.trim());
-  const first = chars[0]?.toLocaleUpperCase() ?? "?";
-  const collision = players.some((p) => p.name !== name && (Array.from(p.name.trim())[0]?.toLocaleUpperCase() ?? "") === first);
-  return collision ? chars.slice(0, 2).join("").toLocaleUpperCase() : first;
-}
-
-function playerColor(name) {
-  let hash = 0;
-  for (const char of name) hash = (hash * 31 + char.codePointAt(0)) >>> 0;
-  return `hsl(${hash % 360} 65% 38%)`;
-}
-
 function answerLabel(question) {
   return question.answerText ?? question.options?.[question.answer] ?? "";
 }
+
+const LEVELS = { easy: "Facile", medium: "Moyen", hard: "Difficile" };
+const LETTERS = ["A", "B", "C", "D"];
 
 export default function TvScreen() {
   const params = useSearchParams();
@@ -73,7 +67,7 @@ export default function TvScreen() {
   if (!state) {
     return (
       <main className="tv">
-        <h1>Kuizz</h1>
+        <Header />
         <p className={roomError ? "notice" : "tagline"} role={roomError ? "alert" : undefined}>
           {roomError || `Chargement de la salle ${code}…`}
         </p>
@@ -119,41 +113,64 @@ export default function TvScreen() {
     </details>
   ) : null;
 
+  const q = state.question;
+  const inQuestion = (state.phase === "question" || state.phase === "reveal" || state.phase === "paused") && Boolean(q);
+  const revealed = inQuestion && q.answer !== undefined;
+  const respondentsOf = (test) => Object.entries(state.results ?? {}).filter(([, r]) => test(r)).map(([name]) => name);
+
   return (
-    <main className="tv">
+    <main className="tv stack">
       <audio ref={tvAudio} preload="auto" />
+      <Header>
+        {state.phase === "lobby" && (
+          <>
+            <span className="pill">{state.numQuestions} questions</span>
+            <span className="pill">Niveau : {LEVELS[state.level] ?? "Tous"}</span>
+          </>
+        )}
+        {inQuestion && (
+          <>
+            <span className="pill">Question {state.qIndex + 1} / {state.numQuestions}</span>
+            <span className="pill">
+              {themeIcon(q.theme)} {themeName(q.theme)}
+              {q.owner ? ` · choix de ${q.owner}` : ""}
+            </span>
+            {revealed && <span className="pill lime">Réponse</span>}
+          </>
+        )}
+      </Header>
       {!connected && <p className="notice" role="status">Reconnexion au direct…</p>}
       {roomError && state && <p className="notice" role="status">{roomError}</p>}
       <div className="notice" role="status" aria-live="polite">{notice}</div>
 
       {state.phase === "lobby" && (
-        <div className="question-wrap">
-          <h1>{state.mode === "duel" ? "⚔️ Duel Kuizz" : "🎉 Soirée Kuizz"}</h1>
+        <div className="stack center">
+          <h2 className="title-l">{state.mode === "duel" ? "⚔️ Préparez votre duel" : "Chacun choisit son thème"}</h2>
           {state.mode === "party" ? (
-            <p>Rejoins sur ton téléphone via <b>{origin}/play</b> avec le code</p>
+            <p className="lead">Rejoins sur ton téléphone via <b>{origin}/play?code={state.code}</b></p>
           ) : (
-            <p>Les deux joueurs préparent leur duel sur leur téléphone.</p>
+            <p className="lead">Les deux joueurs préparent leur duel sur leur téléphone.</p>
           )}
-          <div className="code-big">{state.code}</div>
-          <div className="chips" style={{ justifyContent: "center" }}>
+          <p className="lead">Code de la partie : <span className="code-big inline">{state.code}</span></p>
+          <ul className="player-cards">
             {state.players.map((p) => (
-              <span key={p.name} className={`chip ${p.theme ? "picked" : ""}`}>
-                {p.name} {p.theme && p.theme !== "random" ? `· ${themeIcon(p.theme)} ${themeName(p.theme)}` : p.theme === "random" ? "· 🎲" : "· …"}
-              </span>
+              <li key={p.name} className="card">
+                <span className="player-icon" aria-hidden="true">{p.theme === "random" ? "🎲" : p.theme ? themeIcon(p.theme) : "…"}</span>
+                <span className="player-name">{p.name}</span>
+                <b>{p.theme === "random" ? "Aléatoire" : p.theme ? themeName(p.theme) : "Choisit…"}</b>
+              </li>
             ))}
-          </div>
-          {state.mode === "party" && <p className="tagline">{ready}/{state.players.length} thèmes choisis</p>}
+          </ul>
+          {state.mode === "party" && <p>{ready}/{state.players.length} thèmes choisis</p>}
           {hostPlayerControls}
-          {canControl && state.phase === "lobby" && (
-            <div className="row" style={{ justifyContent: "center" }}>
-              <button onClick={startParty} disabled={Boolean(busy)} style={{ fontSize: "1.3rem", padding: "16px 28px" }}>
-                ▶ Lancer ({state.numQuestions} questions)
-              </button>
+          {canControl && (
+            <div className="row end">
               <button className="ghost" onClick={cancelParty} disabled={Boolean(busy)}>Annuler la soirée</button>
+              <button onClick={startParty} disabled={Boolean(busy)}>Lancer la partie ▶</button>
             </div>
           )}
           {!canControl && (
-            <p className="tagline">
+            <p>
               {authLoading
                 ? "Vérification du compte hôte…"
                 : me
@@ -164,84 +181,70 @@ export default function TvScreen() {
         </div>
       )}
 
-      {(state.phase === "question" || state.phase === "reveal" || state.phase === "paused") && state.question && (
-        <div className="question-wrap">
-          <div className="owner-tag">
-            Question {state.qIndex + 1}/{state.numQuestions}
-            {state.question.owner
-              ? ` · choix de ${state.question.owner} (${themeName(state.question.theme)})`
-              : ` · ${themeName(state.question.theme)}`}
-          </div>
+      {inQuestion && (
+        <div className="question-wrap stack">
           <QuestionVisual
-            type={state.question.type}
-            visual={state.question.visual}
+            type={q.type}
+            visual={q.visual}
             autoplay
             externalAudioRef={tvAudio}
             stop={state.phase === "reveal" || state.paused}
             paused={state.paused}
           />
-          <div className="prompt">{state.question.prompt}</div>
-          <TimerBar
-            deadline={state.question.deadline}
-            total={state.question.total}
-            paused={state.paused}
-            remaining={state.question.remaining}
-          />
-          {hostPlayerControls}
-          {state.question.freeText ? (
-            <div className="free-text-tv">
-              {state.question.answer !== undefined ? (
-                <>
-                  <div className="correct-answer">
-                    <span>Titre ou artiste attendu</span>
-                    <strong>{answerLabel(state.question)}</strong>
-                  </div>
-                  <div className="text-responses">
-                    {Object.entries(state.results ?? {})
-                      .filter(([, result]) => result.answered)
-                      .sort(([a], [b]) => a.localeCompare(b, "fr", { sensitivity: "base" }))
-                      .map(([name, result]) => (
-                        <div key={name} className={`text-response ${result.correct ? "correct" : "wrong"}`}>
-                          <span>{name}</span>
-                          <span>{String(result.answer)} {result.correct ? "✅" : "❌"}</span>
-                        </div>
+          <div className="prompt">{q.prompt}</div>
+          {revealed && <p className="answer-intro">La réponse est...</p>}
+          {!revealed && q.type === "audio" && (
+            <section className="card">
+              <Waveform playing={!state.paused} />
+            </section>
+          )}
+          {!revealed && (
+            <TimerBar deadline={q.deadline} total={q.total} paused={state.paused} remaining={q.remaining} />
+          )}
+          {q.freeText ? (
+            revealed ? (
+              <>
+                <section className="card center">
+                  <span className="small">Titre ou artiste attendu</span>
+                  <strong className="title-l">{answerLabel(q)}</strong>
+                </section>
+                <div className="columns">
+                  <section className="found">
+                    <h3>✓ Trouvé</h3>
+                    <div className="respondents">
+                      {respondentsOf((r) => r.correct).map((name) => (
+                        <span key={name} className="pill answer-pill">{name} <span className="gain">+{state.results[name].gained}</span></span>
                       ))}
-                  </div>
-                </>
-              ) : (
-                <p className="tagline">Sur ton téléphone, tape le titre ou l’artiste. Les petites fautes de frappe sont tolérées.</p>
-              )}
-            </div>
+                    </div>
+                  </section>
+                  <section className="card">
+                    <h3>✗ Pas trouvé</h3>
+                    <div className="respondents">
+                      {respondentsOf((r) => !r.correct).map((name) => (
+                        <span key={name} className="pill">{name}</span>
+                      ))}
+                    </div>
+                  </section>
+                </div>
+              </>
+            ) : (
+              <p className="lead center">Tape le titre ou l’artiste sur ton téléphone. Les petites fautes de frappe sont tolérées.</p>
+            )
           ) : (
             <div className="opts">
-              {state.question.options.map((opt, i) => {
+              {q.options.map((opt, i) => {
                 let cls = `opt opt-${i % 4}`;
-                if (state.question.answer !== undefined) {
-                  if (i === state.question.answer) cls += " correct";
-                  else cls += " dim";
-                }
-                const respondents = state.question.answer !== undefined && state.results
-                  ? Object.entries(state.results).filter(([, r]) => r.answered && r.answer === i).map(([name]) => name)
-                  : [];
+                if (revealed) cls += i === q.answer ? " correct" : " dim";
+                const respondents = revealed ? respondentsOf((r) => r.answered && r.answer === i) : [];
                 return (
                   <div key={i} className={cls}>
-                    <span>{opt}</span>
+                    <span><span className="opt-letter" aria-hidden="true">{LETTERS[i]}</span>{opt}</span>
                     {respondents.length > 0 && (
-                      <span className="answer-players" role="group" aria-label={`Joueurs ayant choisi ${opt}`}>
+                      <span className="respondents" role="group" aria-label={`Joueurs ayant choisi ${opt}`}>
                         {respondents.map((name) => (
-                          <span key={name} className="answer-player-identity">
-                            <span
-                              className="answer-player"
-                              style={{ backgroundColor: playerColor(name) }}
-                              title={name}
-                              role="img"
-                              aria-label={name}
-                            >
-                              {playerInitials(name, state.players)}
-                            </span>
-                            {state.mode === "party" && (
-                              <span className="answer-player-name" aria-hidden="true">{name}</span>
-                            )}
+                          <span key={name} className={`pill ${i === q.answer ? "answer-pill" : ""}`}>
+                            {name}
+                            {i === q.answer && <span className="gain"> +{state.results[name].gained}</span>}
                           </span>
                         ))}
                       </span>
@@ -251,73 +254,58 @@ export default function TvScreen() {
               })}
             </div>
           )}
-          {state.question.answer !== undefined && state.question.source && (
-            <p className="notice">{state.question.type === "audio" ? "🎵" : "📷"} {state.question.source}</p>
+          {revealed && q.source && (
+            <p className="notice">{q.type === "audio" ? "🎵" : "📷"} {q.source}</p>
           )}
           {state.paused && <div className="paused-banner">⏸ Pause</div>}
-          <p className="tagline">{state.question.answered.length}/{state.players.length} ont répondu</p>
-          {canControl && (
-            <div className="row" style={{ justifyContent: "center", marginTop: 12 }}>
-              {state.paused ? (
-                <button onClick={() => run("resume", () => api("/api/party/resume", { code: state.code }))} disabled={Boolean(busy)} style={{ fontSize: "1.3rem", padding: "16px 28px" }}>
-                  ▶ Reprendre
-                </button>
-              ) : (
-                <button className="ghost" onClick={() => run("pause", () => api("/api/party/pause", { code: state.code }))} disabled={Boolean(busy)} style={{ fontSize: "1.1rem", padding: "12px 22px" }}>
-                  ⏸ Pause
-                </button>
-              )}
-              {state.phase === "reveal" && (
-                <button onClick={() => run("next", () => api("/api/party/next", { code: state.code }))} disabled={Boolean(busy)} style={{ fontSize: "1.3rem", padding: "16px 28px" }}>
-                  Suivant ▶
-                </button>
-              )}
-            </div>
-          )}
+          {hostPlayerControls}
+          <div className="row">
+            <p>Partie : <b>{state.code}</b> · {q.answered.length}/{state.players.length} ont répondu</p>
+            <span className="flex-spacer" />
+            {canControl && (
+              <>
+                {state.paused ? (
+                  <button onClick={() => run("resume", () => api("/api/party/resume", { code: state.code }))} disabled={Boolean(busy)}>
+                    ▶ Reprendre
+                  </button>
+                ) : (
+                  <button className="ghost" onClick={() => run("pause", () => api("/api/party/pause", { code: state.code }))} disabled={Boolean(busy)}>
+                    ⏸ Pause
+                  </button>
+                )}
+                {state.phase === "reveal" && (
+                  <button onClick={() => run("next", () => api("/api/party/next", { code: state.code }))} disabled={Boolean(busy)}>
+                    Suivant ▶
+                  </button>
+                )}
+              </>
+            )}
+          </div>
         </div>
       )}
 
       {state.phase === "reveal" && state.results && (
-        <div className="scoreboard">
-          {(state.ranking ?? state.players).map((p, index) => {
-            const r = state.results[p.name];
-            return (
-              <div key={p.name} className="score-row">
-                <span>{p.rank ?? index + 1}. {p.name}</span>
-                <span>
-                  {r && r.correct ? <span className="gain">+{r.gained} ✅</span> : r && r.answered ? <span className="miss">✗</span> : <span className="miss">pas de réponse</span>}
-                  {" · "}<b>{p.score}</b>
-                </span>
-              </div>
-            );
-          })}
-        </div>
+        <Standings players={state.ranking ?? state.players} results={state.results} horizontal />
       )}
 
       {state.phase === "ended" && state.final && (
-        <div className="podium">
-          <h1>{state.mode === "duel" ? "⚔️ Fin du duel" : "🏁 Fin de partie"}</h1>
-          <div className="winner">
+        <div className="stack center">
+          <h2 className="title-xl">{state.mode === "duel" ? "⚔️ Fin du duel" : "🏁 Fin de partie"}</h2>
+          <p className="title-l">
             {state.final.draw ? `🤝 Égalité : ${state.final.winners.join(" et ")}` : `🏆 ${state.final.winner ?? "Partie terminée"}`}
-          </div>
-          {state.final.eloPending && <p className="tagline">Mise à jour du classement Elo…</p>}
+          </p>
+          <Podium entries={state.final.ranking.map((r) => ({ name: r.name, rank: r.rank, value: `${r.score} PTS` }))} />
+          {state.final.eloPending && <p>Mise à jour du classement Elo…</p>}
           {state.final.eloError && <p className="notice">❌ Le classement Elo n'a pas pu être enregistré.</p>}
           {state.final.elo && (
-            <div className="chips" style={{ justifyContent: "center" }}>
+            <div className="chips center-chips">
               {Object.entries(state.final.elo).map(([name, e]) => (
-                <span key={name} className="chip">{name}: {e.elo} ({e.delta >= 0 ? `+${e.delta}` : e.delta})</span>
+                <span key={name} className="pill">{name}: {e.elo} ({e.delta >= 0 ? `+${e.delta}` : e.delta})</span>
               ))}
             </div>
           )}
-          <div className="scoreboard">
-            {state.final.ranking.map((r, i) => (
-              <div key={r.name} className="score-row">
-                <span>{r.rank ?? i + 1}. {r.name}</span>
-                <b>{r.score}</b>
-              </div>
-            ))}
-          </div>
-          <p><a className="button ghost" href="/">Retour à l'accueil</a></p>
+          <Standings players={state.final.ranking} />
+          <a className="button ghost self-center" href="/">Retour à l'accueil</a>
         </div>
       )}
     </main>

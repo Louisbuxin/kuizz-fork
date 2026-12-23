@@ -6,8 +6,12 @@ import { useRoomState } from "./useEvents.js";
 import QuestionVisual from "./question/index.jsx";
 import TimerBar from "./TimerBar.jsx";
 import AuthCard from "./AuthCard.jsx";
+import Header from "./Header.jsx";
+import Podium from "./Podium.jsx";
+import Standings from "./Standings.jsx";
 
 const LEVELS = { easy: "Facile", medium: "Moyen", hard: "Difficile" };
+const LETTERS = ["A", "B", "C", "D"];
 
 async function api(path, data) {
   const r = await fetch(path, {
@@ -30,6 +34,7 @@ export default function PlayerPad() {
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState("");
   const [textAnswer, setTextAnswer] = useState("");
+  const [choice, setChoice] = useState(null);
   const { state, error: roomError, connected } = useRoomState(code);
   const me = state?.players.find((p) => p.name === user);
   const joined = Boolean(me);
@@ -67,6 +72,7 @@ export default function PlayerPad() {
 
   useEffect(() => {
     setTextAnswer("");
+    setChoice(null);
   }, [state?.qIndex, state?.question?.visual]);
 
   useEffect(() => {
@@ -85,12 +91,11 @@ export default function PlayerPad() {
 
   if (!user) {
     return (
-      <main>
-        <div style={{ maxWidth: 420, margin: "8vh auto" }}>
-          <h1 style={{ fontSize: "1.6rem" }}>🎮 Rejoindre {code}</h1>
-          <p className="tagline">Connecte-toi avec ton compte pour jouer dans cette salle.</p>
-          <AuthCard onAuth={(p) => setUser(p.name)} />
-        </div>
+      <main className="auth-page">
+        <Header />
+        <h2 className="title-l center">Rejoindre {code}</h2>
+        <p className="lead">Connecte-toi avec ton compte pour jouer dans cette salle.</p>
+        <AuthCard onAuth={(p) => setUser(p.name)} />
       </main>
     );
   }
@@ -133,6 +138,7 @@ export default function PlayerPad() {
 
   const submitAnswer = (answer) => run(`answer-${answer}`, async () => {
     await api("/api/answer", { code, answer });
+    setChoice(answer);
   });
 
   const startDuel = () => {
@@ -175,29 +181,33 @@ export default function PlayerPad() {
     </details>
   ) : null;
 
+  const inQuestion = (state.phase === "question" || state.phase === "reveal" || state.phase === "paused") && Boolean(q);
+  // Stays true when the host pauses during a reveal.
+  const revealed = q?.answer !== undefined;
+  const locked = spectating || state.phase !== "question" || myAnswered || Boolean(busy);
+
   return (
-    <main>
-      <h1 style={{ fontSize: "1.6rem" }}>🎮 {state.code} · {user}</h1>
+    <main className="phone stack">
+      <Header>
+        {inQuestion && <span className="pill">{state.qIndex + 1} / {state.numQuestions}</span>}
+      </Header>
+      <p className="who"><b>{state.code}</b> · {user}</p>
       {!connected && <p className="notice" role="status">Reconnexion au direct… les actions peuvent être refusées hors ligne.</p>}
       {roomError && state && <p className="notice" role="status">{roomError}</p>}
       <div className="notice" role="status" aria-live="polite">{notice}</div>
 
       {state.phase === "lobby" && (
-        <div className="card">
-          <h2>
+        <div className="stack">
+          <h2 className="title-l center">
             {state.mode === "duel"
               ? `⚔️ Duel${state.players.find((p) => p.name !== user) ? ` contre ${state.players.find((p) => p.name !== user).name}` : ""}`
-              : spectating ? "Entrée dans le lobby…" : `Choisis ton thème ${me?.theme ? "" : "(ou aléatoire)"}`}
+              : spectating ? "Entrée dans le lobby…" : "Choisis ton thème"}
           </h2>
-          {(state.mode === "duel" || state.mode === "party") && (
-            <p className="tagline">
-              {state.numQuestions} questions · Niveau : {LEVELS[state.level] ?? "Tous"}
-            </p>
-          )}
-          {spectating && <p className="tagline">Si la salle ne te rejoint pas automatiquement, vérifie le code ou réessaie.</p>}
+          <p className="center">{state.numQuestions} questions · Niveau : {LEVELS[state.level] ?? "Tous"}</p>
+          {spectating && <p className="center">Si la salle ne te rejoint pas automatiquement, vérifie le code ou réessaie.</p>}
           {!spectating && (
             <div className="theme-grid">
-              {themes.map((t) => (
+              {[...themes, { id: "random", icon: "🎲", name: "Aléatoire" }].map((t) => (
                 <button
                   key={t.id}
                   className={`theme-btn ${picked === t.id ? "picked" : ""}`}
@@ -205,131 +215,142 @@ export default function PlayerPad() {
                   disabled={Boolean(busy)}
                   aria-pressed={picked === t.id}
                 >
-                  <span className="icon">{t.icon}</span>
-                  {t.name}
+                  <span className="icon" aria-hidden="true">{t.icon}</span>
+                  <span>{picked === t.id ? "✓ " : ""}{t.name}</span>
                 </button>
               ))}
-              <button
-                className={`theme-btn ${picked === "random" ? "picked" : ""}`}
-                onClick={() => pickTheme("random")}
-                disabled={Boolean(busy)}
-                aria-pressed={picked === "random"}
-              >
-                <span className="icon">🎲</span>
-                Aléatoire
-              </button>
             </div>
           )}
           {state.mode === "duel" && !spectating ? (
-            <div className="row" style={{ marginTop: 12 }}>
+            <>
+              <p className="center">Vous répondez à chaque question ; les thèmes alternent à chaque tour.</p>
               <button onClick={startDuel} disabled={Boolean(busy)}>⚔️ Lancer le duel</button>
               <button className="ghost" onClick={leaveLobby} disabled={Boolean(busy)}>Annuler le duel</button>
-              <p className="tagline">Vous répondez à chaque question ; les thèmes alternent à chaque tour.</p>
-            </div>
+            </>
           ) : state.mode === "party" && !spectating ? (
-            <div className="row">
-              <p className="tagline">En attente du lancement par l'hôte…</p>
-              <button className="ghost" onClick={leaveLobby} disabled={Boolean(busy)}>Quitter le lobby</button>
-            </div>
+            <>
+              <p className="center">En attente de l'hôte…</p>
+              <button className="ghost" onClick={leaveLobby} disabled={Boolean(busy)}>Quitter la partie</button>
+            </>
           ) : null}
           {hostPlayerControls}
         </div>
       )}
 
-      {(state.phase === "question" || state.phase === "reveal" || state.phase === "paused") && q && (
-        <div className="card question-wrap">
-          <div className="owner-tag">
-            {q.owner ? `Question de ${q.owner}` : themeName(q.theme)} · {themeName(q.theme)} · {state.qIndex + 1}/{state.numQuestions}
-          </div>
-          {state.mode === "party" ? (
-            <p className="notice">📺 La question s'affiche sur la TV</p>
-          ) : (
-            <>
-              <QuestionVisual
-                type={q.type}
-                visual={q.visual}
-                autoplay={state.mode === "duel"}
-                stop={state.phase === "reveal" || state.paused}
-                paused={state.paused}
-              />
-              <div className="prompt">{q.prompt}</div>
-            </>
-          )}
-          <TimerBar deadline={q.deadline} total={q.total} paused={state.paused} remaining={q.remaining} />
-          {hostPlayerControls}
+      {inQuestion && (
+        <div className="question-wrap stack">
+          {!revealed && <TimerBar deadline={q.deadline} total={q.total} paused={state.paused} remaining={q.remaining} />}
           {state.paused && <p className="notice">⏸ Pause par l'hôte…</p>}
           {spectating && <p className="notice">👀 Mode spectateur — les réponses sont désactivées.</p>}
-          {q.freeText ? (
-            <form
-              className="free-answer"
-              onSubmit={(event) => {
-                event.preventDefault();
-                if (textAnswer.trim()) submitAnswer(textAnswer);
-              }}
-            >
-              <label htmlFor="free-answer-input">Tape le titre ou l’artiste</label>
-              <div className="free-answer-row">
-                <input
-                  id="free-answer-input"
-                  value={textAnswer}
-                  onChange={(event) => setTextAnswer(event.target.value)}
-                  placeholder="Ex. Daft Punk ou One More Time"
-                  maxLength={120}
-                  autoComplete="off"
-                  disabled={spectating || state.phase !== "question" || myAnswered || Boolean(busy)}
-                />
-                <button type="submit" disabled={spectating || state.phase !== "question" || myAnswered || Boolean(busy) || !textAnswer.trim()}>
-                  Valider
-                </button>
-              </div>
-              <p className="tagline">Les petites fautes de frappe sont tolérées.</p>
-            </form>
+
+          {revealed && state.results && me ? (
+            <>
+              <section className="card center">
+                <h2 className="title-l">
+                  {!result?.answered ? "Pas de réponse" : result.correct ? "Bravo ! 🎉" : "Presque ! 😅"}
+                </h2>
+                {result?.correct ? (
+                  <p className="title-l">+{result.gained}</p>
+                ) : (
+                  <p>
+                    {q.freeText && result?.answered ? `Ta réponse : ${result.answer} · ` : ""}
+                    La bonne réponse était <b>{answerLabel}</b>
+                  </p>
+                )}
+                {(q.type === "image" || q.type === "audio") && q.source && (
+                  <p className="small">{q.type === "audio" ? "🎵" : "📷"} {q.source}</p>
+                )}
+              </section>
+              <section className="card score-card">
+                <b>Ton score</b>
+                <span className="title-l">{me.score}</span>
+              </section>
+              <Standings players={state.ranking ?? state.players} results={state.results} me={user} />
+            </>
           ) : (
-            <div className="opts">
-              {q.options.map((opt, i) => {
-                let cls = `opt opt-${i % 4}`;
-                if (q.answer !== undefined) {
-                  if (i === q.answer) cls += " correct";
-                  else if (result?.answer === i) cls += " wrong";
-                  else cls += " dim";
-                }
-                return (
-                  <button
-                    key={i}
-                    className={cls}
-                    disabled={spectating || state.phase !== "question" || myAnswered || Boolean(busy)}
-                    onClick={() => submitAnswer(i)}
-                  >
-                    {opt}
-                  </button>
-                );
-              })}
-            </div>
+            <>
+              <p className="owner-tag">
+                {q.owner ? `Question de ${q.owner} · ` : ""}{themeName(q.theme)}
+              </p>
+              {state.mode === "party" ? (
+                <section className="card">
+                  <p className="center"><b>
+                    {q.type === "audio" ? "📺 Écoute l'extrait sur la TV" : q.type === "image" ? "📺 L'image s'affiche sur la TV" : "📺 La question s'affiche sur la TV"}
+                  </b></p>
+                </section>
+              ) : (
+                <>
+                  <QuestionVisual
+                    type={q.type}
+                    visual={q.visual}
+                    autoplay={state.mode === "duel"}
+                    stop={revealed || state.paused}
+                    paused={state.paused}
+                  />
+                  <div className="prompt">{q.prompt}</div>
+                </>
+              )}
+              {q.freeText ? (
+                <form
+                  className="card free-answer"
+                  onSubmit={(event) => {
+                    event.preventDefault();
+                    if (textAnswer.trim()) submitAnswer(textAnswer);
+                  }}
+                >
+                  <label htmlFor="free-answer-input">Tape le titre ou l’artiste</label>
+                  <input
+                    id="free-answer-input"
+                    value={textAnswer}
+                    onChange={(event) => setTextAnswer(event.target.value)}
+                    placeholder="Ex. Daft Punk ou One More Time"
+                    maxLength={120}
+                    autoComplete="off"
+                    disabled={locked}
+                  />
+                  <button type="submit" disabled={locked || !textAnswer.trim()}>Valider</button>
+                  <p className="small">Les petites fautes de frappe sont tolérées.</p>
+                </form>
+              ) : (
+                <div className="opts">
+                  {q.options.map((opt, i) => {
+                    const mine = myAnswered && choice === i;
+                    let cls = `opt opt-${i % 4}`;
+                    if (myAnswered) cls += mine ? " selected" : " dim";
+                    return (
+                      <button key={i} className={cls} disabled={locked} aria-pressed={mine} onClick={() => submitAnswer(i)}>
+                        <span><span className="opt-letter" aria-hidden="true">{LETTERS[i]}</span>{opt}</span>
+                        {mine && <span className="small">✓ Ton choix</span>}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+              {myAnswered ? (
+                <section className="card center">
+                  <b>Réponse verrouillée ✅</b>
+                  <p>En attente des autres joueurs…</p>
+                </section>
+              ) : (
+                !spectating && !q.freeText && <p className="center small">Touche une réponse pour la verrouiller.</p>
+              )}
+            </>
           )}
-          {state.phase === "question" && myAnswered && <p className="notice">Réponse verrouillée ✅</p>}
-          {state.phase === "reveal" && q.type === "image" && q.source && <p className="notice">📷 {q.source}</p>}
-          {state.phase === "reveal" && state.results && me && (
-            <p className="notice">
-              {!result?.answered
-                ? `Pas de réponse · La bonne réponse était ${answerLabel}`
-                : result.correct
-                  ? `Correct ! +${result.gained}`
-                  : `Faux 😅 · ${q.freeText ? `Ta réponse : ${result.answer} · ` : ""}La bonne réponse était ${answerLabel}`}
-            </p>
-          )}
+          {hostPlayerControls}
         </div>
       )}
 
       {state.phase === "ended" && state.final && (
-        <div className="card">
-          <h2>{state.mode === "duel" ? "⚔️ Résultat du duel" : "🏁 Scores finaux"}</h2>
+        <div className="stack center">
+          <h2 className="title-l">{state.mode === "duel" ? "⚔️ Résultat du duel" : "🏁 Classement"}</h2>
           {state.final.draw ? (
             <p className="notice">🤝 Égalité : {state.final.winners.join(" et ")}</p>
           ) : state.final.winner ? (
             <p className="notice">🏆 {state.final.winner} gagne !</p>
           ) : null}
+          <Podium me={user} entries={state.final.ranking.map((r) => ({ name: r.name, rank: r.rank, value: `${r.score} PTS` }))} />
           {state.mode === "duel" && state.players.length === 2 && (
-            <>
+            <section className="card">
               <div className="duel-score">
                 <span className="duel-score-name">{state.players[0].name}</span>
                 <span className="duel-score-num">{state.players[0].score} – {state.players[1].score}</span>
@@ -361,29 +382,20 @@ export default function PlayerPad() {
                   })}
                 </div>
               )}
-            </>
+            </section>
           )}
-          {state.final.eloPending && <p className="tagline">Mise à jour du classement Elo…</p>}
+          {state.final.eloPending && <p>Mise à jour du classement Elo…</p>}
           {state.final.eloError && <p className="notice">❌ Le score est terminé, mais le classement Elo n'a pas pu être enregistré.</p>}
           {state.final.elo && (
-            <div className="chips">
+            <div className="chips center-chips">
               {Object.entries(state.final.elo).map(([name, e]) => (
-                <span key={name} className="chip">{name}: {e.elo} ({e.delta >= 0 ? `+${e.delta}` : e.delta})</span>
+                <span key={name} className="pill">{name}: {e.elo} ({e.delta >= 0 ? `+${e.delta}` : e.delta})</span>
               ))}
             </div>
           )}
-          <div className="scoreboard">
-            {state.final.ranking.map((r, i) => (
-              <div key={r.name} className={`score-row ${r.name === user ? "me" : ""}`}>
-                <span>{r.rank ?? i + 1}. {r.name}</span>
-                <b>{r.score}</b>
-              </div>
-            ))}
-          </div>
-          <div className="row" style={{ marginTop: 16 }}>
-            <a className="button ghost" href="/">Retour à l'accueil</a>
-            {state.mode === "duel" && !spectating && <button onClick={rematch} disabled={Boolean(busy)}>⚔️ Proposer une revanche</button>}
-          </div>
+          <Standings players={state.final.ranking} me={user} />
+          {state.mode === "duel" && !spectating && <button onClick={rematch} disabled={Boolean(busy)}>⚔️ Proposer une revanche</button>}
+          <a className="button ghost" href="/">Retour à l'accueil</a>
         </div>
       )}
     </main>
