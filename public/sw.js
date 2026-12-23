@@ -1,5 +1,5 @@
 /* Kuizz service worker: offline-friendly static caching + Web Push notifications. */
-const CACHE = "kuizz-v2";
+const CACHE = "kuizz-v3";
 const PRECACHE = ["/", "/play", "/tv", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png"];
 
 self.addEventListener("install", (event) => {

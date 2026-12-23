@@ -1,4 +1,5 @@
 import "./globals.css";
+import Backdrop from "./components/Backdrop.jsx";
 import ClientLogger from "./components/ClientLogger.jsx";
 import PwaRegister from "./components/PwaRegister.jsx";
 
@@ -21,13 +22,21 @@ export const viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#3b1d6e",
+  themeColor: "#150a33",
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="fr">
+      <head>
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Unbounded:wght@900&family=Space+Grotesk:wght@500;700&display=swap"
+        />
+      </head>
       <body>
+        <Backdrop />
         <ClientLogger />
         <PwaRegister />
         {children}

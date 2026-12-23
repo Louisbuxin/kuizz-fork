@@ -21,18 +21,23 @@ const ERRORS = {
   "too many requests": "Trop de tentatives. Attends un peu avant de réessayer.",
 };
 
-export default function AuthCard({ subtitle, onAuth }) {
-  const [mode, setMode] = useState("login");
+export default function AuthCard({ onAuth }) {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState("");
 
+  // The clicked button (or Enter, which picks the first one) chooses login or signup.
   const submit = async (ev) => {
     ev.preventDefault();
     if (busy) return;
-    setBusy(true);
+    const mode = ev.nativeEvent.submitter?.value === "signup" ? "signup" : "login";
     setError("");
+    if (mode === "signup" && password.length < 8) {
+      setError(ERRORS["password must be at least 8 characters"]);
+      return;
+    }
+    setBusy(mode);
     try {
       const d = await post(`/api/auth/${mode}`, { username, password });
       if (d.player) onAuth(d.player);
@@ -40,53 +45,37 @@ export default function AuthCard({ subtitle, onAuth }) {
     } catch {
       setError("Impossible de joindre le serveur");
     } finally {
-      setBusy(false);
+      setBusy("");
     }
   };
 
-  const switchMode = (next) => {
-    setMode(next);
-    setError("");
-  };
-
   return (
-    <div className="card">
-      <div className="chips" role="group" aria-label="Authentification">
-        <button type="button" className={`chip ${mode === "login" ? "picked" : ""}`} onClick={() => switchMode("login")} disabled={busy}>
-          Se connecter
-        </button>
-        <button type="button" className={`chip ${mode === "signup" ? "picked" : ""}`} onClick={() => switchMode("signup")} disabled={busy}>
-          Créer un compte
-        </button>
-      </div>
-      <form onSubmit={submit}>
-        <div className="row">
-          <input
-            value={username}
-            onChange={(e) => setUsername(e.target.value)}
-            placeholder="Nom d'utilisateur"
-            aria-label="Nom d'utilisateur"
-            maxLength={20}
-            autoComplete="username"
-            required
-          />
-          <input
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            placeholder="Mot de passe (8 caractères min.)"
-            aria-label="Mot de passe"
-            autoComplete={mode === "login" ? "current-password" : "new-password"}
-            minLength={mode === "signup" ? 8 : undefined}
-            required
-          />
-          <button type="submit" disabled={busy}>
-            {busy ? "Patience…" : mode === "login" ? "Se connecter" : "Créer un compte"}
-          </button>
-        </div>
-      </form>
+    <form className="auth" onSubmit={submit}>
+      <input
+        value={username}
+        onChange={(e) => setUsername(e.target.value)}
+        placeholder="Nom d'utilisateur"
+        aria-label="Nom d'utilisateur"
+        maxLength={20}
+        autoComplete="username"
+        required
+      />
+      <input
+        type="password"
+        value={password}
+        onChange={(e) => setPassword(e.target.value)}
+        placeholder="Mot de passe (8 caractères min.)"
+        aria-label="Mot de passe, 8 caractères minimum"
+        autoComplete="current-password"
+        required
+      />
+      <button type="submit" value="login" className="big" disabled={Boolean(busy)}>
+        {busy === "login" ? "Patience…" : "Me connecter"}
+      </button>
+      <button type="submit" value="signup" className="big pink" disabled={Boolean(busy)}>
+        {busy === "signup" ? "Patience…" : "Créer un compte"}
+      </button>
       <div className="notice" role="alert">{error}</div>
-      {subtitle && <p className="tagline">{subtitle}</p>}
-    </div>
+    </form>
   );
 }
