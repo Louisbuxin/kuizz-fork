@@ -92,7 +92,7 @@ export default function AudioVisual({ visual, autoplay = false, silent = false, 
   return (
     <div className="audio">
       {!externalAudioRef && <audio ref={internalAudio} src={`/api/clip/${visual}`} preload="auto" />}
-      <button className="audio-btn" onClick={toggle} aria-label="Lecteur de l'extrait" disabled={stop}>
+      <button className="audio-btn ghost" onClick={toggle} aria-label="Lecteur de l'extrait" disabled={stop}>
         {paused ? "⏸ Extrait en pause" : LABELS[status]}
       </button>
     </div>

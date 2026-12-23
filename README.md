@@ -8,7 +8,7 @@ Multiplayer trivia game to play with friends, built with Next.js (App Router), R
 - **Fair results** — options are shuffled server-side at draw time with the answer index remapped. Ties produce shared ranks and an explicit draw; Elo updates are zero-sum and transactional.
 - **Blindtest** — audio questions use 30-second Deezer previews. Players type either the track title or the artist; matching ignores case, accents and punctuation and accepts small typos using Levenshtein distance. Party phones direct players to the TV; duel phones can play the clip themselves. Pause/resume preserves the clip position. The TV host's Start action unlocks a persistent audio element, and blocked autoplay still offers a manual retry button.
 - **Image questions** — local photos appear on TVs and phones with the usual shuffled answer choices; image credits are revealed with the answer.
-- **Leaderboard** — global Elo rankings, sorted by Elo and then player name. Live and final party scoreboards are sorted by score, with shared ranks for ties.
+- **Leaderboard** (`/classement`) — global Elo rankings with a top-3 podium, sorted by Elo and then player name. Live and final party scoreboards are sorted by score, with shared ranks for ties.
 - **Spelling** — an Orthographe theme and question type ask players to choose the correct written form, with 20 questions at each difficulty.
 - **Public gallery** (`/gallery`) — the complete answer key, grouped by type and filtered by theme/level. Anyone can open it without an account and reveal answers.
 - **Accounts** — username + password sign-up/sign-in (scrypt hashes, 30-day HttpOnly cookie sessions). New passwords require at least 8 characters; login and signup resolve case-variant usernames to the existing account.

@@ -4,6 +4,11 @@ import { useEffect, useState } from "react";
 import { useEvents } from "./useEvents.js";
 import AuthCard from "./AuthCard.jsx";
 import NotifyToggle from "./NotifyToggle.jsx";
+import Header from "./Header.jsx";
+import Logo from "./Logo.jsx";
+import Modal from "./Modal.jsx";
+import ChipGroup from "./ChipGroup.jsx";
+import { sortByElo } from "./Leaderboard.jsx";
 
 const PHASES = {
   lobby: "Lobby",
@@ -17,6 +22,8 @@ const LEVELS = {
   medium: "Moyen",
   hard: "Difficile",
 };
+
+const LEVEL_OPTIONS = [["all", "Tous"], ...Object.entries(LEVELS)];
 
 async function api(path, data) {
   const r = await fetch(path, {
@@ -50,6 +57,7 @@ export default function Home() {
   const [notice, setNotice] = useState("");
   const [board, setBoard] = useState([]);
   const [busy, setBusy] = useState("");
+  const [modal, setModal] = useState(null);
 
   const run = async (key, action) => {
     if (busy) return;
@@ -99,7 +107,7 @@ export default function Home() {
           api("/api/duel/challenges"),
         ]);
         if (cancelled) return;
-        setBoard([...(leaderboard.players ?? [])].sort((a, b) => b.elo - a.elo || a.name.localeCompare(b.name, "fr", { sensitivity: "base" })));
+        setBoard(sortByElo(leaderboard.players ?? []));
         setLive(rooms.rooms ?? []);
         setIncoming(duels.challenges ?? []);
         setActiveDuels(duels.active ?? []);
@@ -161,6 +169,7 @@ export default function Home() {
     setBoard([]);
     setLive([]);
     setPartyCode(null);
+    setModal(null);
   });
 
   const createParty = () => run("create-party", async () => {
@@ -193,6 +202,8 @@ export default function Home() {
       level: duelLevel === "all" ? null : duelLevel,
     });
     setNotice(`⚔️ Défi envoyé à ${chosen.name}`);
+    setOpponent("");
+    setModal(null);
   });
 
   const onOpponentKey = (ev) => {
@@ -229,129 +240,161 @@ export default function Home() {
     if (!accept) setNotice("Défi refusé");
   });
 
-  if (authLoading) return <main><p className="tagline">Chargement…</p></main>;
+  if (authLoading) return <main className="auth-page"><p className="center">Chargement…</p></main>;
 
   if (!user) {
     return (
-      <main>
-        <div style={{ maxWidth: 460, margin: "10vh auto" }}>
-          <h1>🎉 Kuizz</h1>
-          <p className="tagline">Quiz soirée sur la TV. Duels avec classement Elo. Connecte-toi avec ton compte, ou crée-en un.</p>
-          <AuthCard onAuth={handleAuth} />
-          <p className="tagline"><a href="/gallery">🧪 Voir la galerie des questions</a></p>
+      <main className="auth-page">
+        <div className="hero">
+          <Logo />
         </div>
+        <p className="lead">Connecte-toi avec ton compte, ou crée-en un.</p>
+        <AuthCard onAuth={handleAuth} />
+        <p className="center"><a href="/gallery">🧪 Voir la galerie des questions</a></p>
       </main>
     );
   }
 
+  const closeModal = () => {
+    setModal(null);
+    setNotice("");
+    setSuggestOpen(false);
+  };
+
+  const myRank = board.findIndex((p) => p.name === user);
+  const topRows = board.slice(0, 5).map((p, i) => ({ ...p, position: i + 1 }));
+  if (myRank >= 5) topRows.push({ ...board[myRank], position: myRank + 1 });
+
   return (
-    <main>
-      <h1>🎉 Kuizz</h1>
-      <p className="tagline">
-        Connecté en tant que <b>{user}</b> ·{" "}
-        <button className="ghost" onClick={logout} disabled={Boolean(busy)}>se déconnecter</button> ·{" "}
-        <NotifyToggle />
-        {" · "}<a href="/gallery">🧪 Galerie</a>
-        {admin && (
-          <>
-            {" · "}<a href="/logs">🧾 Logs admin</a>
-          </>
-        )}
-      </p>
+    <main className="dashboard stack">
+      <Header>
+        <p className="who">
+          <span className="wide-only">Connecté en tant que </span>
+          <span className="narrow-only">Salut </span>
+          <b>{user}</b>
+          <span className="narrow-only"> !</span>
+        </p>
+        <button className="ghost small-button" onClick={logout} disabled={Boolean(busy)}>Se déconnecter</button>
+      </Header>
 
-      <div className="notice" role="status" aria-live="polite">{notice}</div>
+      <div className="notice" role="status" aria-live="polite">{modal ? "" : notice}</div>
 
-      {incoming.map((challenge) => (
-        <div key={challenge.from} className="card" style={{ borderColor: "var(--accent)", marginTop: 16 }}>
-          ⚔️ <b>{challenge.from}</b> te défie en duel !
-          <p className="tagline" style={{ margin: "8px 0 0" }}>
-            {challenge.config?.numQuestions ?? 10} questions · Niveau : {LEVELS[challenge.config?.level] ?? "Tous"}
-          </p>
-          <div className="row" style={{ marginTop: 10 }}>
-            <button onClick={() => respond(challenge, true)} disabled={Boolean(busy)}>Accepter</button>
-            <button className="danger" onClick={() => respond(challenge, false)} disabled={Boolean(busy)}>Refuser</button>
+      <div className="columns">
+        <section className="card">
+          <h2>Rejoindre une partie</h2>
+          <button onClick={() => { setNotice(""); setModal("party"); }}>+ Créer une partie</button>
+          <form
+            className="join-code"
+            onSubmit={(event) => {
+              event.preventDefault();
+              if (joinCode.trim().length === 6) joinParty();
+            }}
+          >
+            <input
+              value={joinCode}
+              onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
+              placeholder="CODE"
+              aria-label="Code de la soirée"
+              maxLength={6}
+            />
+            <button type="submit" className="ghost" disabled={Boolean(busy) || joinCode.trim().length !== 6}>Rejoindre</button>
+          </form>
+          <div className="room-list">
+            {live.length === 0 && <p className="small">Aucune soirée en cours — crées-en une !</p>}
+            {live.map((r) => (
+              <div key={r.code} className="room-item">
+                <b className="code">{r.code}</b>
+                <span className="meta">
+                  🎁 {r.host} · {r.players} {r.players > 1 ? "joueurs" : "joueur"} · {PHASES[r.phase] ?? r.phase}
+                  {r.phase !== "lobby" && ` · Q${Math.max(1, r.qIndex + 1)}/${r.numQuestions}`}
+                </span>
+                <a className="button ghost" href={`/play?code=${r.code}`}>{r.phase === "lobby" ? "Rejoindre" : "Regarder"}</a>
+              </div>
+            ))}
           </div>
-        </div>
-      ))}
+        </section>
 
-      {activeDuels.length > 0 && (
-        <>
-          <h2>Tes duels en cours</h2>
-          <div className="card">
+        <section className="card">
+          <h2>Duels en cours</h2>
+          <button className="pink" onClick={() => { setNotice(""); setModal("duel"); }}>⚔️ Défier un ami</button>
+          <div className="room-list">
+            {!activeDuels.length && !incoming.length && <p className="small">Aucun duel en cours.</p>}
             {activeDuels.map((duel) => (
               <div key={duel.code} className="room-item">
-                <span className="code">{duel.code}</span>
-                <span>{duel.players.filter((name) => name !== user).join(", ")}</span>
-                <span className="badge live">{PHASES[duel.phase] ?? duel.phase}</span>
-                <span className="flex-spacer" />
+                <b className="code">{duel.players.filter((name) => name !== user).join(", ")}</b>
+                <span className="meta">{duel.code} · {PHASES[duel.phase] ?? duel.phase}</span>
                 <a className="button ghost" href={`/play?code=${duel.code}`}>Reprendre</a>
               </div>
             ))}
           </div>
-        </>
+          {incoming.map((challenge) => (
+            <div key={challenge.from} className="room-item invite">
+              <b className="code">{challenge.from} 👋</b>
+              <span className="meta">
+                te défie · {challenge.config?.numQuestions ?? 10} questions · Niveau : {LEVELS[challenge.config?.level] ?? "Tous"}
+              </span>
+              <span className="actions">
+                <button onClick={() => respond(challenge, true)} disabled={Boolean(busy)}>Accepter</button>
+                <button className="ghost" onClick={() => respond(challenge, false)} disabled={Boolean(busy)}>Refuser</button>
+              </span>
+            </div>
+          ))}
+        </section>
+      </div>
+
+      <section className="card">
+        <h2>Classement total</h2>
+        <ol className="standings">
+          {topRows.map((p) => (
+            <li key={p.name} className={p.name === user ? "me" : ""}>
+              <span className="standings-rank">{p.position}</span>
+              <span className="standings-name">{p.name}{p.name === user ? " (toi)" : ""}</span>
+              <span className="flex-spacer" />
+              <span>{p.elo} PTS</span>
+            </li>
+          ))}
+        </ol>
+        {!board.length && <p className="small">Aucun joueur pour l'instant</p>}
+        <a className="button ghost" href="/classement">Voir tout</a>
+      </section>
+
+      <footer className="footer-links">
+        <NotifyToggle />
+        <a href="/gallery">🧪 Galerie</a>
+        {admin && <a href="/logs">🧾 Logs admin</a>}
+      </footer>
+
+      {modal === "party" && (
+        <Modal title="Créer une partie" onClose={closeModal}>
+          {partyCode ? (
+            <>
+              <p className="center">Code de la partie</p>
+              <p className="code-big">{partyCode}</p>
+              <a className="button" href={`/play?code=${partyCode}`}>🎮 Rejoindre sur ce téléphone</a>
+              <a className="button pink" href={`/tv?code=${partyCode}`} target="_blank" rel="noreferrer">📺 Ouvrir l'écran TV</a>
+              <p className="small">Sur les autres téléphones, saisis ce code sur la page d'accueil. L'hôte doit aussi rejoindre sur un téléphone pour répondre.</p>
+              <button className="ghost" onClick={() => { setPartyCode(null); closeModal(); }}>Fermer</button>
+            </>
+          ) : (
+            <>
+              <ChipGroup legend="Nombre de questions" name="nb" value={numQ} onChange={setNumQ} options={[10, 20, 30, 40, 50].map((n) => [n, n])} />
+              <ChipGroup legend="Temps par question" name="temps" value={qTimeout} onChange={setQTimeout} options={[10, 20, 30, 45, 60].map((n) => [n, `${n} s`])} />
+              <ChipGroup legend="Niveau" name="niveau" value={partyLevel} onChange={setPartyLevel} options={LEVEL_OPTIONS} />
+              <p className="small">Le code de la partie est généré automatiquement.</p>
+              <div className="notice" role="alert">{notice}</div>
+              <button onClick={createParty} disabled={Boolean(busy)}>{busy === "create-party" ? "Création…" : "Créer la partie"}</button>
+              <button className="ghost" onClick={closeModal}>Annuler</button>
+            </>
+          )}
+        </Modal>
       )}
 
-      <h2>Mode soirée — sur la TV</h2>
-      <div className="card">
-        <div className="row">
-          <select aria-label="Nombre de questions" value={numQ} onChange={(e) => setNumQ(e.target.value)}>
-            {[5, 10, 15, 20, 30, 40, 50].map((n) => <option key={n} value={n}>{n} questions</option>)}
-          </select>
-          <select aria-label="Temps par question" value={qTimeout} onChange={(e) => setQTimeout(e.target.value)}>
-            {[10, 15, 20, 30, 45, 60].map((s) => <option key={s} value={s}>{s}s par question</option>)}
-          </select>
-          <select aria-label="Niveau de la soirée" value={partyLevel} onChange={(e) => setPartyLevel(e.target.value)}>
-            <option value="all">Tous niveaux</option>
-            <option value="easy">Facile</option>
-            <option value="medium">Moyen</option>
-            <option value="hard">Difficile</option>
-          </select>
-          <button onClick={createParty} disabled={Boolean(busy)}>{busy === "create-party" ? "Création…" : "Créer une soirée"}</button>
-          <input
-            value={joinCode}
-            onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
-            placeholder="CODE"
-            aria-label="Code de la soirée"
-            maxLength={6}
-            style={{ width: 110 }}
-          />
-          <button className="ghost" onClick={joinParty} disabled={Boolean(busy) || joinCode.trim().length !== 6}>Rejoindre</button>
-        </div>
-        {partyCode && (
-          <div className="card nested-card">
-            <div className="row">
-              Code de la salle : <span className="code-big">{partyCode}</span>
-            </div>
-            <div className="row">
-              <a className="button" href={`/play?code=${partyCode}`}>🎮 Rejoindre sur ce téléphone</a>
-              <a className="button ghost" href={`/tv?code=${partyCode}`} target="_blank" rel="noreferrer">📺 Ouvrir l'écran TV</a>
-            </div>
-            <p className="tagline">Sur les autres téléphones, ouvre la page /play et saisis ce code. L'hôte doit aussi rejoindre sur un téléphone pour répondre.</p>
-          </div>
-        )}
-      </div>
-
-      <h2>Soirées en cours</h2>
-      <div className="card">
-        {live.length === 0 && <p className="tagline">Aucune soirée en cours — créez-en une !</p>}
-        {live.map((r) => (
-          <div key={r.code} className="room-item">
-            <span className="code">{r.code}</span>
-            <span className={`badge ${r.phase === "question" || r.phase === "paused" ? "live" : ""}`}>{PHASES[r.phase] ?? r.phase}</span>
-            <span>🎁 {r.host}</span>
-            <span>👥 {r.players}</span>
-            {r.phase !== "lobby" && <span className="tagline">Q{Math.max(1, r.qIndex + 1)}/{r.numQuestions}</span>}
-            <span className="flex-spacer" />
-            <a className="button ghost" href={`/play?code=${r.code}`}>{r.phase === "lobby" ? "Rejoindre" : "Regarder"}</a>
-          </div>
-        ))}
-      </div>
-
-      <h2>Mode duel — défie un ami</h2>
-      <div className="card">
-        <div className="row">
+      {modal === "duel" && (
+        <Modal title="Défier un ami" onClose={closeModal}>
+          <label className="field" htmlFor="opponent">Ami à défier</label>
           <div className="combo">
             <input
+              id="opponent"
               value={opponent}
               onChange={(e) => {
                 setOpponent(e.target.value);
@@ -361,7 +404,6 @@ export default function Home() {
               onBlur={() => setSuggestOpen(false)}
               onKeyDown={onOpponentKey}
               placeholder="Pseudo de l'adversaire"
-              aria-label="Pseudo de l'adversaire"
               maxLength={20}
               autoComplete="off"
               role="combobox"
@@ -383,7 +425,7 @@ export default function Home() {
                       onMouseEnter={() => setSuggestActive(i)}
                     >
                       <span>{p.name}</span>
-                      <span className="elo">{p.elo} Elo</span>
+                      <span className="elo">{p.elo} PTS</span>
                     </button>
                   </li>
                 ))}
@@ -391,35 +433,13 @@ export default function Home() {
               </ul>
             )}
           </div>
-          <select aria-label="Nombre de questions du duel" value={duelNum} onChange={(e) => setDuelNum(e.target.value)}>
-            {[4, 6, 10, 14, 20].map((n) => <option key={n} value={n}>{n} questions</option>)}
-          </select>
-          <select aria-label="Niveau du duel" value={duelLevel} onChange={(e) => setDuelLevel(e.target.value)}>
-            <option value="all">Tous niveaux</option>
-            <option value="easy">Facile</option>
-            <option value="medium">Moyen</option>
-            <option value="hard">Difficile</option>
-          </select>
-          <button onClick={challenge} disabled={!chosen || Boolean(busy)}>⚔️ Défier</button>
-        </div>
-        {typed && !chosen && (
-          <p className="tagline">Tape un pseudo puis choisis un compte existant dans la liste — les noms inventés sont refusés.</p>
-        )}
-        <p className="tagline">Chaque joueur choisit ensuite son thème dans le lobby (ou aléatoire). Le niveau choisi par le défieur s'applique à tout le duel.</p>
-      </div>
-
-      <h2>Classement (Elo)</h2>
-      <div className="card table-scroll">
-        <table className="lb">
-          <thead><tr><th>#</th><th>Joueur</th><th>Elo</th><th>V</th><th>D</th><th>N</th></tr></thead>
-          <tbody>
-            {board.map((p, i) => (
-              <tr key={p.name}><td>{i + 1}</td><td>{p.name}{p.name === user ? " (toi)" : ""}</td><td>{p.elo}</td><td>{p.wins}</td><td>{p.losses}</td><td>{p.draws}</td></tr>
-            ))}
-            {!board.length && <tr><td colSpan={6}>Aucun joueur pour l'instant</td></tr>}
-          </tbody>
-        </table>
-      </div>
+          <ChipGroup legend="Nombre de questions" name="duel-nb" value={duelNum} onChange={setDuelNum} options={[4, 6, 10, 14, 20].map((n) => [n, n])} />
+          <ChipGroup legend="Niveau" name="duel-niveau" value={duelLevel} onChange={setDuelLevel} options={LEVEL_OPTIONS} />
+          <div className="notice" role="alert">{notice}</div>
+          <button onClick={challenge} disabled={!chosen || Boolean(busy)}>Envoyer le défi</button>
+          <button className="ghost" onClick={closeModal}>Annuler</button>
+        </Modal>
+      )}
     </main>
   );
 }
