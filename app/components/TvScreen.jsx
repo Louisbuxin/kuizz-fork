@@ -31,6 +31,10 @@ function playerColor(name) {
   return `hsl(${hash % 360} 65% 38%)`;
 }
 
+function answerLabel(question) {
+  return question.answerText ?? question.options?.[question.answer] ?? "";
+}
+
 export default function TvScreen() {
   const params = useSearchParams();
   const code = (params.get("code") || "").toUpperCase();
@@ -98,6 +102,23 @@ export default function TvScreen() {
     run("cancel", () => api("/api/party/leave", { code: state.code }));
   };
 
+  const kickPlayer = (name) => {
+    if (!window.confirm(`Expulser ${name} de la partie ?`)) return;
+    run(`kick-${name}`, () => api("/api/party/kick", { code: state.code, username: name }));
+  };
+
+  const hostPlayerControls = canControl && state.players.length > 1 ? (
+    <details className="host-players">
+      <summary>Gérer les joueurs</summary>
+      {state.players.filter((p) => p.name !== me).map((p) => (
+        <div className="host-player-row" key={p.name}>
+          <span>{p.name} · {p.score} points</span>
+          <button className="ghost kick-button" onClick={() => kickPlayer(p.name)} disabled={Boolean(busy)}>Expulser</button>
+        </div>
+      ))}
+    </details>
+  ) : null;
+
   return (
     <main className="tv">
       <audio ref={tvAudio} preload="auto" />
@@ -122,6 +143,7 @@ export default function TvScreen() {
             ))}
           </div>
           {state.mode === "party" && <p className="tagline">{ready}/{state.players.length} thèmes choisis</p>}
+          {hostPlayerControls}
           {canControl && state.phase === "lobby" && (
             <div className="row" style={{ justifyContent: "center" }}>
               <button onClick={startParty} disabled={Boolean(busy)} style={{ fontSize: "1.3rem", padding: "16px 28px" }}>
@@ -165,44 +187,71 @@ export default function TvScreen() {
             paused={state.paused}
             remaining={state.question.remaining}
           />
-          <div className="opts">
-            {state.question.options.map((opt, i) => {
-              let cls = `opt opt-${i % 4}`;
-              if (state.question.answer !== undefined) {
-                if (i === state.question.answer) cls += " correct";
-                else cls += " dim";
-              }
-              const respondents = state.question.answer !== undefined && state.results
-                ? Object.entries(state.results).filter(([, r]) => r.answered && r.answer === i).map(([name]) => name)
-                : [];
-              return (
-                <div key={i} className={cls}>
-                  <span>{opt}</span>
-                  {respondents.length > 0 && (
-                    <span className="answer-players" role="group" aria-label={`Joueurs ayant choisi ${opt}`}>
-                      {respondents.map((name) => (
-                        <span key={name} className="answer-player-identity">
-                          <span
-                            className="answer-player"
-                            style={{ backgroundColor: playerColor(name) }}
-                            title={name}
-                            role="img"
-                            aria-label={name}
-                          >
-                            {playerInitials(name, state.players)}
-                          </span>
-                          {state.mode === "party" && (
-                            <span className="answer-player-name" aria-hidden="true">{name}</span>
-                          )}
-                        </span>
+          {hostPlayerControls}
+          {state.question.freeText ? (
+            <div className="free-text-tv">
+              {state.question.answer !== undefined ? (
+                <>
+                  <div className="correct-answer">
+                    <span>Titre ou artiste attendu</span>
+                    <strong>{answerLabel(state.question)}</strong>
+                  </div>
+                  <div className="text-responses">
+                    {Object.entries(state.results ?? {})
+                      .filter(([, result]) => result.answered)
+                      .sort(([a], [b]) => a.localeCompare(b, "fr", { sensitivity: "base" }))
+                      .map(([name, result]) => (
+                        <div key={name} className={`text-response ${result.correct ? "correct" : "wrong"}`}>
+                          <span>{name}</span>
+                          <span>{String(result.answer)} {result.correct ? "✅" : "❌"}</span>
+                        </div>
                       ))}
-                    </span>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-          {state.phase === "reveal" && state.question.source && (
+                  </div>
+                </>
+              ) : (
+                <p className="tagline">Sur ton téléphone, tape le titre ou l’artiste. Les petites fautes de frappe sont tolérées.</p>
+              )}
+            </div>
+          ) : (
+            <div className="opts">
+              {state.question.options.map((opt, i) => {
+                let cls = `opt opt-${i % 4}`;
+                if (state.question.answer !== undefined) {
+                  if (i === state.question.answer) cls += " correct";
+                  else cls += " dim";
+                }
+                const respondents = state.question.answer !== undefined && state.results
+                  ? Object.entries(state.results).filter(([, r]) => r.answered && r.answer === i).map(([name]) => name)
+                  : [];
+                return (
+                  <div key={i} className={cls}>
+                    <span>{opt}</span>
+                    {respondents.length > 0 && (
+                      <span className="answer-players" role="group" aria-label={`Joueurs ayant choisi ${opt}`}>
+                        {respondents.map((name) => (
+                          <span key={name} className="answer-player-identity">
+                            <span
+                              className="answer-player"
+                              style={{ backgroundColor: playerColor(name) }}
+                              title={name}
+                              role="img"
+                              aria-label={name}
+                            >
+                              {playerInitials(name, state.players)}
+                            </span>
+                            {state.mode === "party" && (
+                              <span className="answer-player-name" aria-hidden="true">{name}</span>
+                            )}
+                          </span>
+                        ))}
+                      </span>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          )}
+          {state.question.answer !== undefined && state.question.source && (
             <p className="notice">{state.question.type === "audio" ? "🎵" : "📷"} {state.question.source}</p>
           )}
           {state.paused && <div className="paused-banner">⏸ Pause</div>}
@@ -230,11 +279,11 @@ export default function TvScreen() {
 
       {state.phase === "reveal" && state.results && (
         <div className="scoreboard">
-          {state.players.map((p) => {
+          {(state.ranking ?? state.players).map((p, index) => {
             const r = state.results[p.name];
             return (
               <div key={p.name} className="score-row">
-                <span>{p.name}</span>
+                <span>{p.rank ?? index + 1}. {p.name}</span>
                 <span>
                   {r && r.correct ? <span className="gain">+{r.gained} ✅</span> : r && r.answered ? <span className="miss">✗</span> : <span className="miss">pas de réponse</span>}
                   {" · "}<b>{p.score}</b>

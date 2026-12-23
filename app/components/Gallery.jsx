@@ -10,6 +10,8 @@ async function fetchCatalogue() {
 }
 
 function QuestionCard({ q, themeName, picked, revealed, onPick }) {
+  const freeText = q.freeText === true;
+  const answer = q.answerText ?? q.options?.[q.answer];
   return (
     <div className="card gallery-card">
       <div className="chips">
@@ -19,20 +21,27 @@ function QuestionCard({ q, themeName, picked, revealed, onPick }) {
       </div>
       <QuestionVisual type={q.type} visual={q.visual} />
       <div className="prompt">{q.prompt}</div>
-      <div className="opts">
-        {q.options.map((opt, i) => {
-          const state = revealed ? (i === q.answer ? "correct" : i === picked ? "wrong" : "dim") : "";
-          return (
-            <button key={i} className={`opt opt-${i % 4} ${state}`} disabled={revealed} onClick={() => onPick(i)}>
-              {opt}
-            </button>
-          );
-        })}
-      </div>
+      {freeText ? (
+        <div className="free-answer">
+          <p className="tagline">Dans une partie, le joueur tape le titre ou l’artiste ; les petites fautes sont tolérées.</p>
+          {!revealed && <button className="ghost" onClick={() => onPick(q.answer)}>Révéler la réponse</button>}
+        </div>
+      ) : (
+        <div className="opts">
+          {q.options.map((opt, i) => {
+            const state = revealed ? (i === q.answer ? "correct" : i === picked ? "wrong" : "dim") : "";
+            return (
+              <button key={i} className={`opt opt-${i % 4} ${state}`} disabled={revealed} onClick={() => onPick(i)}>
+                {opt}
+              </button>
+            );
+          })}
+        </div>
+      )}
       {revealed && q.source && <p className="notice">{q.type === "audio" ? "🎵" : "📷"} {q.source}</p>}
       {revealed && (
         <p className="notice">
-          {picked === undefined ? "Réponse" : picked === q.answer ? "✅ Correct" : "❌ Faux"} — <b>{q.options[q.answer]}</b>
+          {freeText || picked === undefined ? "Réponse" : picked === q.answer ? "✅ Correct" : "❌ Faux"} — <b>{answer}</b>
         </p>
       )}
     </div>
@@ -86,7 +95,7 @@ export default function Gallery() {
       <h1>🧪 Galerie des questions</h1>
       <p className="tagline">
         {data.questions.length} questions · {data.types.length} types · {data.themes.length} thèmes · 3 niveaux, affichés avec les mêmes
-        composants que le jeu. Clique sur une option pour tester la révélation.
+        composants que le jeu. Clique sur une option ou révèle une réponse libre pour tester la révélation.
       </p>
 
       <div className="card">

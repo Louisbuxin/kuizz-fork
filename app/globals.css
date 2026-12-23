@@ -219,6 +219,25 @@ button.danger { background: linear-gradient(140deg, #ff7076, var(--bad)); color:
 .audio-btn { font-size: 1.1rem; padding: 14px 26px; }
 .audio-hint { color: var(--muted); margin: 10px 0; }
 
+.free-answer { margin-top: 18px; text-align: left; }
+.free-answer label { display: block; margin-bottom: 8px; font-weight: 700; }
+.free-answer-row { display: flex; gap: 10px; }
+.free-answer-row input { flex: 1; min-width: 0; font-size: 1.1rem; }
+.free-answer .tagline { margin: 8px 0 0; font-size: 0.9rem; }
+.host-players { margin: 14px 0; padding: 10px 14px; border: 1px solid var(--card-border); border-radius: 14px; background: #00000024; text-align: left; }
+.host-players summary { cursor: pointer; color: var(--muted); font-weight: 700; }
+.host-player-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; }
+.host-player-row + .host-player-row { border-top: 1px solid var(--card-border); }
+.kick-button { color: var(--bad); padding: 7px 12px; font-size: 0.9rem; }
+.free-text-tv { margin-top: 18px; }
+.correct-answer { display: flex; flex-direction: column; gap: 8px; padding: 20px; border: 2px solid var(--good); border-radius: 16px; background: #2ec27e18; }
+.correct-answer span { color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.85rem; }
+.correct-answer strong { font-size: 1.8rem; }
+.text-responses { display: grid; gap: 8px; margin-top: 14px; }
+.text-response { display: flex; justify-content: space-between; gap: 16px; padding: 10px 14px; border-radius: 12px; background: var(--card); text-align: left; }
+.text-response.correct { border-left: 4px solid var(--good); }
+.text-response.wrong { border-left: 4px solid var(--bad); }
+
 .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
 .opt {
   border-radius: 16px;
@@ -330,6 +349,9 @@ table.lb tbody tr:hover { background: #ffffff08; }
   .prompt { font-size: 1.4rem; }
   .visual { font-size: 5rem; }
   .opts { grid-template-columns: 1fr; }
+  .free-answer-row { flex-direction: column; }
+  .correct-answer strong { font-size: 1.35rem; }
+  .text-response { flex-direction: column; gap: 4px; }
   .tv .prompt { font-size: 2rem; }
 }
 

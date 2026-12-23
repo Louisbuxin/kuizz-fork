@@ -43,6 +43,15 @@ async function state(code) {
   return (await api(`/api/state?code=${code}`)).state;
 }
 
+async function answerCurrent(code, player, index, catalogue) {
+  const current = await state(code);
+  if (current?.question?.freeText) {
+    const original = catalogue.questions.find((q) => q.theme === current.question.theme && q.visual === current.question.visual);
+    return api("/api/answer", { code, answer: original?.acceptedAnswers?.[0] }, player);
+  }
+  return api("/api/answer", { code, answer: index }, player);
+}
+
 async function waitPhase(code, phase, timeout = 20000) {
   const t0 = Date.now();
   while (Date.now() - t0 < timeout) {
@@ -196,19 +205,45 @@ try {
 
   for (let i = 0; i < 6; i++) {
     s = await waitPhase(code, "question");
-    await api("/api/answer", { code, answer: 0 }, "alice");
-    await api("/api/answer", { code, answer: 1 }, "bob");
-    await api("/api/answer", { code, answer: 2 }, "carol");
+    await answerCurrent(code, "alice", 0, catalogue);
+    await answerCurrent(code, "bob", 1, catalogue);
+    await answerCurrent(code, "carol", 2, catalogue);
     s = await waitPhase(code, "reveal");
     check(`q${i + 1} reveal has answer + results`, Number.isInteger(s.question?.answer) && !!s.results);
     const original = catalogue.questions.find((q) => q.theme === s.question.theme && q.prompt === s.question.prompt && (q.visual ?? null) === (s.question.visual ?? null));
     check(`q${i + 1} shuffling preserves the correct option`, original && s.question.options[s.question.answer] === original.options[original.answer]);
-    check(`q${i + 1} results include the submitted answer`, Object.values(s.results).every((r) => r.answer === null || Number.isInteger(r.answer)));
+    check(`q${i + 1} results include the submitted answer`, Object.values(s.results).every((r) => r.answer === null || Number.isInteger(r.answer) || typeof r.answer === "string"));
     if (i < 5) await api("/api/party/next", { code }, "alice");
   }
 
   s = await waitPhase(code, "ended");
   check("party ended with ranking and winners", Array.isArray(s.final?.ranking) && s.final.ranking.length === 3 && Array.isArray(s.final.winners) && s.final.winners.length >= 1);
+  check("party final ranking is sorted", s.final.ranking.every((player, index, ranking) => index === 0 || ranking[index - 1].score >= player.score));
+
+  const audioParty = await api("/api/party/create", { numQuestions: 3, questionMs: 6000, level: "easy" }, "alice");
+  await api("/api/party/join", { code: audioParty.code }, "bob");
+  await api("/api/party/pick-theme", { code: audioParty.code, theme: "blind_test" }, "alice");
+  await api("/api/party/pick-theme", { code: audioParty.code, theme: "blind_test" }, "bob");
+  check("host starts a blindtest party", (await api("/api/party/start", { code: audioParty.code }, "alice")).ok);
+  s = await waitPhase(audioParty.code, "question");
+  const audioOriginal = catalogue.questions.find((q) => q.theme === s.question.theme && q.visual === s.question.visual);
+  check("blindtest uses free text without exposing accepted answers", s.question.freeText === true && s.question.acceptedAnswers === undefined && audioOriginal?.acceptedAnswers?.length >= 2);
+  const textAnswers = audioOriginal.acceptedAnswers.filter((answer) => answer.length <= 120);
+  check("blindtest rejects numeric multiple-choice answers", Boolean((await api("/api/answer", { code: audioParty.code, answer: 0 }, "alice")).error));
+  check("blindtest accepts a typed title", (await api("/api/answer", { code: audioParty.code, answer: textAnswers[0] }, "alice")).ok);
+  check("blindtest accepts a typed artist", (await api("/api/answer", { code: audioParty.code, answer: textAnswers[1] }, "bob")).ok);
+  s = await waitPhase(audioParty.code, "reveal");
+  check("blindtest scores both accepted answers", s.results.alice?.correct === true && s.results.bob?.correct === true && Boolean(s.question.answerText));
+
+  const kickParty = await api("/api/party/create", { numQuestions: 3 }, "alice");
+  await api("/api/party/join", { code: kickParty.code }, "bob");
+  await api("/api/party/join", { code: kickParty.code }, "erin");
+  check("non-host cannot kick a player", Boolean((await api("/api/party/kick", { code: kickParty.code, username: "erin" }, "bob")).error));
+  check("host can kick a player", (await api("/api/party/kick", { code: kickParty.code, username: "erin" }, "alice")).ok);
+  s = await state(kickParty.code);
+  check("kick removes the player and records the expulsion", !s.players.some((p) => p.name === "erin") && s.kicked.includes("erin"));
+  check("kicked player cannot rejoin", Boolean((await api("/api/party/join", { code: kickParty.code }, "erin")).error));
+  await api("/api/party/leave", { code: kickParty.code }, "alice");
 
   await api("/api/push/subscribe", { endpoint: "https://push.invalid/sub/bob", keys: { p256dh: "k", auth: "a" } }, "bob");
 
@@ -269,6 +304,7 @@ try {
   check("accepting a missing challenge is refused", Boolean((await api("/api/duel/respond", { from: "alice", accept: true }, "bob")).error));
 
   const lb = await api("/api/leaderboard");
+  check("elo leaderboard is sorted", lb.players.every((player, index, players) => index === 0 || players[index - 1].elo > player.elo || (players[index - 1].elo === player.elo && players[index - 1].name.localeCompare(player.name) <= 0)));
   const aliceRow = lb.players.find((p) => p.name === "alice");
   const bobRow = lb.players.find((p) => p.name === "bob");
   check("elo persisted (alice+bob != 2x1200 or draw)", aliceRow && bobRow && (aliceRow.wins + aliceRow.losses + aliceRow.draws + bobRow.wins + bobRow.losses + bobRow.draws > 0));
