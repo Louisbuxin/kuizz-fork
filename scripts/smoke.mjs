@@ -213,13 +213,14 @@ try {
     s = await waitPhase(code, "question");
     await answerCurrent(code, "alice", 0, catalogue);
     await answerCurrent(code, "bob", 1, catalogue);
-    await answerCurrent(code, "carol", 2, catalogue);
+    if (i === 0) check("je ne sais pas is accepted in killer mode", (await api("/api/answer", { code, answer: -1 }, "carol")).ok);
+    else await answerCurrent(code, "carol", 2, catalogue);
     s = await waitPhase(code, "reveal");
     check(`q${i + 1} reveal has answer + results`, Number.isInteger(s.question?.answer) && !!s.results);
     const original = catalogue.questions.find((q) => q.theme === s.question.theme && q.prompt === s.question.prompt && (q.visual ?? null) === (s.question.visual ?? null));
     check(`q${i + 1} shuffling preserves the correct option`, original && s.question.options[s.question.answer] === original.options[original.answer]);
     check(`q${i + 1} results include the submitted answer`, Object.values(s.results).every((r) => r.answer === null || Number.isInteger(r.answer) || typeof r.answer === "string"));
-    check(`q${i + 1} killer penalties`, Object.values(s.results).every((r) => r.correct || !r.answered || r.gained === -50));
+    check(`q${i + 1} killer penalties`, Object.values(s.results).every((r) => r.correct || r.gained === (r.passed ? 0 : -50)));
     if (i < 5) await api("/api/party/next", { code }, "alice");
   }
 

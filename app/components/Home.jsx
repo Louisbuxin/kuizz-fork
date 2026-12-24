@@ -387,7 +387,7 @@ export default function Home() {
                 name="mode-de-jeu"
                 value={partyMode}
                 onChange={setPartyMode}
-                options={[["classic", "Classique"], ["killer", "Killer : -50 pts si faux"]]}
+                options={[["classic", "Classique"], ["killer", "Killer : -50 pts si faux ou sans réponse"]]}
               />
               <p className="small">La partie apparaîtra automatiquement dans la liste des parties en cours.</p>
               <div className="notice" role="alert">{notice}</div>

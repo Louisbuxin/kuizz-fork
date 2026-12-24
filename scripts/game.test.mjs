@@ -7,6 +7,8 @@ import { eloDelta } from "../lib/game/elo.js";
 import { rateLimit } from "../lib/rate-limit.js";
 import party, { MAX_PARTY_QUESTIONS } from "../lib/game/modes/party.js";
 import duel from "../lib/game/modes/duel.js";
+import { questionKey } from "../lib/game/history.js";
+import { PASS_ANSWER } from "../lib/game/pass.js";
 import { rooms } from "../lib/game/rooms.js";
 import { ALL_QUESTIONS, questionsByTheme } from "../lib/questions/loader.js";
 
@@ -95,7 +97,7 @@ test("correct answers score using each player's own response time", (t) => {
   assert.equal(room.results.bob.gained, 80);
 });
 
-test("killer mode penalizes only answered wrong answers", () => {
+test("killer mode penalizes wrong and missing answers", () => {
   for (const killer of [false, true]) {
     const room = {
       ...answerRoom(),
@@ -116,10 +118,53 @@ test("killer mode penalizes only answered wrong answers", () => {
       assert.equal(room.results.alice.gained, killer ? -50 : 0);
       assert.equal(room.players.get("alice").score, killer ? -50 : 0);
       assert.equal(room.results.bob.answered, false);
-      assert.equal(room.results.bob.gained, 0);
-      assert.equal(room.players.get("bob").score, 0);
+      assert.equal(room.results.bob.gained, killer ? -50 : 0);
+      assert.equal(room.players.get("bob").score, killer ? -50 : 0);
     } finally {
       clearTimers(room);
+    }
+  }
+});
+
+test("je ne sais pas is free in killer mode and refused elsewhere", () => {
+  for (const freeText of [false, true]) {
+    const room = {
+      ...answerRoom(),
+      code: "P-PASS",
+      mode: "party",
+      queue: [{}],
+      timers: [],
+      config: { questionMs: 10_000, revealMs: 5000, killer: true },
+    };
+    if (freeText) room.current = { ...room.current, freeText, acceptedAnswers: ["Queen"] };
+    try {
+      assert.equal(submitAnswer(room, "alice", PASS_ANSWER), true);
+      assert.equal(submitAnswer(room, "alice", freeText ? "Queen" : 2), false);
+      reveal(room);
+      assert.deepEqual(room.results.alice, { correct: false, gained: 0, answered: true, passed: true, answer: null });
+      assert.equal(room.results.bob.gained, -50);
+    } finally {
+      clearTimers(room);
+    }
+  }
+  assert.equal(submitAnswer(answerRoom(), "alice", PASS_ANSWER), false);
+});
+
+test("consecutive parties do not repeat questions while fresh ones remain", () => {
+  const seen = new Set();
+  const pool = new Set(questionsByTheme("mythology").filter((q) => q.level === "easy").map(questionKey)).size;
+  for (let game = 0; game < Math.floor(pool / 5); game++) {
+    const room = party.create({ username: "alice", numQuestions: 5, questionMs: 1000, level: "easy" });
+    try {
+      party.actions.pickTheme(room, { username: "alice", theme: "mythology" });
+      party.actions.start(room, { username: "alice" });
+      for (const q of room.queue) {
+        assert.ok(!seen.has(questionKey(q)), q.prompt);
+        seen.add(questionKey(q));
+      }
+    } finally {
+      clearTimers(room);
+      rooms.delete(room.code);
     }
   }
 });
@@ -281,7 +326,7 @@ test("random party questions are drawn across themes", (t) => {
     rooms.delete(room.code);
   });
   party.actions.pickTheme(room, { username: "alice", theme: "random" });
-  const randomValues = [0, 0.999999, 0.5];
+  const randomValues = [0, 0.5, 0.999999, 0.5, 0.5, 0.5];
   t.mock.method(Math, "random", () => randomValues.shift() ?? 0);
 
   assert.equal(party.actions.start(room, { username: "alice" }), true);
@@ -319,7 +364,7 @@ test("random duel questions are drawn across themes without duplicates", (t) => 
     meta: { level: "medium" },
   };
   t.after(() => clearTimers(room));
-  const randomValues = [0, 0.999999, 0.5, 0.25];
+  const randomValues = [0, 0.5, 0, 0.5, 0.999999, 0.5];
   t.mock.method(Math, "random", () => randomValues.shift() ?? 0);
 
   assert.equal(duel.actions.start(room, { username: "alice" }), true);
