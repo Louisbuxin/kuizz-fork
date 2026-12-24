@@ -125,7 +125,8 @@ export default function PlayerPad() {
   }
 
   const q = state.question;
-  const myAnswered = Boolean(q && q.answered.includes(user));
+  // The local choice locks the screen at once, without waiting for the server to echo it.
+  const myAnswered = Boolean(q && (choice !== null || q.answered.includes(user)));
   const result = state.results?.[user];
   const spectating = !me;
   const themeName = (id) => themes.find((t) => t.id === id)?.name ?? id;
@@ -138,8 +139,13 @@ export default function PlayerPad() {
   });
 
   const submitAnswer = (answer) => run(`answer-${answer}`, async () => {
-    await api("/api/answer", { code, answer });
     setChoice(answer);
+    try {
+      await api("/api/answer", { code, answer });
+    } catch (error) {
+      setChoice(null);
+      throw error;
+    }
   });
 
   const startDuel = () => {

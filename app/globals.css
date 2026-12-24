@@ -269,7 +269,11 @@ details.host-players { padding: 10px 14px; border: 1px solid var(--line); border
 .opt-3 { background: var(--violet); color: #fff; border-color: rgba(255, 255, 255, 0.45); }
 .opt:disabled { opacity: 1; }
 .opt.dim { background: var(--well); color: var(--muted); border: 1.5px solid var(--line); }
-.opt.selected { border: 4px solid #fff; box-shadow: 0 0 24px rgba(255, 255, 255, 0.45); }
+.opt.selected { border: 4px solid #fff; box-shadow: 0 0 24px var(--glow); }
+.opt-0 { --glow: rgba(255, 111, 196, 0.6); }
+.opt-1 { --glow: rgba(200, 255, 61, 0.6); }
+.opt-2 { --glow: rgba(47, 107, 255, 0.6); }
+.opt-3 { --glow: rgba(91, 43, 214, 0.6); }
 .opt.correct { animation: pop 0.5s ease; }
 .opt.wrong { border: 4px solid #fff; animation: shake 0.4s ease; }
 @keyframes pop { 40% { transform: scale(1.04); } }
