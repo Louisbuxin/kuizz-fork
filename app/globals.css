@@ -210,6 +210,10 @@ details.host-players { padding: 10px 14px; border: 1px solid var(--line); border
 .kick-button { min-height: 44px; font-size: 0.625rem; }
 
 /* ---------- lobby ---------- */
+.join-panel { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 28px; }
+.join-panel > div { flex: 1 1 320px; }
+.join-qr { display: block; width: min(240px, 42vw); height: auto; flex: 0 0 auto; border-radius: 12px; }
+.join-url { max-width: 520px; margin: 10px auto 0; color: var(--muted); overflow-wrap: anywhere; }
 .player-cards { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
 .player-cards li { flex: 1 1 160px; max-width: 240px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .player-icon { font-size: 3.5rem; line-height: 1.2; }
