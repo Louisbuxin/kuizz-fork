@@ -371,7 +371,7 @@ export default function Home() {
               <p className="center">Ta partie est prête</p>
               <a className="button" href={`/play?code=${partyCode}`}>🎮 Jouer sur ce téléphone</a>
               <a className="button pink" href={`/tv?code=${partyCode}`} target="_blank" rel="noreferrer">📺 Ouvrir l'écran TV</a>
-              <p className="small">Les autres joueurs la trouveront dans « Parties en cours » sur leur page d’accueil. L’hôte doit aussi ouvrir la partie sur un téléphone pour répondre.</p>
+              <p className="small">Sur les autres téléphones, scanne le QR code sur la TV ou ouvre « Parties en cours » sur leur page d’accueil. L’hôte doit aussi ouvrir la partie sur un téléphone pour répondre.</p>
               <button className="ghost" onClick={() => { setPartyCode(null); closeModal(); }}>Fermer</button>
             </>
           ) : (
