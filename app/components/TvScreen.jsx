@@ -64,13 +64,13 @@ export default function TvScreen() {
     api("/api/themes").then((d) => setThemes(d.themes ?? [])).catch(() => {});
   }, []);
 
-  if (!code) return <main><p>Code de salle manquant.</p></main>;
+  if (!code) return <main><p>Lien de partie incomplet.</p></main>;
   if (!state) {
     return (
       <main className="tv">
         <Header />
         <p className={roomError ? "notice" : "tagline"} role={roomError ? "alert" : undefined}>
-          {roomError || `Chargement de la salle ${code}…`}
+          {roomError || "Chargement de la partie…"}
         </p>
         {roomError && <a className="button ghost" href="/">Retour à l'accueil</a>}
       </main>
@@ -156,14 +156,14 @@ export default function TvScreen() {
             <div className="join-panel">
               {origin && <JoinQrCode value={`${origin}/play?code=${state.code}`} />}
               <div>
-                <p className="lead">Scanne ce QR code avec ton téléphone pour rejoindre la salle.</p>
-                <p className="join-url">{origin}/play?code={state.code}</p>
+                <p className="lead">Scanne ce QR code avec ton téléphone pour rejoindre la partie.</p>
+                <p className="join-url small">{origin}/play?code={state.code}</p>
+                <p className="small">Tu peux aussi ouvrir « Parties en cours » sur ta page d’accueil.</p>
               </div>
             </div>
           ) : (
             <p className="lead">Les deux joueurs préparent leur duel sur leur téléphone.</p>
           )}
-          <p className="lead">Code de la partie : <span className="code-big inline">{state.code}</span></p>
           <ul className="player-cards">
             {state.players.map((p) => (
               <li key={p.name} className="card">
@@ -272,7 +272,7 @@ export default function TvScreen() {
           {state.paused && <div className="paused-banner">⏸ Pause</div>}
           {hostPlayerControls}
           <div className="row">
-            <p>Partie : <b>{state.code}</b> · {q.answered.length}/{state.players.length} ont répondu</p>
+            <p>{q.answered.length}/{state.players.length} ont répondu</p>
             <span className="flex-spacer" />
             {canControl && (
               <>
