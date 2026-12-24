@@ -18,6 +18,9 @@ test("challenge store lists, consumes, and expires challenges", async (t) => {
   assert.equal(inbox.length, 1);
   assert.equal(inbox[0].from, "alice");
   assert.deepEqual(inbox[0].config, { numQuestions: 6, level: "easy" });
+  const sent = await store.listSent("alice");
+  assert.deepEqual(sent.map((c) => c.to), ["bob"]);
+  assert.equal((await store.listSent("bob")).length, 0);
   const taken = await store.take("alice", "bob");
   assert.deepEqual(taken.config, { numQuestions: 6, level: "easy" });
   assert.equal(taken.expiresAt, expiresAt);
