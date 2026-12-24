@@ -294,9 +294,10 @@ export default function PlayerPad() {
               ))}
             </div>
           )}
+          {!spectating && <p className="center small">Aléatoire pioche les questions dans tous les thèmes.</p>}
           {state.mode === "duel" && !spectating ? (
             <>
-              <p className="center">Vous répondez à chaque question ; les thèmes alternent à chaque tour.</p>
+              <p className="center">Les questions alternent entre les joueurs.</p>
               <button onClick={startDuel} disabled={Boolean(busy)}>⚔️ Lancer le duel</button>
               <button className="ghost" onClick={leaveLobby} disabled={Boolean(busy)}>Annuler le duel</button>
             </>

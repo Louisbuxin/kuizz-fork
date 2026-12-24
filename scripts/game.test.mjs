@@ -6,8 +6,9 @@ import { clearTimers, endRoom, pauseRoom, publicState, resumeRoom, reveal, submi
 import { eloDelta } from "../lib/game/elo.js";
 import { rateLimit } from "../lib/rate-limit.js";
 import party, { MAX_PARTY_QUESTIONS } from "../lib/game/modes/party.js";
+import duel from "../lib/game/modes/duel.js";
 import { rooms } from "../lib/game/rooms.js";
-import { questionsByTheme } from "../lib/questions/loader.js";
+import { ALL_QUESTIONS, questionsByTheme } from "../lib/questions/loader.js";
 
 function answerRoom() {
   return {
@@ -226,6 +227,63 @@ test("a 50-question party draws unique questions and reveals answers only at rev
     clearTimers(room);
     rooms.delete(room.code);
   }
+});
+
+test("random party questions are drawn across themes", (t) => {
+  const room = party.create({ username: "alice", numQuestions: 3, questionMs: 1000, level: "medium" });
+  t.after(() => {
+    clearTimers(room);
+    rooms.delete(room.code);
+  });
+  party.actions.pickTheme(room, { username: "alice", theme: "random" });
+  const randomValues = [0, 0.999999, 0.5];
+  t.mock.method(Math, "random", () => randomValues.shift() ?? 0);
+
+  assert.equal(party.actions.start(room, { username: "alice" }), true);
+  assert.equal(room.players.get("alice").theme, "random");
+  assert.ok(room.queue.every((q) => q.theme !== "random" && q.level === "medium"));
+  assert.ok(new Set(room.queue.map((q) => q.theme)).size > 1);
+  assert.equal(new Set(room.queue.map((q) => `${q.theme}:${q.prompt}:${q.visual ?? ""}`)).size, 3);
+  for (const question of room.queue) {
+    assert.ok(ALL_QUESTIONS.some((original) =>
+      original.theme === question.theme && original.prompt === question.prompt && original.visual === question.visual
+    ));
+  }
+});
+
+test("random duel questions are drawn across themes without duplicates", (t) => {
+  const room = {
+    code: "D-RANDOM-TEST",
+    mode: "duel",
+    phase: "lobby",
+    host: "alice",
+    players: new Map([
+      ["alice", { name: "alice", theme: "random", score: 0 }],
+      ["bob", { name: "bob", theme: "arts", score: 0 }],
+    ]),
+    order: ["alice", "bob"],
+    queue: [],
+    qIndex: -1,
+    numQuestions: 4,
+    current: null,
+    answers: new Map(),
+    results: null,
+    final: null,
+    timers: [],
+    config: { questionMs: 1000, revealMs: 1000 },
+    meta: { level: "medium" },
+  };
+  t.after(() => clearTimers(room));
+  const randomValues = [0, 0.999999, 0.5, 0.25];
+  t.mock.method(Math, "random", () => randomValues.shift() ?? 0);
+
+  assert.equal(duel.actions.start(room, { username: "alice" }), true);
+  const randomQuestions = room.queue.filter((q) => q.owner === "alice");
+  assert.equal(randomQuestions.length, 2);
+  assert.ok(randomQuestions.every((q) => q.theme !== "random" && q.level === "medium"));
+  assert.ok(new Set(randomQuestions.map((q) => q.theme)).size > 1);
+  assert.ok(room.queue.filter((q) => q.owner === "bob").every((q) => q.theme === "arts"));
+  assert.equal(new Set(room.queue.map((q) => `${q.theme}:${q.prompt}:${q.visual ?? ""}`)).size, 4);
 });
 
 test("question drawing never recycles an exhausted theme", () => {
