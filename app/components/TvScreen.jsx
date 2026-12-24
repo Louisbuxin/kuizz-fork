@@ -131,11 +131,13 @@ export default function TvScreen() {
           <>
             <span className="pill">{state.numQuestions} questions</span>
             <span className="pill">Niveau : {LEVELS[state.level] ?? LEVELS.medium}</span>
+            {state.killer && <span className="pill">Mode Killer : -50 pts si faux</span>}
           </>
         )}
         {inQuestion && (
           <>
             <span className="pill">Question {state.qIndex + 1} / {state.numQuestions}</span>
+            {state.killer && <span className="pill">Mode Killer : -50 pts si faux</span>}
             <span className="pill">
               {themeIcon(q.theme)} {themeName(q.theme)}
               {q.owner ? ` · choix de ${q.owner}` : ""}
@@ -226,7 +228,10 @@ export default function TvScreen() {
                     <h3>✗ Pas trouvé</h3>
                     <div className="respondents">
                       {respondentsOf((r) => !r.correct).map((name) => (
-                        <span key={name} className="pill">{name}</span>
+                        <span key={name} className="pill">
+                          {name}
+                          {state.results[name].gained !== 0 && <span className="gain"> {state.results[name].gained}</span>}
+                        </span>
                       ))}
                     </div>
                   </section>
@@ -249,7 +254,11 @@ export default function TvScreen() {
                         {respondents.map((name) => (
                           <span key={name} className={`pill ${i === q.answer ? "answer-pill" : ""}`}>
                             {name}
-                            {i === q.answer && <span className="gain"> +{state.results[name].gained}</span>}
+                            {state.results[name].gained !== 0 && (
+                              <span className="gain">
+                                {state.results[name].gained > 0 ? ` +${state.results[name].gained}` : ` ${state.results[name].gained}`}
+                              </span>
+                            )}
                           </span>
                         ))}
                       </span>

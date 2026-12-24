@@ -171,12 +171,12 @@ try {
   check("push subscribe is idempotent per endpoint", (await api("/api/push/subscribe", { endpoint: "https://push.example.com/sub/alice1", keys: { p256dh: "k2", auth: "a2" } }, "alice")).ok === true);
   check("push unsubscribe removes the subscription", (await api("/api/push/unsubscribe", { endpoint: "https://push.example.com/sub/alice1" }, "alice")).ok === true);
 
-  const created = await api("/api/party/create", { numQuestions: 6, questionMs: 6000, level: "easy" }, "alice");
+  const created = await api("/api/party/create", { numQuestions: 6, questionMs: 6000, level: "easy", killer: true }, "alice");
   check("party created", Boolean(created.code));
   const code = created.code;
 
   const roomsList = await api("/api/rooms", null, "alice");
-  check("rooms list", Array.isArray(roomsList.rooms) && roomsList.rooms.some((r) => r.code === code && r.questionMs === 6000 && r.level === "easy"));
+  check("rooms list", Array.isArray(roomsList.rooms) && roomsList.rooms.some((r) => r.code === code && r.questionMs === 6000 && r.level === "easy" && r.killer === true));
   check("anonymous room list is refused", (await fetch(base + "/api/rooms")).status === 401);
 
   check("bob joins", Boolean((await api("/api/party/join", { code }, "bob")).code));
@@ -192,6 +192,7 @@ try {
   let s = await waitPhase(code, "question");
   check("question phase with sanitized payload", s.question && s.question.answer === undefined && s.question.source === undefined && s.question.options.length >= 2);
   check("party level is exposed", s.level === "easy");
+  check("party killer mode is exposed", s.killer === true);
   check("out-of-range answer is rejected", Boolean((await api("/api/answer", { code, answer: 99 }, "alice")).error));
 
   check("non-host cannot pause", !(await api("/api/party/pause", { code }, "bob")).ok);
@@ -213,6 +214,7 @@ try {
     const original = catalogue.questions.find((q) => q.theme === s.question.theme && q.prompt === s.question.prompt && (q.visual ?? null) === (s.question.visual ?? null));
     check(`q${i + 1} shuffling preserves the correct option`, original && s.question.options[s.question.answer] === original.options[original.answer]);
     check(`q${i + 1} results include the submitted answer`, Object.values(s.results).every((r) => r.answer === null || Number.isInteger(r.answer) || typeof r.answer === "string"));
+    check(`q${i + 1} killer penalties`, Object.values(s.results).every((r) => r.correct || !r.answered || r.gained === -50));
     if (i < 5) await api("/api/party/next", { code }, "alice");
   }
 
