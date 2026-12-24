@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useRoomState } from "./useEvents.js";
+import useWakeLock from "./useWakeLock.js";
 import QuestionVisual from "./question/index.jsx";
 import TimerBar from "./TimerBar.jsx";
 import AuthCard from "./AuthCard.jsx";
@@ -43,6 +44,7 @@ export default function PlayerPad() {
   const kicked = Boolean(state?.kicked?.includes(user));
   const phase = state?.phase;
   const mode = state?.mode;
+  useWakeLock(Boolean(user && state && !kicked && (phase === "question" || phase === "reveal" || phase === "paused")));
 
   const run = async (key, action) => {
     if (busy) return;
@@ -315,7 +317,16 @@ export default function PlayerPad() {
 
       {inQuestion && (
         <div className="question-wrap stack">
-          {!revealed && <TimerBar deadline={q.deadline} total={q.total} paused={state.paused} remaining={q.remaining} />}
+          {!revealed && (
+            <TimerBar
+              deadline={q.deadline}
+              total={q.total}
+              paused={state.paused}
+              remaining={q.remaining}
+              vibrate={!spectating && !myAnswered}
+              questionId={state.qIndex}
+            />
+          )}
           {state.paused && <p className="notice">⏸ Pause par l'hôte…</p>}
           {spectating && <p className="notice">👀 Mode spectateur — les réponses sont désactivées.</p>}
 
