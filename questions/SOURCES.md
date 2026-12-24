@@ -12,4 +12,5 @@ These questions stay under CC BY-SA 4.0: anyone redistributing them must keep th
 
 - Other text questions were written for Kuizz.
 - Audio questions reference Deezer track ids; no audio is stored in the repository.
+- Wikipedia-sourced questions: see `WIKIPEDIA_SOURCES.md`.
 - Images: see `IMAGE_SOURCES.md`.

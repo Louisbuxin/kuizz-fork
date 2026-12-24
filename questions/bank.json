@@ -55625,6 +55625,1696 @@
         "Bill Withers"
       ],
       "answer": 1
+    },
+    {
+      "theme": "science",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Dans quel organe de la plante la photosynthèse a-t-elle principalement lieu ?",
+      "options": [
+        "La feuille",
+        "La racine",
+        "La tige",
+        "La fleur"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "science",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel pigment capte l’énergie lumineuse lors de la photosynthèse ?",
+      "options": [
+        "La kératine",
+        "La chlorophylle",
+        "L’hémoglobine",
+        "La mélanine"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "science",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel gaz est libéré comme sous-produit de la photosynthèse oxygénique ?",
+      "options": [
+        "Le dioxyde de carbone",
+        "Le méthane",
+        "Le dioxygène",
+        "Le diazote"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "science",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Dans quelle structure des chloroplastes se trouvent les centres réactionnels chez les plantes ?",
+      "options": [
+        "La membrane des thylakoïdes",
+        "Le noyau",
+        "La vacuole",
+        "La paroi cellulaire"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "science",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Comment appelle-t-on la série de réactions qui fixe le carbone sans dépendre directement de la lumière ?",
+      "options": [
+        "La fermentation lactique",
+        "Le cycle de Calvin",
+        "Le cycle de Krebs",
+        "La glycolyse"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "science",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelles molécules produites lors des réactions dépendantes de la lumière sont utilisées dans le cycle de Calvin ?",
+      "options": [
+        "Le glucose et l’oxygène",
+        "Les lipides et les protéines",
+        "Le NADPH et l’ATP",
+        "L’ADN et l’ARN"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "science",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel organisme est à l’origine de la Grande Oxydation ?",
+      "options": [
+        "Les champignons",
+        "Les protozoaires",
+        "Les virus",
+        "Les cyanobactéries"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "science",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel composé est réduit par la photosynthèse végétale pour produire des glucides ?",
+      "options": [
+        "Le dioxyde de carbone",
+        "Le dioxygène",
+        "Le diazote",
+        "Le méthane"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "science",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Comment appelle-t-on les molécules carbonées fabriquées par photosynthèse ?",
+      "options": [
+        "Les enzymes",
+        "Les photosynthétats",
+        "Les phospholipides",
+        "Les nucléotides"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "science",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Vers quelle période la Grande Oxydation est-elle située ?",
+      "options": [
+        "Il y a environ 240 millions d’années",
+        "Il y a environ 24 milliards d’années",
+        "Il y a environ 2,4 milliards d’années",
+        "Il y a environ 2,4 millions d’années"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "space",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Dans quel bras de la Voie lactée se trouve le Système solaire ?",
+      "options": [
+        "Le bras d’Orion",
+        "Le bras de Persée",
+        "Le bras du Cygne",
+        "Le bras du Sagittaire"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "space",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Comment appelle-t-on les quatre planètes rocheuses proches du Soleil ?",
+      "options": [
+        "Les géantes de glaces",
+        "Les planètes telluriques",
+        "Les géantes gazeuses",
+        "Les planètes naines"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "space",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle planète naine se trouve dans la ceinture d’astéroïdes ?",
+      "options": [
+        "Éris",
+        "Hauméa",
+        "Cérès",
+        "Pluton"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "space",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelles sont les deux géantes gazeuses du Système solaire ?",
+      "options": [
+        "Jupiter et Saturne",
+        "Uranus et Neptune",
+        "La Terre et Mars",
+        "Vénus et Mercure"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "space",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelles sont les deux géantes de glaces du Système solaire ?",
+      "options": [
+        "Cérès et Pluton",
+        "Uranus et Neptune",
+        "Jupiter et Saturne",
+        "La Terre et Mars"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "space",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle ceinture de petits corps glacés se trouve juste au-delà de l’orbite de Neptune ?",
+      "options": [
+        "La ceinture de Van Allen",
+        "La ceinture de radiation",
+        "La ceinture de Kuiper",
+        "La ceinture d’astéroïdes"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "space",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle part de la masse du Système solaire est concentrée dans le Soleil ?",
+      "options": [
+        "Environ 50 %",
+        "Environ 75 %",
+        "Environ 90 %",
+        "Environ 99,85 %"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "space",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quand le Système solaire s’est-il formé ?",
+      "options": [
+        "Il y a environ 4,6 milliards d’années",
+        "Il y a environ 4,6 millions d’années",
+        "Il y a environ 460 millions d’années",
+        "Il y a environ 46 milliards d’années"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "space",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle limite correspond à l’arrêt des vents solaires face au milieu interstellaire ?",
+      "options": [
+        "L’horizon des événements",
+        "L’héliopause",
+        "La photosphère",
+        "La magnétopause terrestre"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "space",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel nuage hypothétique pourrait être la source des comètes à longue période ?",
+      "options": [
+        "Le nuage moléculaire d’Orion",
+        "La ceinture de Kuiper",
+        "Le nuage de Oort",
+        "Le nuage de Magellan"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "canada",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Combien de territoires compte le Canada, en plus de ses dix provinces ?",
+      "options": [
+        "Trois",
+        "Deux",
+        "Cinq",
+        "Sept"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "canada",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelles langues sont officielles dans tout le Canada ?",
+      "options": [
+        "L’anglais et le chinois",
+        "L’anglais et le français",
+        "L’anglais et l’espagnol",
+        "Le français et l’allemand"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "canada",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel pays est plus grand que le Canada en superficie ?",
+      "options": [
+        "Le Brésil",
+        "L’Australie",
+        "La Russie",
+        "Les États-Unis"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "canada",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle frontière terrestre binationale est la plus longue du monde ?",
+      "options": [
+        "Celle entre le Canada et les États-Unis",
+        "Celle entre la France et l’Espagne",
+        "Celle entre la Russie et la Chine",
+        "Celle entre l’Inde et le Pakistan"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "canada",
+      "level": "medium",
+      "type": "text",
+      "prompt": "À quelle date la Confédération canadienne a-t-elle commencé ?",
+      "options": [
+        "Le 1er juillet 1982",
+        "Le 1er juillet 1867",
+        "Le 1er janvier 1900",
+        "Le 11 novembre 1918"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "canada",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel texte de 1931 a accru la souveraineté du Canada ?",
+      "options": [
+        "Le traité de Paris",
+        "L’Acte de l’Amérique du Nord britannique",
+        "Le Statut de Westminster",
+        "La Loi constitutionnelle de 1982"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "canada",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel texte de 1982 a rompu les derniers liens juridiques avec le Parlement britannique ?",
+      "options": [
+        "Le Statut de Westminster",
+        "La Déclaration de Montréal",
+        "Le traité de Versailles",
+        "La Loi de 1982 sur le Canada"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "canada",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle province n’a pas signé la Loi de 1982 sur le Canada ?",
+      "options": [
+        "Le Québec",
+        "L’Ontario",
+        "La Colombie-Britannique",
+        "Le Nouveau-Brunswick"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "canada",
+      "level": "hard",
+      "type": "text",
+      "prompt": "De quel mot iroquois le nom Canada dérive-t-il ?",
+      "options": [
+        "Nunavut",
+        "Kanata",
+        "Kébec",
+        "Anishinaabe"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "canada",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelles sont les trois plus grandes régions métropolitaines citées pour le Canada ?",
+      "options": [
+        "Edmonton, Winnipeg et Halifax",
+        "Vancouver, Seattle et Portland",
+        "Toronto, Montréal et Vancouver",
+        "Ottawa, Calgary et Québec"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "history",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quand la Révolution française commence-t-elle traditionnellement ?",
+      "options": [
+        "Le 5 mai 1789",
+        "Le 14 juillet 1789",
+        "Le 9 novembre 1799",
+        "Le 4 juillet 1776"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "history",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Par quel événement la Révolution française se termine-t-elle traditionnellement ?",
+      "options": [
+        "La signature du traité de Versailles",
+        "Le coup d’État de Napoléon Bonaparte",
+        "La prise de la Bastille",
+        "L’exécution de Louis XVI"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "history",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel régime suit la monarchie absolue en 1792 ?",
+      "options": [
+        "La monarchie constitutionnelle",
+        "Le Consulat",
+        "La Première République",
+        "Le Second Empire"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "history",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel texte de 1789 proclame l’égalité des citoyens devant la loi ?",
+      "options": [
+        "La Déclaration des droits de l’homme et du citoyen",
+        "Le Code civil",
+        "La Charte de 1814",
+        "La Constitution de 1958"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "history",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Comment appelle-t-on la période de violence de 1793-1794 ?",
+      "options": [
+        "Le Consulat",
+        "La Terreur",
+        "Le Directoire",
+        "La Restauration"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "history",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel pamphlet de l’abbé Sieyès est associé à 1789 ?",
+      "options": [
+        "L’Esprit des lois",
+        "Candide",
+        "Qu’est-ce que le Tiers-État ?",
+        "Du contrat social"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "history",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle assemblée succède à l’Assemblée constituante dans la périodisation classique ?",
+      "options": [
+        "La Convention nationale",
+        "Le Directoire",
+        "Le Consulat",
+        "L’Assemblée législative"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "history",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel coup d’État met fin à la Révolution le 9 novembre 1799 ?",
+      "options": [
+        "Le 18 Brumaire",
+        "Le 9 Thermidor",
+        "Le 14 Juillet",
+        "Le 4 Septembre"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "history",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle guerre civile est notamment associée à la Terreur ?",
+      "options": [
+        "La guerre d’Algérie",
+        "La guerre de Vendée",
+        "La guerre de Cent Ans",
+        "La guerre de Crimée"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "history",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel régime Napoléon inaugure-t-il après le 18 Brumaire ?",
+      "options": [
+        "La Restauration",
+        "La monarchie de Juillet",
+        "Le Consulat",
+        "Le Directoire"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "history",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel titre le Sénat donne-t-il à Octave en 27 av. J.-C. ?",
+      "options": [
+        "Auguste",
+        "César",
+        "Consul",
+        "Romulus"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "history",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle bataille navale de 31 av. J.-C. oppose Octave à Marc Antoine ?",
+      "options": [
+        "Lépante",
+        "Actium",
+        "Trafalgar",
+        "Salamine"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "history",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Comment appelle-t-on le dernier empereur romain d’Occident déposé en 476 ?",
+      "options": [
+        "Théodose Ier",
+        "Dioclétien",
+        "Romulus Augustule",
+        "Constantin Ier"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "history",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle ville devient la capitale de l’Empire romain d’Orient ?",
+      "options": [
+        "Constantinople",
+        "Rome",
+        "Alexandrie",
+        "Athènes"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "history",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel empereur met fin à la proscription du christianisme ?",
+      "options": [
+        "Romulus Augustule",
+        "Constantin Ier",
+        "Auguste",
+        "Néron"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "history",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel empereur établit le christianisme comme religion d’État ?",
+      "options": [
+        "Dioclétien",
+        "Jules César",
+        "Théodose Ier",
+        "Constantin Ier"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "history",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Comment appelle-t-on le régime de pouvoir partagé mis en place pour renforcer l’Empire au IIIe siècle ?",
+      "options": [
+        "Le triumvirat",
+        "Le principat",
+        "Le dominat",
+        "La tétrarchie"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "history",
+      "level": "hard",
+      "type": "text",
+      "prompt": "En quelle année l’Empire romain d’Orient prend-il fin ?",
+      "options": [
+        "1453",
+        "476",
+        "395",
+        "1204"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "history",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Comment appelle-t-on la période de stabilité et de prospérité débutant avec Auguste ?",
+      "options": [
+        "La Renaissance",
+        "Le Haut-Empire",
+        "Le Bas-Empire",
+        "Le Moyen Âge"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "history",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle dynastie succède aux Julio-Claudiens dans les périodes impériales ?",
+      "options": [
+        "Les Sévères",
+        "Les Tétrarques",
+        "Les Flaviens",
+        "Les Antonins"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "arts",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Dans quelle région italienne Léonard de Vinci est-il né ?",
+      "options": [
+        "La Toscane",
+        "La Lombardie",
+        "La Vénétie",
+        "La Sicile"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "arts",
+      "level": "easy",
+      "type": "text",
+      "prompt": "En quelle année Léonard de Vinci est-il mort ?",
+      "options": [
+        "1492",
+        "1519",
+        "1452",
+        "1600"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "arts",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Dans quelle ville française Léonard de Vinci est-il mort ?",
+      "options": [
+        "Lyon",
+        "Avignon",
+        "Amboise",
+        "Paris"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "arts",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Dans quel atelier florentin Léonard a-t-il été apprenti ?",
+      "options": [
+        "Celui d’Andrea del Verrocchio",
+        "Celui de Michel-Ange",
+        "Celui de Raphaël",
+        "Celui de Botticelli"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "arts",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel duc de Milan employait Léonard comme ingénieur ?",
+      "options": [
+        "César Borgia",
+        "Ludovic Sforza",
+        "Laurent de Médicis",
+        "François Ier"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "arts",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel roi de France invite Léonard en 1516 ?",
+      "options": [
+        "Henri IV",
+        "Charles VIII",
+        "François Ier",
+        "Louis XII"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "arts",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel élève et ami hérite des notes et dessins de Léonard ?",
+      "options": [
+        "Salai",
+        "Botticelli",
+        "Le Pérugin",
+        "Francesco Melzi"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "arts",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Comment appelle-t-on le concept d’homme universel associé à Léonard ?",
+      "options": [
+        "L’uomo universale",
+        "L’homo faber",
+        "L’homo ludens",
+        "L’homo economicus"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "arts",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel ensemble de notes et de traités est associé à Léonard de Vinci ?",
+      "options": [
+        "Le Codex Sinaiticus",
+        "Le Codex Atlanticus",
+        "Le Code de Hammurabi",
+        "Le Codex Mendoza"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "arts",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel tableau Léonard emporte-t-il probablement en France ?",
+      "options": [
+        "La Vierge aux rochers",
+        "L’Homme de Vitruve",
+        "La Joconde",
+        "La Cène"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "animals",
+      "level": "easy",
+      "type": "text",
+      "prompt": "À quel ordre appartiennent les chauves-souris ?",
+      "options": [
+        "Les chiroptères",
+        "Les rongeurs",
+        "Les primates",
+        "Les carnivores"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "animals",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel type de vol distingue les chauves-souris des autres mammifères ?",
+      "options": [
+        "Le vol à réaction",
+        "Le vol actif",
+        "Le vol plané",
+        "Le vol stationnaire"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "animals",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel mécanisme les microchiroptères insectivores utilisent-ils surtout pour se diriger ?",
+      "options": [
+        "L’odorat uniquement",
+        "L’électroréception",
+        "L’écholocation",
+        "La vision uniquement"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "animals",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Comment les microchiroptères repèrent-ils leurs proies dans l’obscurité ?",
+      "options": [
+        "En émettant des ultrasons et en captant leur réflexion",
+        "En détectant les champs électriques",
+        "En suivant les étoiles",
+        "En écoutant les infrasons des plantes"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "animals",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Sur quels sens les mégachiroptères s’appuient-ils davantage ?",
+      "options": [
+        "Le toucher et le goût",
+        "La vue et l’odorat",
+        "L’écholocation et l’électroréception",
+        "L’ouïe et la magnétoréception"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "animals",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle particularité forme l’aile d’une chauve-souris ?",
+      "options": [
+        "Des écailles",
+        "Une coquille",
+        "Une membrane de peau entre le corps, les membres et les doigts",
+        "Des plumes"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "animals",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Que signifie littéralement le mot chiroptère ?",
+      "options": [
+        "Souris volante",
+        "Oiseau nocturne",
+        "Pierre volante",
+        "Mains ailées"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "animals",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel ordre de grandeur correspond au nombre d’espèces de chauves-souris ?",
+      "options": [
+        "Environ 1 400",
+        "Environ 140",
+        "Environ 14 000",
+        "Environ 6 500"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "animals",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel groupe de mammifères compte plus d’espèces que les chiroptères ?",
+      "options": [
+        "Les marsupiaux",
+        "Les rongeurs",
+        "Les primates",
+        "Les carnivores"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "animals",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Qui a employé l’appellation cheiroptère en 1798 ?",
+      "options": [
+        "Carl von Linné",
+        "Aristote",
+        "Georges Cuvier",
+        "Charles Darwin"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "quebec",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle province canadienne a le français comme unique langue officielle ?",
+      "options": [
+        "Le Québec",
+        "Le Nouveau-Brunswick",
+        "L’Ontario",
+        "Le Manitoba"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "quebec",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel fleuve relie les Grands Lacs à l’océan Atlantique en traversant le Québec ?",
+      "options": [
+        "Le Mackenzie",
+        "Le Saint-Laurent",
+        "Le Mississippi",
+        "Le Fraser"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "quebec",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle est la ville la plus peuplée du Québec ?",
+      "options": [
+        "Sherbrooke",
+        "Trois-Rivières",
+        "Montréal",
+        "Québec"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "quebec",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle est la deuxième province la plus peuplée du Canada ?",
+      "options": [
+        "Le Québec",
+        "L’Ontario",
+        "La Colombie-Britannique",
+        "L’Alberta"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "quebec",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle subdivision territoriale du Canada est plus vaste que le Québec ?",
+      "options": [
+        "Le Nouveau-Brunswick",
+        "Le Nunavut",
+        "L’Ontario",
+        "Terre-Neuve-et-Labrador"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "quebec",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel système politique inspire le gouvernement du Québec ?",
+      "options": [
+        "La confédération suisse",
+        "La république présidentielle",
+        "Le système de Westminster",
+        "Le système soviétique"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "quebec",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel type de droit privé domine au Québec ?",
+      "options": [
+        "La common law uniquement",
+        "Le droit coutumier germanique",
+        "Le droit canonique",
+        "Le droit civiliste"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "quebec",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Que signifie le vocable Québec en langue algonquine ?",
+      "options": [
+        "Là où le fleuve se rétrécit",
+        "La terre des grands lacs",
+        "Le pays des mille collines",
+        "Le village du nord"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "quebec",
+      "level": "hard",
+      "type": "text",
+      "prompt": "À quelle date la ville de Québec a-t-elle été fondée ?",
+      "options": [
+        "Le 24 juin 1977",
+        "Le 3 juillet 1608",
+        "Le 7 septembre 1535",
+        "Le 1er juillet 1867"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "quebec",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel document statutaire québécois concerne la langue ?",
+      "options": [
+        "La Charte canadienne des droits et libertés",
+        "La Loi sur le cinéma",
+        "La Charte de la langue française",
+        "Le Code civil du Québec"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "harry_potter",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Dans quel pays se trouve Poudlard ?",
+      "options": [
+        "L’Écosse",
+        "L’Angleterre",
+        "L’Irlande",
+        "Le pays de Galles"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "harry_potter",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Comment s’appelle l’école Poudlard en version originale ?",
+      "options": [
+        "Ilvermorny",
+        "Hogwarts",
+        "Beauxbatons",
+        "Durmstrang"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "harry_potter",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel objet répartit les élèves dans les maisons ?",
+      "options": [
+        "La Carte du Maraudeur",
+        "La Baguette de sureau",
+        "Le Choixpeau magique",
+        "Le Miroir du Riséd"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "harry_potter",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Combien d’étages possède le château de Poudlard ?",
+      "options": [
+        "Sept",
+        "Trois",
+        "Cinq",
+        "Douze"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "harry_potter",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quels sont les quatre fondateurs de Poudlard ?",
+      "options": [
+        "James Potter, Lily Potter, Sirius Black et Remus Lupin",
+        "Godric Gryffondor, Helga Poufsouffle, Rowena Serdaigle et Salazar Serpentard",
+        "Albus Dumbledore, Minerva McGonagall, Filius Flitwick et Pomona Chourave",
+        "Harry Potter, Ron Weasley, Hermione Granger et Drago Malefoy"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "harry_potter",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle maison est associée à Helga Poufsouffle ?",
+      "options": [
+        "Serdaigle",
+        "Serpentard",
+        "Poufsouffle",
+        "Gryffondor"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "harry_potter",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui a créé la Salle sur demande et les escaliers mouvants ?",
+      "options": [
+        "Godric Gryffondor",
+        "Helga Poufsouffle",
+        "Salazar Serpentard",
+        "Rowena Serdaigle"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "harry_potter",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel objet Helena Serdaigle vole-t-elle à sa mère ?",
+      "options": [
+        "Le diadème de Rowena",
+        "La coupe de Poufsouffle",
+        "L’épée de Gryffondor",
+        "Le médaillon de Serpentard"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "harry_potter",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Comment s’appelle le fantôme d’Helena Serdaigle ?",
+      "options": [
+        "Myrtle Gémissante",
+        "La Dame grise",
+        "Nick Quasi-Sans-Tête",
+        "Le Baron sanglant"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "harry_potter",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel monstre Salazar Serpentard a-t-il enfermé dans la Chambre des secrets ?",
+      "options": [
+        "Un acromantule",
+        "Un hippogriffe",
+        "Un basilic",
+        "Un détraqueur"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "food",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle plante produit le safran ?",
+      "options": [
+        "Crocus sativus",
+        "Curcuma longa",
+        "Colchicum autumnale",
+        "Crocus vernus"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "food",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle partie de la fleur est récoltée pour faire le safran ?",
+      "options": [
+        "Les graines",
+        "Les stigmates",
+        "Les pétales",
+        "Les racines"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "food",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle couleur la crocine donne-t-elle aux plats contenant du safran ?",
+      "options": [
+        "Une couleur verte",
+        "Une couleur noire",
+        "Une couleur jaune-or",
+        "Une couleur bleue"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "food",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Combien de stigmates rouges sont prélevés sur chaque fleur de Crocus sativus ?",
+      "options": [
+        "Trois",
+        "Un",
+        "Six",
+        "Douze"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "food",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel composé est associé au parfum du safran ?",
+      "options": [
+        "La vanilline",
+        "Le safranal",
+        "La capsaïcine",
+        "Le menthol"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "food",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel composé contribue au goût amer du safran ?",
+      "options": [
+        "La chlorophylle",
+        "Le gluten",
+        "La picrocrocine",
+        "La crocine"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "food",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel surnom est parfois donné au safran ?",
+      "options": [
+        "L’or blanc",
+        "L’épice bleue",
+        "Le poivre royal",
+        "L’or rouge"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "food",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Pourquoi Crocus sativus dépend-il de l’humain pour se reproduire ?",
+      "options": [
+        "Il est triploïde stérile et ne produit pas de graines viables",
+        "Il n’a pas de fleurs",
+        "Il pousse uniquement sous l’eau",
+        "Il perd ses feuilles en automne"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "food",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle plante toxique ressemble au crocus à safran ?",
+      "options": [
+        "Le pissenlit",
+        "Le colchique d’automne",
+        "Le tournesol",
+        "Le coquelicot"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "food",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Combien de fleurs faut-il environ pour obtenir 1 kg de safran sec ?",
+      "options": [
+        "Environ 15 000",
+        "Environ 1 500 000",
+        "Environ 150 000",
+        "Environ 1 500"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "computing",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Que signifie l’acronyme CSS ?",
+      "options": [
+        "Cascading Style Sheets",
+        "Computer Style System",
+        "Creative Style Syntax",
+        "Common Style Sheet"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "computing",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quels types de documents CSS permet-il de mettre en forme ?",
+      "options": [
+        "Les protocoles HTTP et FTP",
+        "Les documents HTML et XML",
+        "Les documents SQL et Python",
+        "Les fichiers JPEG et PNG"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "computing",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel organisme publie les standards CSS ?",
+      "options": [
+        "L’IEEE",
+        "L’IETF",
+        "Le W3C",
+        "L’ISO"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "computing",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Dans quelle décennie CSS a-t-il été introduit ?",
+      "options": [
+        "Les années 1990",
+        "Les années 1980",
+        "Les années 2000",
+        "Les années 2010"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "computing",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui est l’auteur de la proposition Cascading HTML Style Sheets ?",
+      "options": [
+        "Brendan Eich",
+        "Håkon Wium Lie",
+        "Tim Berners-Lee",
+        "Marc Andreessen"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "computing",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel navigateur a introduit des éléments HTML de présentation en 1994-1995 ?",
+      "options": [
+        "Viola",
+        "Harmony",
+        "Netscape Navigator",
+        "Mosaic"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "computing",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel langage décrit le contenu et les hyperliens, tandis que CSS décrit la présentation ?",
+      "options": [
+        "CSS",
+        "SQL",
+        "HTTP",
+        "HTML"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "computing",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle date est associée à la première version de CSS dans l’article ?",
+      "options": [
+        "Le 17 décembre 1996",
+        "Le 17 décembre 1989",
+        "Le 1er janvier 2000",
+        "Le 4 avril 1994"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "computing",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Comment appelle-t-on la proposition de Pei Wei mentionnée dans l’histoire du CSS ?",
+      "options": [
+        "CSS3",
+        "Stylesheet proposal",
+        "CHSS",
+        "HTML+"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "computing",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel terme désigne la feuille de style que le premier navigateur WorldWideWeb permettait déjà d’utiliser ?",
+      "options": [
+        "Une feuille de route",
+        "Une feuille de style imprimeur",
+        "Une feuille de style utilisateur",
+        "Une feuille de calcul"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "inventions",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Qui est le principal inventeur du World Wide Web ?",
+      "options": [
+        "Tim Berners-Lee",
+        "Robert Cailliau",
+        "Bill Gates",
+        "Steve Jobs"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "inventions",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Dans quel organisme le Web a-t-il été inventé ?",
+      "options": [
+        "Le CNRS",
+        "Le CERN",
+        "La NASA",
+        "Le MIT"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "inventions",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelles années sont associées à l’invention du Web ?",
+      "options": [
+        "2000-2001",
+        "1979-1980",
+        "1989-1990",
+        "1969-1970"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "inventions",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle technologie permet de naviguer entre les pages du Web ?",
+      "options": [
+        "Les hyperliens",
+        "Les compilateurs",
+        "Les disquettes",
+        "Les imprimantes"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "inventions",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel protocole transfère couramment les ressources du Web ?",
+      "options": [
+        "DNS",
+        "HTTP",
+        "FTP",
+        "SMTP"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "inventions",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Que signifie URL ?",
+      "options": [
+        "Unified Resource Language",
+        "User Resource Location",
+        "Uniform Resource Locator",
+        "Universal Reference Link"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "inventions",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel langage décrit le contenu d’un document Web et ses hyperliens ?",
+      "options": [
+        "HTTP",
+        "URL",
+        "CSS",
+        "HTML"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "inventions",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Qui a épaulé Tim Berners-Lee dans l’invention du Web ?",
+      "options": [
+        "Robert Cailliau",
+        "Vint Cerf",
+        "Linus Torvalds",
+        "Marc Andreessen"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "inventions",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle variante de HTTP ajoute authentification et chiffrement ?",
+      "options": [
+        "SSH",
+        "HTTPS",
+        "HTTP/0.9",
+        "FTP"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "inventions",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel organisme préconise l’écriture World Wide Web sans trait d’union ?",
+      "options": [
+        "L’ISO",
+        "L’IETF",
+        "Le W3C",
+        "Le CERN"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "arts",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Dans quel pays l’impressionnisme est-il apparu ?",
+      "options": [
+        "La France",
+        "L’Italie",
+        "L’Espagne",
+        "Les Pays-Bas"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "arts",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel tableau de Monet a donné son nom au mouvement impressionniste ?",
+      "options": [
+        "La Nuit étoilée",
+        "Impression, soleil levant",
+        "Le Déjeuner sur l’herbe",
+        "Les Nymphéas"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "arts",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel journaliste a inventé le terme impressionnisme ?",
+      "options": [
+        "Gustave Caillebotte",
+        "Paul Durand-Ruel",
+        "Louis Leroy",
+        "Émile Zola"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "arts",
+      "level": "medium",
+      "type": "text",
+      "prompt": "En quelle année la première exposition impressionniste indépendante a-t-elle eu lieu ?",
+      "options": [
+        "1874",
+        "1863",
+        "1880",
+        "1886"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "arts",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel artiste est chef de file de l’avant-garde dans les années 1860 sans exposer avec les impressionnistes ?",
+      "options": [
+        "Auguste Renoir",
+        "Édouard Manet",
+        "Claude Monet",
+        "Edgar Degas"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "arts",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel marchand a joué un rôle crucial dans la diffusion de l’impressionnisme ?",
+      "options": [
+        "Léon Gambetta",
+        "Gustave Caillebotte",
+        "Paul Durand-Ruel",
+        "Louis Leroy"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "arts",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle peintre a contribué à exporter le mouvement aux États-Unis à partir de 1886 ?",
+      "options": [
+        "Berthe Morisot",
+        "Marie Bracquemond",
+        "Eva Gonzalès",
+        "Mary Cassatt"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "arts",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel lieu est associé aux premières toiles de Monet et Renoir en 1869 ?",
+      "options": [
+        "L’île de la Grenouillère",
+        "Le Louvre",
+        "Montmartre",
+        "Le château de Versailles"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "arts",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel critique a soutenu l’impressionnisme à partir de 1880 ?",
+      "options": [
+        "Charles Baudelaire",
+        "Émile Zola",
+        "Louis Leroy",
+        "Jules Michelet"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "arts",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quels peintres sont associés à l’École de Barbizon dans les influences des impressionnistes ?",
+      "options": [
+        "Pablo Picasso et Georges Braque",
+        "Vincent van Gogh et Paul Gauguin",
+        "Théodore Rousseau et Jean-François Millet",
+        "Léonard de Vinci et Raphaël"
+      ],
+      "answer": 2
     }
   ]
 }
