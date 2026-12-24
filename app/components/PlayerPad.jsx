@@ -35,6 +35,7 @@ export default function PlayerPad() {
   const [busy, setBusy] = useState("");
   const [textAnswer, setTextAnswer] = useState("");
   const [choice, setChoice] = useState(null);
+  const [animating, setAnimating] = useState(false);
   const { state, error: roomError, connected } = useRoomState(code);
   const me = state?.players.find((p) => p.name === user);
   const joined = Boolean(me);
@@ -124,7 +125,8 @@ export default function PlayerPad() {
   }
 
   const q = state.question;
-  const myAnswered = Boolean(q && q.answered.includes(user));
+  // The local choice locks the screen at once, without waiting for the server to echo it.
+  const myAnswered = Boolean(q && (choice !== null || q.answered.includes(user)));
   const result = state.results?.[user];
   const spectating = !me;
   const themeName = (id) => themes.find((t) => t.id === id)?.name ?? id;
@@ -137,8 +139,13 @@ export default function PlayerPad() {
   });
 
   const submitAnswer = (answer) => run(`answer-${answer}`, async () => {
-    await api("/api/answer", { code, answer });
     setChoice(answer);
+    try {
+      await api("/api/answer", { code, answer });
+    } catch (error) {
+      setChoice(null);
+      throw error;
+    }
   });
 
   const startDuel = () => {
@@ -150,6 +157,24 @@ export default function PlayerPad() {
     await api(state.mode === "duel" ? "/api/duel/cancel" : "/api/party/leave", { code });
     window.location.href = "/";
   });
+
+  const quitGame = () => {
+    if (spectating) {
+      window.location.href = "/";
+      return;
+    }
+    const duel = state.mode === "duel";
+    const warning = duel
+      ? "Quitter le duel ? Il sera compté comme une défaite."
+      : state.host === user
+        ? "Quitter la partie ? Elle sera fermée pour tous les joueurs."
+        : "Quitter la partie ? Tu ne pourras plus y répondre.";
+    if (!window.confirm(warning)) return;
+    run("quit", async () => {
+      await api(duel ? "/api/duel/forfeit" : "/api/party/leave", { code });
+      window.location.href = "/";
+    });
+  };
 
   const kickPlayer = (name) => {
     if (!window.confirm(`Expulser ${name} de la partie ?`)) return;
@@ -169,16 +194,64 @@ export default function PlayerPad() {
     });
   };
 
-  const hostPlayerControls = state.mode === "party" && state.host === user && state.players.length > 1 ? (
-    <details className="host-players">
-      <summary>Gérer les joueurs</summary>
-      {state.players.filter((p) => p.name !== user).map((p) => (
-        <div className="host-player-row" key={p.name}>
-          <span>{p.name}</span>
-          <button className="ghost kick-button" onClick={() => kickPlayer(p.name)} disabled={Boolean(busy)}>Expulser</button>
-        </div>
-      ))}
-    </details>
+  const control = (action) => run(action, () => api(`/api/party/${action}`, { code }));
+
+  const startParty = () => {
+    if (state.players.some((p) => !p.theme) && !window.confirm("Des thèmes n'ont pas été choisis. Les attribuer aléatoirement et lancer ?")) return;
+    control("start");
+  };
+
+  const endGame = () => {
+    if (window.confirm("Terminer la partie maintenant ? Le classement final s'affichera.")) control("end");
+  };
+
+  const cancelParty = () => {
+    if (!window.confirm("Annuler la partie pour tous les joueurs ?")) return;
+    run("cancel", async () => {
+      await api("/api/party/leave", { code });
+      window.location.href = "/";
+    });
+  };
+
+  const isHost = state.mode === "party" && state.host === user;
+  const hostControls = isHost ? (
+    <>
+      <button className="ghost" onClick={() => setAnimating((open) => !open)} aria-expanded={animating}>
+        🎙️ {animating ? "Fermer le mode animateur" : "Mode animateur"}
+      </button>
+      {animating && (
+        <section className="card host-panel">
+          <h3>Mode animateur</h3>
+          {state.phase === "lobby" ? (
+            <>
+              <button onClick={startParty} disabled={Boolean(busy)}>Lancer la partie ▶</button>
+              <button className="ghost" onClick={cancelParty} disabled={Boolean(busy)}>Annuler la partie</button>
+            </>
+          ) : (
+            <>
+              <button className="ghost" onClick={() => control(state.phase === "paused" ? "resume" : "pause")} disabled={Boolean(busy)}>
+                {state.phase === "paused" ? "▶ Reprendre" : "⏸ Pause"}
+              </button>
+              <button onClick={() => control("next")} disabled={Boolean(busy) || state.phase === "paused"}>
+                {state.phase === "question" ? "Révéler la réponse" : "Question suivante ▶"}
+              </button>
+              <button className="pink" onClick={endGame} disabled={Boolean(busy)}>Terminer la partie</button>
+            </>
+          )}
+          {state.players.length > 1 && (
+            <details className="host-players">
+              <summary>Gérer les joueurs</summary>
+              {state.players.filter((p) => p.name !== user).map((p) => (
+                <div className="host-player-row" key={p.name}>
+                  <span>{p.name}</span>
+                  <button className="ghost kick-button" onClick={() => kickPlayer(p.name)} disabled={Boolean(busy)}>Expulser</button>
+                </div>
+              ))}
+            </details>
+          )}
+        </section>
+      )}
+    </>
   ) : null;
 
   const inQuestion = (state.phase === "question" || state.phase === "reveal" || state.phase === "paused") && Boolean(q);
@@ -203,7 +276,7 @@ export default function PlayerPad() {
               ? `⚔️ Duel${state.players.find((p) => p.name !== user) ? ` contre ${state.players.find((p) => p.name !== user).name}` : ""}`
               : spectating ? "Entrée dans le lobby…" : "Choisis ton thème"}
           </h2>
-          <p className="center">{state.numQuestions} questions · Niveau : {LEVELS[state.level] ?? "Tous"}</p>
+          <p className="center">{state.numQuestions} questions · Niveau : {LEVELS[state.level] ?? LEVELS.medium}</p>
           {spectating && <p className="center">Si la salle ne te rejoint pas automatiquement, vérifie le code ou réessaie.</p>}
           {!spectating && (
             <div className="theme-grid">
@@ -233,7 +306,7 @@ export default function PlayerPad() {
               <button className="ghost" onClick={leaveLobby} disabled={Boolean(busy)}>Quitter la partie</button>
             </>
           ) : null}
-          {hostPlayerControls}
+          {hostControls}
         </div>
       )}
 
@@ -336,13 +409,15 @@ export default function PlayerPad() {
               )}
             </>
           )}
-          {hostPlayerControls}
+          {hostControls}
+          <button className="ghost small-button self-center" onClick={quitGame} disabled={Boolean(busy)}>Quitter la partie</button>
         </div>
       )}
 
       {state.phase === "ended" && state.final && (
         <div className="stack center">
           <h2 className="title-l">{state.mode === "duel" ? "⚔️ Résultat du duel" : "🏁 Classement"}</h2>
+          {state.final.forfeit && <p>{state.final.forfeit} a quitté le duel.</p>}
           {state.final.draw ? (
             <p className="notice">🤝 Égalité : {state.final.winners.join(" et ")}</p>
           ) : state.final.winner ? (

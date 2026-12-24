@@ -171,7 +171,7 @@ test("party question count is capped at 50 on the server", () => {
   }
 });
 
-test("party level filters every drawn question and falls back to all levels", () => {
+test("party level filters every drawn question and defaults to medium", () => {
   for (const level of ["easy", "medium", "hard"]) {
     const room = party.create({ username: "alice", numQuestions: 20, questionMs: 1000, level });
     try {
@@ -187,8 +187,8 @@ test("party level filters every drawn question and falls back to all levels", ()
   }
   const room = party.create({ username: "alice", numQuestions: 3, questionMs: 1000, level: "expert" });
   try {
-    assert.equal(room.meta.level, null);
-    assert.equal(publicState(room).level, null);
+    assert.equal(room.meta.level, "medium");
+    assert.equal(publicState(room).level, "medium");
   } finally {
     clearTimers(room);
     rooms.delete(room.code);

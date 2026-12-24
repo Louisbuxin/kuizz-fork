@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { useEvents } from "./useEvents.js";
 import AuthCard from "./AuthCard.jsx";
-import NotifyToggle from "./NotifyToggle.jsx";
 import Header from "./Header.jsx";
 import Logo from "./Logo.jsx";
 import Modal from "./Modal.jsx";
@@ -23,7 +22,7 @@ const LEVELS = {
   hard: "Difficile",
 };
 
-const LEVEL_OPTIONS = [["all", "Tous"], ...Object.entries(LEVELS)];
+const LEVEL_OPTIONS = Object.entries(LEVELS);
 
 async function api(path, data) {
   const r = await fetch(path, {
@@ -42,7 +41,7 @@ export default function Home() {
   const [authLoading, setAuthLoading] = useState(true);
   const [numQ, setNumQ] = useState(10);
   const [qTimeout, setQTimeout] = useState(20);
-  const [partyLevel, setPartyLevel] = useState("all");
+  const [partyLevel, setPartyLevel] = useState("medium");
   const [partyCode, setPartyCode] = useState(null);
   const [live, setLive] = useState([]);
   const [joinCode, setJoinCode] = useState("");
@@ -51,9 +50,10 @@ export default function Home() {
   const [suggestOpen, setSuggestOpen] = useState(false);
   const [suggestActive, setSuggestActive] = useState(0);
   const [duelNum, setDuelNum] = useState(10);
-  const [duelLevel, setDuelLevel] = useState("all");
+  const [duelLevel, setDuelLevel] = useState("medium");
   const [incoming, setIncoming] = useState([]);
   const [activeDuels, setActiveDuels] = useState([]);
+  const [sent, setSent] = useState([]);
   const [notice, setNotice] = useState("");
   const [board, setBoard] = useState([]);
   const [busy, setBusy] = useState("");
@@ -111,6 +111,7 @@ export default function Home() {
         setLive(rooms.rooms ?? []);
         setIncoming(duels.challenges ?? []);
         setActiveDuels(duels.active ?? []);
+        setSent(duels.sent ?? []);
       } catch {}
     };
     load();
@@ -154,7 +155,13 @@ export default function Home() {
           { from: ev.from, config: ev.config, expiresAt: ev.expiresAt },
         ]);
       }
-      if (ev.type === "declined") setNotice(`${ev.by} a refusé le duel`);
+      if (ev.type === "challenge-withdrawn") {
+        setIncoming((current) => current.filter((challenge) => challenge.from !== ev.from));
+      }
+      if (ev.type === "declined") {
+        setSent((current) => current.filter((challenge) => challenge.to !== ev.by));
+        setNotice(`${ev.by} a refusé le duel`);
+      }
       if (ev.type === "duel-cancelled") setNotice(`${ev.by} a annulé le duel`);
       if (ev.type === "duel-start") window.location.href = `/play?code=${ev.code}`;
     },
@@ -166,6 +173,7 @@ export default function Home() {
     setAdmin(false);
     setIncoming([]);
     setActiveDuels([]);
+    setSent([]);
     setBoard([]);
     setLive([]);
     setPartyCode(null);
@@ -176,7 +184,7 @@ export default function Home() {
     const d = await api("/api/party/create", {
       numQuestions: Number(numQ),
       questionMs: Number(qTimeout) * 1000,
-      level: partyLevel === "all" ? null : partyLevel,
+      level: partyLevel,
     });
     setPartyCode(d.code);
   });
@@ -196,11 +204,9 @@ export default function Home() {
 
   const challenge = () => run("challenge", async () => {
     if (!chosen) throw new Error("Choisis un joueur qui existe dans la liste");
-    await api("/api/duel/challenge", {
-      to: chosen.name,
-      numQuestions: Number(duelNum),
-      level: duelLevel === "all" ? null : duelLevel,
-    });
+    const config = { numQuestions: Number(duelNum), level: duelLevel };
+    await api("/api/duel/challenge", { to: chosen.name, ...config });
+    setSent((current) => [...current.filter((item) => item.to !== chosen.name), { to: chosen.name, config }]);
     setNotice(`⚔️ Défi envoyé à ${chosen.name}`);
     setOpponent("");
     setModal(null);
@@ -238,6 +244,12 @@ export default function Home() {
       return;
     }
     if (!accept) setNotice("Défi refusé");
+  });
+
+  const withdraw = (challenge) => run(`withdraw-${challenge.to}`, async () => {
+    await api("/api/duel/withdraw", { to: challenge.to });
+    setSent((current) => current.filter((item) => item.to !== challenge.to));
+    setNotice("Invitation annulée");
   });
 
   if (authLoading) return <main className="auth-page"><p className="center">Chargement…</p></main>;
@@ -283,24 +295,26 @@ export default function Home() {
         <section className="card">
           <h2>Rejoindre une partie</h2>
           <button onClick={() => { setNotice(""); setModal("party"); }}>+ Créer une partie</button>
-          <form
-            className="join-code"
-            onSubmit={(event) => {
-              event.preventDefault();
-              if (joinCode.trim().length === 6) joinParty();
-            }}
-          >
-            <input
-              value={joinCode}
-              onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
-              placeholder="CODE"
-              aria-label="Code de la soirée"
-              maxLength={6}
-            />
-            <button type="submit" className="ghost" disabled={Boolean(busy) || joinCode.trim().length !== 6}>Rejoindre</button>
-          </form>
+          {live.length > 0 && (
+            <form
+              className="join-code"
+              onSubmit={(event) => {
+                event.preventDefault();
+                if (joinCode.trim().length === 6) joinParty();
+              }}
+            >
+              <input
+                value={joinCode}
+                onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
+                placeholder="CODE"
+                aria-label="Code de la soirée"
+                maxLength={6}
+              />
+              <button type="submit" className="ghost" disabled={Boolean(busy) || joinCode.trim().length !== 6}>Rejoindre</button>
+            </form>
+          )}
           <div className="room-list">
-            {live.length === 0 && <p className="small">Aucune soirée en cours — crées-en une !</p>}
+            {live.length === 0 && <p className="small">Aucune partie en cours.</p>}
             {live.map((r) => (
               <div key={r.code} className="room-item">
                 <b className="code">{r.code}</b>
@@ -318,7 +332,7 @@ export default function Home() {
           <h2>Duels en cours</h2>
           <button className="pink" onClick={() => { setNotice(""); setModal("duel"); }}>⚔️ Défier un ami</button>
           <div className="room-list">
-            {!activeDuels.length && !incoming.length && <p className="small">Aucun duel en cours.</p>}
+            {!activeDuels.length && !incoming.length && !sent.length && <p className="small">Aucun duel en cours.</p>}
             {activeDuels.map((duel) => (
               <div key={duel.code} className="room-item">
                 <b className="code">{duel.players.filter((name) => name !== user).join(", ")}</b>
@@ -327,11 +341,22 @@ export default function Home() {
               </div>
             ))}
           </div>
+          {sent.map((challenge) => (
+            <div key={challenge.to} className="room-item invite">
+              <b className="code">{challenge.to} 📨</b>
+              <span className="meta">
+                invitation envoyée · {challenge.config?.numQuestions ?? 10} questions · Niveau : {LEVELS[challenge.config?.level] ?? LEVELS.medium}
+              </span>
+              <span className="actions">
+                <button className="ghost" onClick={() => withdraw(challenge)} disabled={Boolean(busy)}>Annuler</button>
+              </span>
+            </div>
+          ))}
           {incoming.map((challenge) => (
             <div key={challenge.from} className="room-item invite">
               <b className="code">{challenge.from} 👋</b>
               <span className="meta">
-                te défie · {challenge.config?.numQuestions ?? 10} questions · Niveau : {LEVELS[challenge.config?.level] ?? "Tous"}
+                te défie · {challenge.config?.numQuestions ?? 10} questions · Niveau : {LEVELS[challenge.config?.level] ?? LEVELS.medium}
               </span>
               <span className="actions">
                 <button onClick={() => respond(challenge, true)} disabled={Boolean(busy)}>Accepter</button>
@@ -359,7 +384,6 @@ export default function Home() {
       </section>
 
       <footer className="footer-links">
-        <NotifyToggle />
         <a href="/gallery">🧪 Galerie</a>
         {admin && <a href="/logs">🧾 Logs admin</a>}
       </footer>
