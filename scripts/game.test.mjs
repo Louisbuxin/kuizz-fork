@@ -95,6 +95,35 @@ test("correct answers score using each player's own response time", (t) => {
   assert.equal(room.results.bob.gained, 80);
 });
 
+test("killer mode penalizes only answered wrong answers", () => {
+  for (const killer of [false, true]) {
+    const room = {
+      ...answerRoom(),
+      code: `P-KILLER-${killer}`,
+      mode: "party",
+      queue: [{}],
+      numQuestions: 1,
+      timers: [],
+      config: { questionMs: 10_000, revealMs: 5000, killer },
+      rounds: [],
+      meta: {},
+    };
+    room.current = { ...room.current, deadline: Date.now() + 10_000, theme: "arts", owner: "alice" };
+    try {
+      assert.equal(submitAnswer(room, "alice", 0), true);
+      reveal(room);
+      assert.equal(room.results.alice.correct, false);
+      assert.equal(room.results.alice.gained, killer ? -50 : 0);
+      assert.equal(room.players.get("alice").score, killer ? -50 : 0);
+      assert.equal(room.results.bob.answered, false);
+      assert.equal(room.results.bob.gained, 0);
+      assert.equal(room.players.get("bob").score, 0);
+    } finally {
+      clearTimers(room);
+    }
+  }
+});
+
 test("ties produce shared ranks and no arbitrary winner", () => {
   const room = endedRoom({ alice: 50, bob: 50, carol: 20 });
   endRoom(room);
@@ -169,6 +198,22 @@ test("party question count is capped at 50 on the server", () => {
   } finally {
     clearTimers(room);
     rooms.delete(room.code);
+  }
+});
+
+test("party killer mode is opt-in and exposed in public state", () => {
+  const classic = party.create({ username: "alice", numQuestions: 3, questionMs: 1000 });
+  const killer = party.create({ username: "alice", numQuestions: 3, questionMs: 1000, killer: true });
+  try {
+    assert.equal(classic.config.killer, false);
+    assert.equal(publicState(classic).killer, false);
+    assert.equal(killer.config.killer, true);
+    assert.equal(publicState(killer).killer, true);
+  } finally {
+    clearTimers(classic);
+    clearTimers(killer);
+    rooms.delete(classic.code);
+    rooms.delete(killer.code);
   }
 });
 

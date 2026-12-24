@@ -326,10 +326,13 @@ export default function PlayerPad() {
                 {result?.correct ? (
                   <p className="title-l">+{result.gained}</p>
                 ) : (
-                  <p>
-                    {q.freeText && result?.answered ? `Ta réponse : ${result.answer} · ` : ""}
-                    La bonne réponse était <b>{answerLabel}</b>
-                  </p>
+                  <>
+                    {result?.gained < 0 && <p className="title-l">{result.gained}</p>}
+                    <p>
+                      {q.freeText && result?.answered ? `Ta réponse : ${result.answer} · ` : ""}
+                      La bonne réponse était <b>{answerLabel}</b>
+                    </p>
+                  </>
                 )}
                 {(q.type === "image" || q.type === "audio") && q.source && (
                   <p className="small">{q.type === "audio" ? "🎵" : "📷"} {q.source}</p>

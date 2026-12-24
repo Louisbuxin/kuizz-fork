@@ -42,6 +42,7 @@ export default function Home() {
   const [numQ, setNumQ] = useState(10);
   const [qTimeout, setQTimeout] = useState(20);
   const [partyLevel, setPartyLevel] = useState("medium");
+  const [partyMode, setPartyMode] = useState("classic");
   const [partyCode, setPartyCode] = useState(null);
   const [live, setLive] = useState([]);
   const [opponent, setOpponent] = useState("");
@@ -184,6 +185,7 @@ export default function Home() {
       numQuestions: Number(numQ),
       questionMs: Number(qTimeout) * 1000,
       level: partyLevel,
+      killer: partyMode === "killer",
     });
     setPartyCode(d.code);
   });
@@ -297,6 +299,7 @@ export default function Home() {
                 <span className="meta">
                   {r.players} {r.players > 1 ? "joueurs" : "joueur"} · {PHASES[r.phase] ?? r.phase}
                   {r.phase !== "lobby" && ` · Q${Math.max(1, r.qIndex + 1)}/${r.numQuestions}`}
+                  {r.killer ? " · Mode Killer" : ""}
                 </span>
                 <a className="button ghost" href={`/play?code=${r.code}`}>{r.phase === "lobby" ? "Ouvrir" : "Regarder"}</a>
               </div>
@@ -379,6 +382,13 @@ export default function Home() {
               <ChipGroup legend="Nombre de questions" name="nb" value={numQ} onChange={setNumQ} options={[10, 20, 30, 40, 50].map((n) => [n, n])} />
               <ChipGroup legend="Temps par question" name="temps" value={qTimeout} onChange={setQTimeout} options={[10, 20, 30, 45, 60].map((n) => [n, `${n} s`])} />
               <ChipGroup legend="Niveau" name="niveau" value={partyLevel} onChange={setPartyLevel} options={LEVEL_OPTIONS} />
+              <ChipGroup
+                legend="Mode de jeu"
+                name="mode-de-jeu"
+                value={partyMode}
+                onChange={setPartyMode}
+                options={[["classic", "Classique"], ["killer", "Killer : -50 pts si faux"]]}
+              />
               <p className="small">La partie apparaîtra automatiquement dans la liste des parties en cours.</p>
               <div className="notice" role="alert">{notice}</div>
               <button onClick={createParty} disabled={Boolean(busy)}>{busy === "create-party" ? "Création…" : "Créer la partie"}</button>
