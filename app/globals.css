@@ -176,14 +176,12 @@ a.button.ghost { color: var(--text); }
 .combo-empty { padding: 10px 12px; }
 
 /* ---------- lists ---------- */
-.join-code { display: flex; gap: 10px; }
-.join-code input { flex: 1; text-transform: uppercase; }
 .room-list { display: flex; flex-direction: column; }
 .room-item {
   display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 10px; row-gap: 2px;
   padding: 12px 0; border-top: 1px solid rgba(255, 255, 255, 0.22);
 }
-.room-item .code { grid-column: 1; grid-row: 1; font-size: 1.5rem; overflow-wrap: anywhere; }
+.room-item .room-name { grid-column: 1; grid-row: 1; font-size: 1.5rem; overflow-wrap: anywhere; }
 .room-item .meta { grid-column: 1; grid-row: 2; font-size: 0.875rem; }
 .room-item > .button { grid-column: 2; grid-row: 1 / span 2; min-height: 44px; font-size: 0.625rem; }
 .room-item.invite { background: rgba(255, 111, 196, 0.22); margin: 0 -12px; padding: 12px; border-radius: 10px; border: 0; }
@@ -212,8 +210,6 @@ details.host-players { padding: 10px 14px; border: 1px solid var(--line); border
 .kick-button { min-height: 44px; font-size: 0.625rem; }
 
 /* ---------- lobby ---------- */
-.code-big { font-family: var(--display); font-weight: 900; font-size: clamp(2rem, 8vw, 3rem); text-align: center; margin: 0; }
-.code-big.inline { font-size: 2rem; margin-left: 8px; }
 .player-cards { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
 .player-cards li { flex: 1 1 160px; max-width: 240px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .player-icon { font-size: 3.5rem; line-height: 1.2; }

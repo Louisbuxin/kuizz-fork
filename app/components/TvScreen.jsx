@@ -35,7 +35,6 @@ export default function TvScreen() {
   const tvAudio = useRef(null);
   const [me, setMe] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
-  const [origin, setOrigin] = useState("");
   const [themes, setThemes] = useState([]);
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState("");
@@ -55,7 +54,6 @@ export default function TvScreen() {
   };
 
   useEffect(() => {
-    setOrigin(window.location.origin);
     api("/api/me")
       .then((d) => setMe(d.player?.name ?? null))
       .catch(() => setMe(null))
@@ -63,13 +61,13 @@ export default function TvScreen() {
     api("/api/themes").then((d) => setThemes(d.themes ?? [])).catch(() => {});
   }, []);
 
-  if (!code) return <main><p>Code de salle manquant.</p></main>;
+  if (!code) return <main><p>Lien de partie incomplet.</p></main>;
   if (!state) {
     return (
       <main className="tv">
         <Header />
         <p className={roomError ? "notice" : "tagline"} role={roomError ? "alert" : undefined}>
-          {roomError || `Chargement de la salle ${code}…`}
+          {roomError || "Chargement de la partie…"}
         </p>
         {roomError && <a className="button ghost" href="/">Retour à l'accueil</a>}
       </main>
@@ -152,11 +150,10 @@ export default function TvScreen() {
         <div className="stack center">
           <h2 className="title-l">{state.mode === "duel" ? "⚔️ Préparez votre duel" : "Chacun choisit son thème"}</h2>
           {state.mode === "party" ? (
-            <p className="lead">Rejoins sur ton téléphone via <b>{origin}/play?code={state.code}</b></p>
+            <p className="lead">Les joueurs peuvent ouvrir la partie depuis « Parties en cours » sur leur page d’accueil.</p>
           ) : (
             <p className="lead">Les deux joueurs préparent leur duel sur leur téléphone.</p>
           )}
-          <p className="lead">Code de la partie : <span className="code-big inline">{state.code}</span></p>
           <ul className="player-cards">
             {state.players.map((p) => (
               <li key={p.name} className="card">
@@ -265,7 +262,7 @@ export default function TvScreen() {
           {state.paused && <div className="paused-banner">⏸ Pause</div>}
           {hostPlayerControls}
           <div className="row">
-            <p>Partie : <b>{state.code}</b> · {q.answered.length}/{state.players.length} ont répondu</p>
+            <p>{q.answered.length}/{state.players.length} ont répondu</p>
             <span className="flex-spacer" />
             {canControl && (
               <>

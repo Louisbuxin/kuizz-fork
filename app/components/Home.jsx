@@ -44,7 +44,6 @@ export default function Home() {
   const [partyLevel, setPartyLevel] = useState("medium");
   const [partyCode, setPartyCode] = useState(null);
   const [live, setLive] = useState([]);
-  const [joinCode, setJoinCode] = useState("");
   const [opponent, setOpponent] = useState("");
   const [suggestions, setSuggestions] = useState([]);
   const [suggestOpen, setSuggestOpen] = useState(false);
@@ -189,11 +188,6 @@ export default function Home() {
     setPartyCode(d.code);
   });
 
-  const joinParty = () => run("join-party", async () => {
-    const d = await api("/api/party/join", { code: joinCode.trim() });
-    window.location.href = `/play?code=${d.code}`;
-  });
-
   const typed = opponent.trim().toLowerCase();
   const chosen = suggestions.find((p) => p.name.toLowerCase() === typed) ?? null;
 
@@ -293,36 +287,18 @@ export default function Home() {
 
       <div className="columns">
         <section className="card">
-          <h2>Rejoindre une partie</h2>
+          <h2>Parties en cours</h2>
           <button onClick={() => { setNotice(""); setModal("party"); }}>+ Créer une partie</button>
-          {live.length > 0 && (
-            <form
-              className="join-code"
-              onSubmit={(event) => {
-                event.preventDefault();
-                if (joinCode.trim().length === 6) joinParty();
-              }}
-            >
-              <input
-                value={joinCode}
-                onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
-                placeholder="CODE"
-                aria-label="Code de la soirée"
-                maxLength={6}
-              />
-              <button type="submit" className="ghost" disabled={Boolean(busy) || joinCode.trim().length !== 6}>Rejoindre</button>
-            </form>
-          )}
           <div className="room-list">
             {live.length === 0 && <p className="small">Aucune partie en cours.</p>}
             {live.map((r) => (
               <div key={r.code} className="room-item">
-                <b className="code">{r.code}</b>
+                <b className="room-name">🎁 {r.host}</b>
                 <span className="meta">
-                  🎁 {r.host} · {r.players} {r.players > 1 ? "joueurs" : "joueur"} · {PHASES[r.phase] ?? r.phase}
+                  {r.players} {r.players > 1 ? "joueurs" : "joueur"} · {PHASES[r.phase] ?? r.phase}
                   {r.phase !== "lobby" && ` · Q${Math.max(1, r.qIndex + 1)}/${r.numQuestions}`}
                 </span>
-                <a className="button ghost" href={`/play?code=${r.code}`}>{r.phase === "lobby" ? "Rejoindre" : "Regarder"}</a>
+                <a className="button ghost" href={`/play?code=${r.code}`}>{r.phase === "lobby" ? "Ouvrir" : "Regarder"}</a>
               </div>
             ))}
           </div>
@@ -335,15 +311,15 @@ export default function Home() {
             {!activeDuels.length && !incoming.length && !sent.length && <p className="small">Aucun duel en cours.</p>}
             {activeDuels.map((duel) => (
               <div key={duel.code} className="room-item">
-                <b className="code">{duel.players.filter((name) => name !== user).join(", ")}</b>
-                <span className="meta">{duel.code} · {PHASES[duel.phase] ?? duel.phase}</span>
+                <b className="room-name">{duel.players.filter((name) => name !== user).join(", ")}</b>
+                <span className="meta">Duel · {PHASES[duel.phase] ?? duel.phase}</span>
                 <a className="button ghost" href={`/play?code=${duel.code}`}>Reprendre</a>
               </div>
             ))}
           </div>
           {sent.map((challenge) => (
             <div key={challenge.to} className="room-item invite">
-              <b className="code">{challenge.to} 📨</b>
+              <b className="room-name">{challenge.to} 📨</b>
               <span className="meta">
                 invitation envoyée · {challenge.config?.numQuestions ?? 10} questions · Niveau : {LEVELS[challenge.config?.level] ?? LEVELS.medium}
               </span>
@@ -354,7 +330,7 @@ export default function Home() {
           ))}
           {incoming.map((challenge) => (
             <div key={challenge.from} className="room-item invite">
-              <b className="code">{challenge.from} 👋</b>
+              <b className="room-name">{challenge.from} 👋</b>
               <span className="meta">
                 te défie · {challenge.config?.numQuestions ?? 10} questions · Niveau : {LEVELS[challenge.config?.level] ?? LEVELS.medium}
               </span>
@@ -392,11 +368,10 @@ export default function Home() {
         <Modal title="Créer une partie" onClose={closeModal}>
           {partyCode ? (
             <>
-              <p className="center">Code de la partie</p>
-              <p className="code-big">{partyCode}</p>
-              <a className="button" href={`/play?code=${partyCode}`}>🎮 Rejoindre sur ce téléphone</a>
+              <p className="center">Ta partie est prête</p>
+              <a className="button" href={`/play?code=${partyCode}`}>🎮 Jouer sur ce téléphone</a>
               <a className="button pink" href={`/tv?code=${partyCode}`} target="_blank" rel="noreferrer">📺 Ouvrir l'écran TV</a>
-              <p className="small">Sur les autres téléphones, saisis ce code sur la page d'accueil. L'hôte doit aussi rejoindre sur un téléphone pour répondre.</p>
+              <p className="small">Les autres joueurs la trouveront dans « Parties en cours » sur leur page d’accueil. L’hôte doit aussi ouvrir la partie sur un téléphone pour répondre.</p>
               <button className="ghost" onClick={() => { setPartyCode(null); closeModal(); }}>Fermer</button>
             </>
           ) : (
@@ -404,7 +379,7 @@ export default function Home() {
               <ChipGroup legend="Nombre de questions" name="nb" value={numQ} onChange={setNumQ} options={[10, 20, 30, 40, 50].map((n) => [n, n])} />
               <ChipGroup legend="Temps par question" name="temps" value={qTimeout} onChange={setQTimeout} options={[10, 20, 30, 45, 60].map((n) => [n, `${n} s`])} />
               <ChipGroup legend="Niveau" name="niveau" value={partyLevel} onChange={setPartyLevel} options={LEVEL_OPTIONS} />
-              <p className="small">Le code de la partie est généré automatiquement.</p>
+              <p className="small">La partie apparaîtra automatiquement dans la liste des parties en cours.</p>
               <div className="notice" role="alert">{notice}</div>
               <button onClick={createParty} disabled={Boolean(busy)}>{busy === "create-party" ? "Création…" : "Créer la partie"}</button>
               <button className="ghost" onClick={closeModal}>Annuler</button>
