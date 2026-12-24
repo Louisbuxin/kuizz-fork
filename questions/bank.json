@@ -58485,6 +58485,396 @@
         "Saturne"
       ],
       "answer": 3
+    },
+    {
+      "theme": "arts",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Quel est ce tableau ?",
+      "visual": "/images/questions/photo-010.jpg",
+      "source": "Théodore Géricault, Public domain, via Wikimedia Commons",
+      "options": [
+        "La Barque de Dante",
+        "Le Naufrage",
+        "La Liberté guidant le peuple",
+        "Le Radeau de la Méduse"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "geography",
+      "level": "easy",
+      "type": "image",
+      "prompt": "Quel est ce monument ?",
+      "visual": "/images/questions/photo-041.jpg",
+      "source": "Yann ; edited by Jim Carter, CC BY-SA 4.0, via Wikimedia Commons",
+      "options": [
+        "Le Palais d'Été",
+        "Le Taj Mahal",
+        "Sainte-Sophie",
+        "La Mosquée bleue"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "easy",
+      "type": "image",
+      "prompt": "Quel est ce monument ?",
+      "visual": "/images/questions/photo-042.jpg",
+      "source": "Elcobbola, Public domain, via Wikimedia Commons",
+      "options": [
+        "La statue de la Liberté",
+        "La Petite Sirène",
+        "Le Colosse de Rhodes",
+        "Le Christ Rédempteur"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "france",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Quel est ce monument romain ?",
+      "visual": "/images/questions/photo-067.jpg",
+      "source": "Benh LIEU SONG ( Flickr ), CC BY-SA 3.0, via Wikimedia Commons",
+      "options": [
+        "L'aqueduc de Ségovie",
+        "Le pont du Gard",
+        "Le pont Valentré",
+        "Le viaduc de Garabit"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "quebec",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Quel est ce site montréalais ?",
+      "visual": "/images/questions/photo-072.jpg",
+      "source": "Acarpentier (photograph); Roger Taillibert (architect), CC BY 3.0, via Wikimedia Commons",
+      "options": [
+        "Habitat 67",
+        "La Biosphère",
+        "Le Centre Bell",
+        "Le Stade olympique"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "quebec",
+      "level": "hard",
+      "type": "image",
+      "prompt": "Quel est ce complexe de Montréal ?",
+      "visual": "/images/questions/photo-074.jpg",
+      "source": "Thomas Ledl, CC BY-SA 4.0, via Wikimedia Commons",
+      "options": [
+        "Le Village olympique",
+        "Westmount Square",
+        "Place Ville Marie",
+        "Habitat 67"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "animals",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Quel est cet animal ?",
+      "visual": "/images/questions/photo-085.jpg",
+      "source": "Charles J. Sharp, CC BY-SA 4.0, via Wikimedia Commons",
+      "options": [
+        "Un capybara",
+        "Un tapir",
+        "Un castor",
+        "Un ragondin"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "animals",
+      "level": "hard",
+      "type": "image",
+      "prompt": "Quel est cet animal ?",
+      "visual": "/images/questions/photo-087.jpg",
+      "source": "Raul654, CC BY-SA 3.0, via Wikimedia Commons",
+      "options": [
+        "Un okapi",
+        "Un zèbre",
+        "Un bongo",
+        "Un koudou"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "animals",
+      "level": "hard",
+      "type": "image",
+      "prompt": "Quel est cet animal ?",
+      "visual": "/images/questions/photo-089.jpg",
+      "source": "Drew Avery, CC BY 2.0, via Wikimedia Commons",
+      "options": [
+        "Un caracal",
+        "Un chacal",
+        "Un renard arctique",
+        "Un fennec"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "food",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Quel est ce fruit ?",
+      "visual": "/images/questions/photo-094.jpg",
+      "source": "Webysther Nunes, CC BY-SA 4.0, via Wikimedia Commons",
+      "options": [
+        "Un ramboutan",
+        "Un fruit du dragon",
+        "Un durian",
+        "Un kaki"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "history",
+      "level": "easy",
+      "type": "image",
+      "prompt": "Qui est ce personnage historique ?",
+      "visual": "/images/questions/photo-104.jpg",
+      "source": "Jacques-Louis David, Public domain, via Wikimedia Commons",
+      "options": [
+        "Louis XVIII",
+        "Napoléon Bonaparte",
+        "Louis XVI",
+        "Robespierre"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "history",
+      "level": "easy",
+      "type": "image",
+      "prompt": "Qui est ce roi de France ?",
+      "visual": "/images/questions/photo-105.jpg",
+      "source": "Hyacinthe Rigaud, Public domain, via Wikimedia Commons",
+      "options": [
+        "François Ier",
+        "Louis XIV",
+        "Henri IV",
+        "Louis XVI"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "history",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Qui est ce roi d'Angleterre ?",
+      "visual": "/images/questions/photo-106.jpg",
+      "source": "Workshop of Hans Holbein the Younger, Public domain, via Wikimedia Commons",
+      "options": [
+        "Édouard VI",
+        "Richard III",
+        "Charles Ier",
+        "Henri VIII"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "history",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Qui est ce président américain ?",
+      "visual": "/images/questions/photo-107.jpg",
+      "source": "Alexander Gardner, Public domain, via Wikimedia Commons",
+      "options": [
+        "Andrew Jackson",
+        "George Washington",
+        "Abraham Lincoln",
+        "Ulysses S. Grant"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "history",
+      "level": "hard",
+      "type": "image",
+      "prompt": "Qui est ce roi de France ?",
+      "visual": "/images/questions/photo-110.jpg",
+      "source": "Jean Clouet, Public domain, via Wikimedia Commons",
+      "options": [
+        "Charles IX",
+        "François Ier",
+        "Louis XII",
+        "Henri II"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "science",
+      "level": "easy",
+      "type": "image",
+      "prompt": "Qui est ce scientifique ?",
+      "visual": "/images/questions/photo-111.jpg",
+      "source": "Orren Jack Turner, Public domain, via Wikimedia Commons",
+      "options": [
+        "Niels Bohr",
+        "Albert Einstein",
+        "Sigmund Freud",
+        "Max Planck"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "science",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Qui est cette scientifique ?",
+      "visual": "/images/questions/photo-112.jpg",
+      "source": "Henri Manuel, Public domain, via Wikimedia Commons",
+      "options": [
+        "Ada Lovelace",
+        "Lise Meitner",
+        "Marie Curie",
+        "Rosalind Franklin"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "science",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Qui est ce naturaliste ?",
+      "visual": "/images/questions/photo-113.jpg",
+      "source": "Henry Maull and John Fox, Public domain, via Wikimedia Commons",
+      "options": [
+        "Gregor Mendel",
+        "Louis Pasteur",
+        "Charles Darwin",
+        "Karl Marx"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "science",
+      "level": "hard",
+      "type": "image",
+      "prompt": "Qui est cet inventeur ?",
+      "visual": "/images/questions/photo-114.jpg",
+      "source": "Napoleon Sarony, Public domain, via Wikimedia Commons",
+      "options": [
+        "Nikola Tesla",
+        "Guglielmo Marconi",
+        "Heinrich Hertz",
+        "Thomas Edison"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "space",
+      "level": "easy",
+      "type": "image",
+      "prompt": "Quelle est cette planète ?",
+      "visual": "/images/questions/photo-116.jpg",
+      "source": "NASA/JPL/University of Arizona, Public domain, via Wikimedia Commons",
+      "options": [
+        "Vénus",
+        "Mars",
+        "Jupiter",
+        "Saturne"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "space",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Quelle est cette planète ?",
+      "visual": "/images/questions/photo-117.jpg",
+      "source": "NASA / JPL / Voyager-ISS / Aster Cowart, Public domain, via Wikimedia Commons",
+      "options": [
+        "La Terre",
+        "Vénus",
+        "Uranus",
+        "Neptune"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "space",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Quel est cet objet céleste ?",
+      "visual": "/images/questions/photo-118.jpg",
+      "source": "Adam Evans, CC BY 2.0, via Wikimedia Commons",
+      "options": [
+        "La galaxie d'Andromède",
+        "La galaxie du Sombrero",
+        "La Voie lactée",
+        "La nébuleuse d'Orion"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "space",
+      "level": "hard",
+      "type": "image",
+      "prompt": "Quelle est cette célèbre image du télescope Hubble ?",
+      "visual": "/images/questions/photo-119.jpg",
+      "source": "NASA, ESA, and the Hubble Heritage Team (STScI/AURA), Public domain, via Wikimedia Commons",
+      "options": [
+        "La nébuleuse de la Tête de cheval",
+        "Les Piliers de la création",
+        "La nébuleuse de l'Hélice",
+        "La nébuleuse du Crabe"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "space",
+      "level": "hard",
+      "type": "image",
+      "prompt": "Quelle est cette nébuleuse ?",
+      "visual": "/images/questions/photo-120.jpg",
+      "source": "NASA , ESA , J. Hester and A. Loll (Arizona State University), Public domain, via Wikimedia Commons",
+      "options": [
+        "La nébuleuse de l'Aigle",
+        "La nébuleuse d'Orion",
+        "La nébuleuse du Crabe",
+        "La nébuleuse de la Lyre"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "nature",
+      "level": "hard",
+      "type": "image",
+      "prompt": "Quelle est cette plante carnivore ?",
+      "visual": "/images/questions/photo-126.jpg",
+      "source": "che, CC BY-SA 2.5, via Wikimedia Commons",
+      "options": [
+        "Une dionée",
+        "Un droséra",
+        "Un népenthès",
+        "Une sarracénie"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "nature",
+      "level": "hard",
+      "type": "image",
+      "prompt": "Quel est ce champignon ?",
+      "visual": "/images/questions/photo-127.jpg",
+      "source": "Onderwijsgek, CC BY-SA 3.0 nl, via Wikimedia Commons",
+      "options": [
+        "Une amanite tue-mouches",
+        "Une amanite phalloïde",
+        "Un cèpe",
+        "Une girolle"
+      ],
+      "answer": 0
     }
   ]
 }

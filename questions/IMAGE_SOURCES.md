@@ -98,3 +98,29 @@ Resized to at most 960 px and recompressed. Files under a CC BY or CC BY-SA lice
 | `photo-095.jpg` | Ivar Leidus | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Rambutans_with_seed.jpg |
 | `photo-096.jpg` | Ivar Leidus | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Mangosteens_-_whole_and_opened.jpg |
 | `photo-115.jpg` | NASA / JPL / Space Science Institute | Public domain | https://commons.wikimedia.org/wiki/File:Saturn_during_Equinox.jpg |
+| `photo-010.jpg` | Théodore Géricault | Public domain | https://commons.wikimedia.org/wiki/File:JEAN_LOUIS_TH%C3%89ODORE_G%C3%89RICAULT_-_La_Balsa_de_la_Medusa_%28Museo_del_Louvre,_1818-19%29.jpg |
+| `photo-041.jpg` | Yann ; edited by Jim Carter | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Taj_Mahal_%28Edited%29.jpeg |
+| `photo-042.jpg` | Elcobbola | Public domain | https://commons.wikimedia.org/wiki/File:Statue_of_Liberty_7.jpg |
+| `photo-067.jpg` | Benh LIEU SONG ( Flickr ) | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Pont_du_Gard_BLS.jpg |
+| `photo-072.jpg` | Acarpentier (photograph); Roger Taillibert (architect) | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Le_Stade_Olympique_de_Montr%C3%A9al_Nuit_Arriere-Gauche.jpg |
+| `photo-074.jpg` | Thomas Ledl | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Habitat_67,_southwest_view.jpg |
+| `photo-085.jpg` | Charles J. Sharp | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Capybara_%28Hydrochoerus_hydrochaeris%29.jpg |
+| `photo-087.jpg` | Raul654 | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Okapi2.jpg |
+| `photo-089.jpg` | Drew Avery | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Fennec_Fox_Vulpes_zerda.jpg |
+| `photo-094.jpg` | Webysther Nunes | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Webysther_20150409032418_-_Pitaya.jpg |
+| `photo-104.jpg` | Jacques-Louis David | Public domain | https://commons.wikimedia.org/wiki/File:Jacques-Louis_David_-_The_Emperor_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project.jpg |
+| `photo-105.jpg` | Hyacinthe Rigaud | Public domain | https://commons.wikimedia.org/wiki/File:Louis_XIV_of_France.jpg |
+| `photo-106.jpg` | Workshop of Hans Holbein the Younger | Public domain | https://commons.wikimedia.org/wiki/File:After_Hans_Holbein_the_Younger_-_Portrait_of_Henry_VIII_-_Google_Art_Project.jpg |
+| `photo-107.jpg` | Alexander Gardner | Public domain | https://commons.wikimedia.org/wiki/File:Abraham_Lincoln_O-77_matte_collodion_print.jpg |
+| `photo-110.jpg` | Jean Clouet | Public domain | https://commons.wikimedia.org/wiki/File:Francis1-1.jpg |
+| `photo-111.jpg` | Orren Jack Turner | Public domain | https://commons.wikimedia.org/wiki/File:Albert_Einstein_Head.jpg |
+| `photo-112.jpg` | Henri Manuel | Public domain | https://commons.wikimedia.org/wiki/File:Marie_Curie_c1920.jpg |
+| `photo-113.jpg` | Henry Maull and John Fox | Public domain | https://commons.wikimedia.org/wiki/File:Charles_Darwin_seated_crop.jpg |
+| `photo-114.jpg` | Napoleon Sarony | Public domain | https://commons.wikimedia.org/wiki/File:Tesla_circa_1890.jpeg |
+| `photo-116.jpg` | NASA/JPL/University of Arizona | Public domain | https://commons.wikimedia.org/wiki/File:Jupiter_by_Cassini-Huygens.jpg |
+| `photo-117.jpg` | NASA / JPL / Voyager-ISS / Aster Cowart | Public domain | https://commons.wikimedia.org/wiki/File:Neptune_-_Voyager_2_%2829347980845%29_flatten_crop.jpg |
+| `photo-118.jpg` | Adam Evans | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Andromeda_Galaxy_%28with_h-alpha%29.jpg |
+| `photo-119.jpg` | NASA, ESA, and the Hubble Heritage Team (STScI/AURA) | Public domain | https://commons.wikimedia.org/wiki/File:Pillars_of_creation_2014_HST_WFC3-UVIS_full-res_denoised.jpg |
+| `photo-120.jpg` | NASA , ESA , J. Hester and A. Loll (Arizona State University) | Public domain | https://commons.wikimedia.org/wiki/File:Crab_Nebula.jpg |
+| `photo-126.jpg` | che | CC BY-SA 2.5 | https://commons.wikimedia.org/wiki/File:Dionaea_muscipula_trap.jpg |
+| `photo-127.jpg` | Onderwijsgek | CC BY-SA 3.0 nl | https://commons.wikimedia.org/wiki/File:Amanita_muscaria_3_vliegenzwammen_op_rij.jpg |
