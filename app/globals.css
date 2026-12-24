@@ -246,7 +246,7 @@ details.host-players { padding: 10px 14px; border: 1px solid var(--line); border
 .map-svg { width: min(46vh, 340px); max-width: 100%; align-self: center; fill: var(--lime); stroke: rgba(0, 0, 0, 0.4); }
 .question-image {
   display: block; align-self: center; width: auto; height: auto;
-  max-width: min(100%, 900px); max-height: 46vh; object-fit: contain; margin: 0 auto;
+  max-width: min(100%, 900px); max-height: 42vh; object-fit: contain; margin: 0 auto;
   border: 1px solid var(--line); border-radius: 18px; background: var(--ink);
 }
 .audio { display: flex; justify-content: center; }
@@ -304,6 +304,19 @@ details.host-players { padding: 10px 14px; border: 1px solid var(--line); border
 .rank-2 .podium-block { height: 110px; background: var(--pink); }
 .rank-3 .podium-block { height: 80px; background: #9fb8ff; }
 
+.awards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 14px; text-align: left; }
+.award { display: flex; flex-direction: row; align-items: flex-start; gap: 14px; padding: 16px; animation: award-in 0.5s calc(0.25s * var(--i)) both; }
+.award.mine { background: var(--mine); border-color: var(--pink); }
+.award-icon { font-size: 2.5rem; line-height: 1; }
+.award-title { display: block; margin: 8px 0 4px; font-size: 1.125rem; }
+.award p { margin: 0; }
+@keyframes award-in { from { opacity: 0; transform: translateY(16px) scale(0.96); } }
+@media (prefers-reduced-motion: reduce) { .award { animation: none; } }
+.stats-table { width: 100%; border-collapse: collapse; }
+.stats-table th, .stats-table td { padding: 10px 6px; text-align: right; border-bottom: 1px solid rgba(255, 255, 255, 0.18); }
+.stats-table th:first-child { text-align: left; overflow-wrap: anywhere; }
+.stats-table tr.me { background: var(--mine); }
+
 .table-scroll { overflow-x: auto; }
 table.lb { width: 100%; border-collapse: collapse; }
 table.lb th, table.lb td { padding: 12px 8px; text-align: right; border-bottom: 1px solid rgba(255, 255, 255, 0.18); }
@@ -337,6 +350,7 @@ button.chip.picked { background: var(--lime); border-color: var(--lime); color: 
 .gallery-card .visual { font-size: 4.5rem; }
 .gallery-card .map-svg { width: 120px; }
 .gallery-card .question-image { width: 100%; max-width: none; height: 180px; max-height: none; margin: 8px 0; object-fit: cover; }
+.gallery-card .question-video { object-fit: contain; background: #000; }
 .gallery-card .prompt { font-size: 1.15rem; margin: 8px 0; }
 .gallery-card .opts { grid-template-columns: 1fr; gap: 8px; margin-top: 10px; }
 .gallery-card .opt { min-height: 48px; font-size: 1rem; padding: 10px 14px; }
