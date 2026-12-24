@@ -19018,21 +19018,12 @@
       "theme": "spelling",
       "level": "easy",
       "type": "spelling",
-      "prompt": "Complète : « ___ est mon frère. »",
+      "prompt": "Complète : « Les maisons que nous avons ___ sont anciennes. »",
       "options": [
-        "C’est",
-        "S’est"
-      ],
-      "answer": 0
-    },
-    {
-      "theme": "spelling",
-      "level": "easy",
-      "type": "spelling",
-      "prompt": "Complète : « Il a perdu ___ clés. »",
-      "options": [
-        "ces",
-        "ses"
+        "visité",
+        "visitées",
+        "visités",
+        "visiter"
       ],
       "answer": 1
     },
@@ -19040,10 +19031,12 @@
       "theme": "spelling",
       "level": "easy",
       "type": "spelling",
-      "prompt": "Complète : « ___ livres sont intéressants. »",
+      "prompt": "Complète : « Elle s’est ___ les ongles. »",
       "options": [
-        "Ces",
-        "Ses"
+        "limé",
+        "limée",
+        "limés",
+        "limées"
       ],
       "answer": 0
     },
@@ -19051,10 +19044,25 @@
       "theme": "spelling",
       "level": "easy",
       "type": "spelling",
-      "prompt": "Complète : « Il ___ parti hier. »",
+      "prompt": "Complète : « Ils se sont ___ longuement. »",
       "options": [
-        "et",
-        "est"
+        "parlé",
+        "parlés",
+        "parlées",
+        "parler"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "easy",
+      "type": "spelling",
+      "prompt": "Complète : « Les photos qu’elle a ___ sont réussies. »",
+      "options": [
+        "pris",
+        "prises",
+        "prit",
+        "prendre"
       ],
       "answer": 1
     },
@@ -19062,21 +19070,12 @@
       "theme": "spelling",
       "level": "easy",
       "type": "spelling",
-      "prompt": "Complète : « Paul et Marie ___ contents. »",
-      "options": [
-        "sont",
-        "son"
-      ],
-      "answer": 0
-    },
-    {
-      "theme": "spelling",
-      "level": "easy",
-      "type": "spelling",
-      "prompt": "Complète : « Je ___ un chien. »",
+      "prompt": "Complète : « Bien qu’il ___ fatigué, il continue. »",
       "options": [
         "est",
-        "ai"
+        "soit",
+        "serait",
+        "sera"
       ],
       "answer": 1
     },
@@ -19084,21 +19083,12 @@
       "theme": "spelling",
       "level": "easy",
       "type": "spelling",
-      "prompt": "Complète : « Tu ___ grand. »",
+      "prompt": "Complète : « Je doute qu’il ___ venir. »",
       "options": [
-        "es",
-        "est"
-      ],
-      "answer": 0
-    },
-    {
-      "theme": "spelling",
-      "level": "easy",
-      "type": "spelling",
-      "prompt": "Complète : « Nous ___ à Paris. »",
-      "options": [
-        "somme",
-        "sommes"
+        "peut",
+        "puisse",
+        "pourra",
+        "pouvait"
       ],
       "answer": 1
     },
@@ -19106,21 +19096,12 @@
       "theme": "spelling",
       "level": "easy",
       "type": "spelling",
-      "prompt": "Complète : « Ils ___ leurs devoirs. »",
+      "prompt": "Complète : « Il faut que nous ___ nos affaires. »",
       "options": [
-        "font",
-        "fond"
-      ],
-      "answer": 0
-    },
-    {
-      "theme": "spelling",
-      "level": "easy",
-      "type": "spelling",
-      "prompt": "Complète : « Elle ___ à l’école. »",
-      "options": [
-        "vas",
-        "va"
+        "rangeons",
+        "rangions",
+        "rangons",
+        "rangerons"
       ],
       "answer": 1
     },
@@ -19128,21 +19109,12 @@
       "theme": "spelling",
       "level": "easy",
       "type": "spelling",
-      "prompt": "Complète : « Nous ___ au cinéma. »",
+      "prompt": "Complète : « Pourvu que vous ___ à temps. »",
       "options": [
-        "allons",
-        "allon"
-      ],
-      "answer": 0
-    },
-    {
-      "theme": "spelling",
-      "level": "easy",
-      "type": "spelling",
-      "prompt": "Complète : « Vous ___ gentils. »",
-      "options": [
-        "etes",
-        "êtes"
+        "arrivez",
+        "arriviez",
+        "arriveriez",
+        "êtes arrivés"
       ],
       "answer": 1
     },
@@ -19150,10 +19122,12 @@
       "theme": "spelling",
       "level": "easy",
       "type": "spelling",
-      "prompt": "Complète : « J’___ faim. »",
+      "prompt": "Complète : « Elle porte des gants ___. »",
       "options": [
-        "ai",
-        "est"
+        "marron",
+        "marrons",
+        "marrones",
+        "marronnes"
       ],
       "answer": 0
     },
@@ -19161,10 +19135,38 @@
       "theme": "spelling",
       "level": "easy",
       "type": "spelling",
-      "prompt": "Complète : « Le chat ___ sur le tapis. »",
+      "prompt": "Complète : « Ces murs sont ___. »",
       "options": [
-        "dorme",
-        "dort"
+        "bleu clair",
+        "bleus clairs",
+        "bleu claires",
+        "bleus clair"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "easy",
+      "type": "spelling",
+      "prompt": "Complète : « Ils ont ___ à leurs obligations. »",
+      "options": [
+        "dérogé",
+        "dérogés",
+        "dérogées",
+        "déroger"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "easy",
+      "type": "spelling",
+      "prompt": "Complète : « Voici les deux ___ pages. »",
+      "options": [
+        "cent",
+        "cents",
+        "sent",
+        "sants"
       ],
       "answer": 1
     },
@@ -19172,10 +19174,12 @@
       "theme": "spelling",
       "level": "easy",
       "type": "spelling",
-      "prompt": "Complète : « Les oiseaux ___ dans le ciel. »",
+      "prompt": "Complète : « La page deux ___ est manquante. »",
       "options": [
-        "volent",
-        "volen"
+        "cent",
+        "cents",
+        "sent",
+        "sants"
       ],
       "answer": 0
     },
@@ -19183,10 +19187,25 @@
       "theme": "spelling",
       "level": "easy",
       "type": "spelling",
-      "prompt": "Complète : « Je ___ un livre. »",
+      "prompt": "Complète : « Elles sont ___ heureuses. »",
       "options": [
-        "lit",
-        "lis"
+        "tout",
+        "toute",
+        "tous",
+        "toutes"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "spelling",
+      "level": "easy",
+      "type": "spelling",
+      "prompt": "Complète : « ___ il arrive, nous serons prêts. »",
+      "options": [
+        "Quoique",
+        "Quoi qu’",
+        "Quoi que",
+        "Quoi qu"
       ],
       "answer": 1
     },
@@ -19194,10 +19213,12 @@
       "theme": "spelling",
       "level": "easy",
       "type": "spelling",
-      "prompt": "Complète : « Il ___ un livre. »",
+      "prompt": "Complète : « Il est venu ___ moi. »",
       "options": [
-        "lit",
-        "lis"
+        "auprès de",
+        "au près de",
+        "aux près de",
+        "auprès des"
       ],
       "answer": 0
     },
@@ -19205,10 +19226,25 @@
       "theme": "spelling",
       "level": "easy",
       "type": "spelling",
-      "prompt": "Complète : « Nous ___ le dîner. »",
+      "prompt": "Complète : « ___ tu le veuilles ou non, il faut partir. »",
       "options": [
-        "préparon",
-        "préparons"
+        "Que",
+        "Quoi",
+        "Soit",
+        "Sois"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "easy",
+      "type": "spelling",
+      "prompt": "Complète : « Les ___ de la réunion sont demain. »",
+      "options": [
+        "compte rendu",
+        "comptes rendus",
+        "comptes-rendus",
+        "compte-rendus"
       ],
       "answer": 1
     },
@@ -19216,21 +19252,38 @@
       "theme": "spelling",
       "level": "easy",
       "type": "spelling",
-      "prompt": "Complète : « ___ va à la plage. »",
+      "prompt": "Complète : « Ces ___ sont exposés au musée. »",
       "options": [
-        "Il",
-        "Ils"
+        "chef-d’œuvre",
+        "chefs-d’œuvre",
+        "chefs-d’œuvres",
+        "chef-d’œuvres"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "theme": "spelling",
       "level": "easy",
       "type": "spelling",
-      "prompt": "Complète : « ___ sont mes amis. »",
+      "prompt": "Complète : « Son discours était ___ : il n’en finissait pas. »",
       "options": [
-        "Se sont",
-        "Ce sont"
+        "interminable",
+        "intermittent",
+        "intermittente",
+        "interminables"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "medium",
+      "type": "spelling",
+      "prompt": "Complète : « Les décisions qu’ils ont ___ étaient justes. »",
+      "options": [
+        "pris",
+        "prises",
+        "prit",
+        "prendre"
       ],
       "answer": 1
     },
@@ -19238,219 +19291,350 @@
       "theme": "spelling",
       "level": "medium",
       "type": "spelling",
-      "prompt": "Complète : « Il a ___ à son frère. »",
+      "prompt": "Complète : « Elle s’est ___ compte de son erreur. »",
+      "options": [
+        "rendu",
+        "rendue",
+        "rendus",
+        "rendues"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "medium",
+      "type": "spelling",
+      "prompt": "Complète : « Elles se sont ___ d’accord. »",
+      "options": [
+        "mis",
+        "mises",
+        "mise",
+        "mettes"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "spelling",
+      "level": "medium",
+      "type": "spelling",
+      "prompt": "Complète : « Les erreurs que nous avons ___ ont été corrigées. »",
+      "options": [
+        "commis",
+        "commises",
+        "commit",
+        "commettre"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "spelling",
+      "level": "medium",
+      "type": "spelling",
+      "prompt": "Complète : « ___ soit le résultat, nous accepterons. »",
+      "options": [
+        "Quel que",
+        "Quels que",
+        "Quelle que",
+        "Quelles que"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "medium",
+      "type": "spelling",
+      "prompt": "Complète : « ___ soient les difficultés, nous continuerons. »",
+      "options": [
+        "Quels que",
+        "Quelles que",
+        "Quel que",
+        "Quelles"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "spelling",
+      "level": "medium",
+      "type": "spelling",
+      "prompt": "Complète : « ___ ses efforts, il a échoué. »",
+      "options": [
+        "En dépit de",
+        "En dépis de",
+        "En dépit des",
+        "En dépis des"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "medium",
+      "type": "spelling",
+      "prompt": "Complète : « ___ la pluie, la fête aura lieu. »",
+      "options": [
+        "Nonobstant",
+        "Non obstant",
+        "Nonobstante",
+        "Non obstante"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "medium",
+      "type": "spelling",
+      "prompt": "Complète : « Il est passé ___ sans me voir. »",
+      "options": [
+        "à côté",
+        "a côté",
+        "à coté",
+        "a coté"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "medium",
+      "type": "spelling",
+      "prompt": "Complète : « ___, ils ont limité les dégâts. »",
+      "options": [
+        "Le moins que possible",
+        "Le mois que possible",
+        "Les moins que possible",
+        "Les mois que possible"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "medium",
+      "type": "spelling",
+      "prompt": "Complète : « Il a ___ sa décision. »",
+      "options": [
+        "mûri",
+        "muri",
+        "meuri",
+        "mûris"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "medium",
+      "type": "spelling",
+      "prompt": "Complète : « Il faut que je ___ ce dossier. »",
+      "options": [
+        "finis",
+        "finisse",
+        "finit",
+        "finisses"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "spelling",
+      "level": "medium",
+      "type": "spelling",
+      "prompt": "Complète : « Bien que nous ___ déjà partis, ils sont restés. »",
+      "options": [
+        "sommes",
+        "soyons",
+        "serions",
+        "serons"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "spelling",
+      "level": "medium",
+      "type": "spelling",
+      "prompt": "Complète : « Je préférerais que tu ___ ici. »",
+      "options": [
+        "reste",
+        "restes",
+        "restait",
+        "resteras"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "spelling",
+      "level": "medium",
+      "type": "spelling",
+      "prompt": "Complète : « Il est essentiel que vous ___ cette règle. »",
+      "options": [
+        "comprenez",
+        "compreniez",
+        "comprendriez",
+        "comprendrez"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "spelling",
+      "level": "medium",
+      "type": "spelling",
+      "prompt": "Complète : « Elles se sont ___ à table. »",
+      "options": [
+        "assis",
+        "assises",
+        "assise",
+        "asseyes"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "spelling",
+      "level": "medium",
+      "type": "spelling",
+      "prompt": "Complète : « Son ___ est légendaire. »",
+      "options": [
+        "sang-froid",
+        "sang-froide",
+        "sin-froid",
+        "cent-froid"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "medium",
+      "type": "spelling",
+      "prompt": "Complète : « Il a pris une décision ___. »",
+      "options": [
+        "irréfléchie",
+        "irréfléchi",
+        "irrefléchie",
+        "irréfléchies"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "medium",
+      "type": "spelling",
+      "prompt": "Complète : « Son raisonnement est ___. »",
+      "options": [
+        "specieux",
+        "spacieux",
+        "spacieuse",
+        "specieuse"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "medium",
+      "type": "spelling",
+      "prompt": "Complète : « Il a agi en toute ___. »",
+      "options": [
+        "connaissance de cause",
+        "connaissance de causes",
+        "connaissances de cause",
+        "connaissances de causes"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "hard",
+      "type": "spelling",
+      "prompt": "Complète : « Ces chansons, il se les est ___. »",
+      "options": [
+        "remémoré",
+        "remémorés",
+        "remémorées",
+        "remémorer"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "spelling",
+      "level": "hard",
+      "type": "spelling",
+      "prompt": "Complète : « Elle s’est ___ de ses actes. »",
+      "options": [
+        "repentie",
+        "repenti",
+        "repentis",
+        "repentir"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "hard",
+      "type": "spelling",
+      "prompt": "Complète : « Ils se sont ___ de leurs erreurs. »",
+      "options": [
+        "repentis",
+        "repenti",
+        "repenties",
+        "repentir"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "hard",
+      "type": "spelling",
+      "prompt": "Complète : « Elles se sont ___ mutuellement. »",
+      "options": [
+        "soutenu",
+        "soutenues",
+        "soutenus",
+        "soutenir"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "spelling",
+      "level": "hard",
+      "type": "spelling",
+      "prompt": "Complète : « Ils se sont ___ la main. »",
+      "options": [
+        "serré",
+        "serrés",
+        "serrées",
+        "serrer"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "hard",
+      "type": "spelling",
+      "prompt": "Complète : « Ils se sont ___. »",
+      "options": [
+        "serrés",
+        "serré",
+        "serrées",
+        "serrer"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "hard",
+      "type": "spelling",
+      "prompt": "Complète : « Elles se sont ___ longuement. »",
       "options": [
         "téléphoné",
+        "téléphonées",
+        "téléphonés",
         "téléphoner"
       ],
       "answer": 0
     },
     {
       "theme": "spelling",
-      "level": "medium",
-      "type": "spelling",
-      "prompt": "Complète : « Les fleurs que j’ai ___ sont belles. »",
-      "options": [
-        "cueilli",
-        "cueillies"
-      ],
-      "answer": 1
-    },
-    {
-      "theme": "spelling",
-      "level": "medium",
-      "type": "spelling",
-      "prompt": "Complète : « Elle s’est ___ les mains. »",
-      "options": [
-        "lavé",
-        "lavée"
-      ],
-      "answer": 0
-    },
-    {
-      "theme": "spelling",
-      "level": "medium",
-      "type": "spelling",
-      "prompt": "Complète : « Elles se sont ___ dans la rue. »",
-      "options": [
-        "rencontré",
-        "rencontrées"
-      ],
-      "answer": 1
-    },
-    {
-      "theme": "spelling",
-      "level": "medium",
-      "type": "spelling",
-      "prompt": "Complète : « Il pleut, ___ je reste ici. »",
-      "options": [
-        "donc",
-        "dont"
-      ],
-      "answer": 0
-    },
-    {
-      "theme": "spelling",
-      "level": "medium",
-      "type": "spelling",
-      "prompt": "Complète : « Le livre ___ je parle est intéressant. »",
-      "options": [
-        "donc",
-        "dont"
-      ],
-      "answer": 1
-    },
-    {
-      "theme": "spelling",
-      "level": "medium",
-      "type": "spelling",
-      "prompt": "Complète : « ___ tu viens ? »",
-      "options": [
-        "Pourquoi",
-        "Parce que"
-      ],
-      "answer": 0
-    },
-    {
-      "theme": "spelling",
-      "level": "medium",
-      "type": "spelling",
-      "prompt": "Complète : « Je viendrai ___ il fera beau. »",
-      "options": [
-        "s’y",
-        "si"
-      ],
-      "answer": 1
-    },
-    {
-      "theme": "spelling",
-      "level": "medium",
-      "type": "spelling",
-      "prompt": "Complète : « ___ sont les clés ? »",
-      "options": [
-        "Où",
-        "Ou"
-      ],
-      "answer": 0
-    },
-    {
-      "theme": "spelling",
-      "level": "medium",
-      "type": "spelling",
-      "prompt": "Complète : « Je veux du thé ___ du café. »",
-      "options": [
-        "où",
-        "ou"
-      ],
-      "answer": 1
-    },
-    {
-      "theme": "spelling",
-      "level": "medium",
-      "type": "spelling",
-      "prompt": "Complète : « ___ la pluie, ils sortent. »",
-      "options": [
-        "Malgré",
-        "Malgrés"
-      ],
-      "answer": 0
-    },
-    {
-      "theme": "spelling",
-      "level": "medium",
-      "type": "spelling",
-      "prompt": "Complète : « ___, il nous rend visite. »",
-      "options": [
-        "Par foie",
-        "Parfois"
-      ],
-      "answer": 1
-    },
-    {
-      "theme": "spelling",
-      "level": "medium",
-      "type": "spelling",
-      "prompt": "Complète : « Il a beaucoup ___. »",
-      "options": [
-        "travaillé",
-        "travailler"
-      ],
-      "answer": 0
-    },
-    {
-      "theme": "spelling",
-      "level": "medium",
-      "type": "spelling",
-      "prompt": "Complète : « Les enfants ___ leurs devoirs. »",
-      "options": [
-        "finissont",
-        "finissent"
-      ],
-      "answer": 1
-    },
-    {
-      "theme": "spelling",
-      "level": "medium",
-      "type": "spelling",
-      "prompt": "Complète : « Nous ___ nos affaires. »",
-      "options": [
-        "rangeons",
-        "rangeon"
-      ],
-      "answer": 0
-    },
-    {
-      "theme": "spelling",
-      "level": "medium",
-      "type": "spelling",
-      "prompt": "Complète : « Tu ___ ta chambre. »",
-      "options": [
-        "range",
-        "ranges"
-      ],
-      "answer": 1
-    },
-    {
-      "theme": "spelling",
-      "level": "medium",
-      "type": "spelling",
-      "prompt": "Complète : « Il ___ ses devoirs. »",
-      "options": [
-        "finit",
-        "fini"
-      ],
-      "answer": 0
-    },
-    {
-      "theme": "spelling",
-      "level": "medium",
-      "type": "spelling",
-      "prompt": "Complète : « Elles ___ leurs valises. »",
-      "options": [
-        "prennet",
-        "prennent"
-      ],
-      "answer": 1
-    },
-    {
-      "theme": "spelling",
-      "level": "medium",
-      "type": "spelling",
-      "prompt": "Complète : « Je ___ à apprendre. »",
-      "options": [
-        "continue",
-        "continus"
-      ],
-      "answer": 0
-    },
-    {
-      "theme": "spelling",
       "level": "hard",
       "type": "spelling",
-      "prompt": "Complète : « Les efforts qu’il a ___ ont payé. »",
+      "prompt": "Complète : « Les excuses qu’il a ___ ont été acceptées. »",
       "options": [
-        "fourni",
-        "fournis"
+        "présenté",
+        "présentées",
+        "présentés",
+        "présenter"
       ],
       "answer": 1
     },
@@ -19458,10 +19642,12 @@
       "theme": "spelling",
       "level": "hard",
       "type": "spelling",
-      "prompt": "Complète : « Elle s’est ___ les cheveux. »",
+      "prompt": "Complète : « Il s’est ___ de cette affaire. »",
       "options": [
-        "coupé",
-        "coupée"
+        "dessaisi",
+        "dessaisie",
+        "dessaisis",
+        "dessaisir"
       ],
       "answer": 0
     },
@@ -19469,21 +19655,12 @@
       "theme": "spelling",
       "level": "hard",
       "type": "spelling",
-      "prompt": "Complète : « Ils se sont ___ dessus. »",
+      "prompt": "Complète : « Elle s’est ___ de ses fonctions. »",
       "options": [
-        "mise",
-        "mis"
-      ],
-      "answer": 1
-    },
-    {
-      "theme": "spelling",
-      "level": "hard",
-      "type": "spelling",
-      "prompt": "Complète : « Les lettres que nous avons ___ sont parties. »",
-      "options": [
-        "envoyées",
-        "envoyé"
+        "démise",
+        "démis",
+        "démisse",
+        "démit"
       ],
       "answer": 0
     },
@@ -19491,65 +19668,38 @@
       "theme": "spelling",
       "level": "hard",
       "type": "spelling",
-      "prompt": "Complète : « Il a ___ que tu viendrais. »",
+      "prompt": "Complète : « ___ tu fasses, je te soutiendrai. »",
       "options": [
-        "dis",
-        "dit"
+        "Quoi",
+        "Quoique",
+        "Quoi que",
+        "Quoique que"
       ],
-      "answer": 1
+      "answer": 2
     },
     {
       "theme": "spelling",
       "level": "hard",
       "type": "spelling",
-      "prompt": "Complète : « ___ que je sache, il est parti. »",
-      "options": [
-        "Autant",
-        "Au tant"
-      ],
-      "answer": 0
-    },
-    {
-      "theme": "spelling",
-      "level": "hard",
-      "type": "spelling",
-      "prompt": "Complète : « Il est arrivé ___ terme. »",
-      "options": [
-        "a",
-        "à"
-      ],
-      "answer": 1
-    },
-    {
-      "theme": "spelling",
-      "level": "hard",
-      "type": "spelling",
-      "prompt": "Complète : « Il a ___ ans. »",
+      "prompt": "Complète : « Les quatre-___ personnes sont arrivées. »",
       "options": [
         "vingt",
-        "vingts"
+        "vingts",
+        "vingt-s",
+        "vingts-s"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "theme": "spelling",
       "level": "hard",
       "type": "spelling",
-      "prompt": "Complète : « Les quatre-___ ! »",
+      "prompt": "Complète : « Il a quatre-___-trois ans. »",
       "options": [
         "vingt",
-        "vingts"
-      ],
-      "answer": 1
-    },
-    {
-      "theme": "spelling",
-      "level": "hard",
-      "type": "spelling",
-      "prompt": "Complète : « Il est ___ grand que moi. »",
-      "options": [
-        "moins",
-        "moin"
+        "vingts",
+        "vingt-s",
+        "vingts-s"
       ],
       "answer": 0
     },
@@ -19557,21 +19707,12 @@
       "theme": "spelling",
       "level": "hard",
       "type": "spelling",
-      "prompt": "Complète : « ___ le froid, ils sortent. »",
+      "prompt": "Complète : « Elle est née en mille neuf cent ___. »",
       "options": [
-        "Malgrés",
-        "Malgré"
-      ],
-      "answer": 1
-    },
-    {
-      "theme": "spelling",
-      "level": "hard",
-      "type": "spelling",
-      "prompt": "Complète : « Il faut ___ ses erreurs. »",
-      "options": [
-        "reconnaître",
-        "reconnaissons"
+        "quatre-vingts",
+        "quatre-vingt",
+        "quatre-vingts-s",
+        "quatre-vingt-s"
       ],
       "answer": 0
     },
@@ -19579,21 +19720,12 @@
       "theme": "spelling",
       "level": "hard",
       "type": "spelling",
-      "prompt": "Complète : « Elle a ___ de le faire. »",
+      "prompt": "Complète : « Il reste ___ face au danger. »",
       "options": [
-        "eus",
-        "eu"
-      ],
-      "answer": 1
-    },
-    {
-      "theme": "spelling",
-      "level": "hard",
-      "type": "spelling",
-      "prompt": "Complète : « Ils ont ___ partir. »",
-      "options": [
-        "dû",
-        "du"
+        "imperturbable",
+        "perturbable",
+        "impertinente",
+        "imprudente"
       ],
       "answer": 0
     },
@@ -19601,21 +19733,12 @@
       "theme": "spelling",
       "level": "hard",
       "type": "spelling",
-      "prompt": "Complète : « C’est ___ qui a raison. »",
+      "prompt": "Complète : « Cette décision est ___. »",
       "options": [
-        "luy",
-        "lui"
-      ],
-      "answer": 1
-    },
-    {
-      "theme": "spelling",
-      "level": "hard",
-      "type": "spelling",
-      "prompt": "Complète : « Je suis ___ de vous rencontrer. »",
-      "options": [
-        "heureux",
-        "hereux"
+        "irrévocable",
+        "irrésoluble",
+        "révocable",
+        "irrésolue"
       ],
       "answer": 0
     },
@@ -19623,43 +19746,51 @@
       "theme": "spelling",
       "level": "hard",
       "type": "spelling",
-      "prompt": "Complète : « Ils sont ___ contents. »",
-      "options": [
-        "vrement",
-        "vraiment"
-      ],
-      "answer": 1
-    },
-    {
-      "theme": "spelling",
-      "level": "hard",
-      "type": "spelling",
-      "prompt": "Complète : « Elle parle ___ français. »",
-      "options": [
-        "couramment",
-        "courament"
-      ],
-      "answer": 0
-    },
-    {
-      "theme": "spelling",
-      "level": "hard",
-      "type": "spelling",
-      "prompt": "Complète : « Il a une attitude sans aucun reproche : ___ . »",
-      "options": [
-        "irresponsable",
-        "irréprochable"
-      ],
-      "answer": 1
-    },
-    {
-      "theme": "spelling",
-      "level": "hard",
-      "type": "spelling",
-      "prompt": "Complète : « C’est une situation dont on ne peut pas sortir : ___ . »",
+      "prompt": "Complète : « Cette situation est ___. »",
       "options": [
         "inextricable",
-        "inexplicable"
+        "inexplicable",
+        "extricable",
+        "inextricables"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "hard",
+      "type": "spelling",
+      "prompt": "Complète : « Il a fait preuve d’___. »",
+      "options": [
+        "abnégation",
+        "abnegation",
+        "abnégations",
+        "abnégance"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "hard",
+      "type": "spelling",
+      "prompt": "Complète : « Son ___ est remarquable. »",
+      "options": [
+        "perspicacité",
+        "perspicacite",
+        "perspicacity",
+        "perspicaces"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "hard",
+      "type": "spelling",
+      "prompt": "Complète : « Après qu’il ___, nous avons fermé la porte. »",
+      "options": [
+        "est parti",
+        "soit parti",
+        "serait parti",
+        "part"
       ],
       "answer": 0
     },
@@ -19752,17 +19883,6 @@
         "Blade Runner 2049"
       ],
       "answer": 2
-    },
-    {
-      "theme": "spelling",
-      "level": "medium",
-      "type": "spelling",
-      "prompt": "Complète : « Vous ___ de la chance. »",
-      "options": [
-        "avait",
-        "avez"
-      ],
-      "answer": 1
     }
   ]
 }

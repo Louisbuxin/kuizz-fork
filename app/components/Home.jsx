@@ -396,7 +396,7 @@ export default function Home() {
               <p className="code-big">{partyCode}</p>
               <a className="button" href={`/play?code=${partyCode}`}>🎮 Rejoindre sur ce téléphone</a>
               <a className="button pink" href={`/tv?code=${partyCode}`} target="_blank" rel="noreferrer">📺 Ouvrir l'écran TV</a>
-              <p className="small">Sur les autres téléphones, saisis ce code sur la page d'accueil. L'hôte doit aussi rejoindre sur un téléphone pour répondre.</p>
+              <p className="small">Sur les autres téléphones, scanne le QR code sur la TV ou saisis ce code sur la page d'accueil. L'hôte doit aussi rejoindre sur un téléphone pour répondre.</p>
               <button className="ghost" onClick={() => { setPartyCode(null); closeModal(); }}>Fermer</button>
             </>
           ) : (

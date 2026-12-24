@@ -10,6 +10,7 @@ import Header from "./Header.jsx";
 import Podium from "./Podium.jsx";
 import Standings from "./Standings.jsx";
 import Waveform from "./question/Waveform.jsx";
+import JoinQrCode from "./JoinQrCode.jsx";
 
 async function api(path, data) {
   const r = await fetch(path, {
@@ -152,7 +153,13 @@ export default function TvScreen() {
         <div className="stack center">
           <h2 className="title-l">{state.mode === "duel" ? "⚔️ Préparez votre duel" : "Chacun choisit son thème"}</h2>
           {state.mode === "party" ? (
-            <p className="lead">Rejoins sur ton téléphone via <b>{origin}/play?code={state.code}</b></p>
+            <div className="join-panel">
+              {origin && <JoinQrCode value={`${origin}/play?code=${state.code}`} />}
+              <div>
+                <p className="lead">Scanne ce QR code avec ton téléphone pour rejoindre la salle.</p>
+                <p className="join-url">{origin}/play?code={state.code}</p>
+              </div>
+            </div>
           ) : (
             <p className="lead">Les deux joueurs préparent leur duel sur leur téléphone.</p>
           )}
