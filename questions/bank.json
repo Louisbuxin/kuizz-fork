@@ -19763,6 +19763,4041 @@
         "avez"
       ],
       "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel pays a pour capitale Ottawa ?",
+      "options": [
+        "Canada",
+        "France",
+        "Belgique",
+        "Suisse"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "geography",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Sur quel continent se trouve le Brésil ?",
+      "options": [
+        "Europe",
+        "Amérique du Sud",
+        "Afrique",
+        "Asie"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel est le plus long fleuve d’Europe ?",
+      "options": [
+        "Rhin",
+        "Loire",
+        "Volga",
+        "Danube"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "geography",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Dans quel pays se trouve la ville de Marrakech ?",
+      "options": [
+        "Égypte",
+        "Tunisie",
+        "Espagne",
+        "Maroc"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "geography",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel océan se trouve entre l’Afrique et l’Australie ?",
+      "options": [
+        "Indien",
+        "Pacifique",
+        "Atlantique",
+        "Arctique"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "geography",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle ville est la capitale de la Nouvelle-Zélande ?",
+      "options": [
+        "Wellington",
+        "Auckland",
+        "Christchurch",
+        "Sydney"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "geography",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Lequel de ces pays est traversé par le fleuve Amazone ?",
+      "options": [
+        "Uruguay",
+        "Brésil",
+        "Argentine",
+        "Chili"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle chaîne de montagnes sépare la France de l’Espagne ?",
+      "options": [
+        "Jura",
+        "Vosges",
+        "Pyrénées",
+        "Alpes"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "geography",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel pays est le plus petit du monde en superficie ?",
+      "options": [
+        "Monaco",
+        "Saint-Marin",
+        "Malte",
+        "Vatican"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "geography",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle ville est traversée par le fleuve Rhône ?",
+      "options": [
+        "Lyon",
+        "Bordeaux",
+        "Nantes",
+        "Strasbourg"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "geography",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle est la capitale de l’Islande ?",
+      "options": [
+        "Reykjavik",
+        "Oslo",
+        "Helsinki",
+        "Copenhague"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "geography",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel pays possède l’archipel des Galápagos ?",
+      "options": [
+        "Colombie",
+        "Équateur",
+        "Chili",
+        "Pérou"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel détroit sépare l’Asie de l’Amérique du Nord ?",
+      "options": [
+        "Malacca",
+        "Bosphore",
+        "Béring",
+        "Gibraltar"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "geography",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle est la capitale de la Mongolie ?",
+      "options": [
+        "Astana",
+        "Tachkent",
+        "Bichkek",
+        "Oulan-Bator"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "geography",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel fleuve traverse la ville de Kiev ?",
+      "options": [
+        "Dniepr",
+        "Dniestr",
+        "Volga",
+        "Don"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "science",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Combien de planètes sont officiellement reconnues dans le système solaire ?",
+      "options": [
+        "8",
+        "7",
+        "9",
+        "10"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "science",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel organe assure la circulation du sang dans l’organisme ?",
+      "options": [
+        "Le rein",
+        "Le cœur",
+        "Le foie",
+        "Le poumon"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "science",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle substance les plantes libèrent-elles lors de la photosynthèse ?",
+      "options": [
+        "Azote",
+        "Méthane",
+        "Oxygène",
+        "Dioxyde de carbone"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "science",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Comment appelle-t-on le passage de l’état liquide à l’état gazeux ?",
+      "options": [
+        "Condensation",
+        "Fusion",
+        "Solidification",
+        "Vaporisation"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "science",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel instrument mesure la température ?",
+      "options": [
+        "Thermomètre",
+        "Baromètre",
+        "Boussole",
+        "Sismographe"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "science",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel est le symbole chimique de l’or ?",
+      "options": [
+        "Au",
+        "Ag",
+        "Fe",
+        "Cu"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "science",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle particule élémentaire possède une charge électrique négative ?",
+      "options": [
+        "Photon",
+        "Électron",
+        "Proton",
+        "Neutron"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "science",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle est la formule chimique du dioxyde de carbone ?",
+      "options": [
+        "O2",
+        "H2O",
+        "CO2",
+        "CO"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "science",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel organe filtre le sang pour produire l’urine ?",
+      "options": [
+        "Foie",
+        "Pancréas",
+        "Rate",
+        "Rein"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "science",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle force attire les objets vers la Terre ?",
+      "options": [
+        "Gravitation",
+        "Magnétisme",
+        "Friction",
+        "Tension"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "science",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle constante est notée c en physique ?",
+      "options": [
+        "Vitesse de la lumière",
+        "Charge élémentaire",
+        "Constante gravitationnelle",
+        "Constante de Planck"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "science",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel est le pH d’une solution neutre à 25 °C ?",
+      "options": [
+        "1",
+        "7",
+        "0",
+        "14"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "science",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel scientifique est associé à la relativité restreinte ?",
+      "options": [
+        "Niels Bohr",
+        "James Clerk Maxwell",
+        "Albert Einstein",
+        "Isaac Newton"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "science",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Comment appelle-t-on un atome ayant perdu ou gagné des électrons ?",
+      "options": [
+        "Isotope",
+        "Molécule",
+        "Neutron",
+        "Ion"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "science",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle structure cellulaire contient le matériel génétique chez les eucaryotes ?",
+      "options": [
+        "Noyau",
+        "Ribosome",
+        "Membrane plasmique",
+        "Cytoplasme"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "history",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Qui est considéré comme le premier empereur de Rome ?",
+      "options": [
+        "Auguste",
+        "Jules César",
+        "Néron",
+        "Constantin"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "history",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle année marque le début de la Révolution française ?",
+      "options": [
+        "1815",
+        "1789",
+        "1776",
+        "1799"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "history",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle civilisation a construit les pyramides de Giza ?",
+      "options": [
+        "Grecque",
+        "Aztèque",
+        "Égyptienne",
+        "Romaine"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "history",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel pays a déclaré son indépendance en 1776 ?",
+      "options": [
+        "Canada",
+        "Mexique",
+        "Brésil",
+        "États-Unis"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "history",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel mur a séparé Berlin de 1961 à 1989 ?",
+      "options": [
+        "Mur de Berlin",
+        "Mur d’Hadrien",
+        "Grande Muraille",
+        "Mur des Lamentations"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "history",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui était le roi de France au début de la Révolution ?",
+      "options": [
+        "Louis XVI",
+        "Louis XIV",
+        "Napoléon Ier",
+        "Charles X"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "history",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel événement est associé à l’année 1492 ?",
+      "options": [
+        "La signature de la Magna Carta",
+        "Le voyage de Christophe Colomb vers l’Amérique",
+        "La chute de Constantinople",
+        "La bataille d’Hastings"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "history",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui dirigeait l’URSS pendant la Seconde Guerre mondiale ?",
+      "options": [
+        "Khrouchtchev",
+        "Gorbatchev",
+        "Staline",
+        "Lénine"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "history",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle bataille de 1815 marque la chute définitive de Napoléon ?",
+      "options": [
+        "Austerlitz",
+        "Iéna",
+        "Leipzig",
+        "Waterloo"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "history",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel empire était dirigé par les pharaons ?",
+      "options": [
+        "Égypte antique",
+        "Empire romain",
+        "Empire perse",
+        "Empire byzantin"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "history",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel traité de 1919 a imposé des conditions à l’Allemagne après la Première Guerre mondiale ?",
+      "options": [
+        "Traité de Versailles",
+        "Traité d’Utrecht",
+        "Traités de Westphalie",
+        "Traité de Tordesillas"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "history",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Qui était le dernier tsar de Russie ?",
+      "options": [
+        "Nicolas Ier",
+        "Nicolas II",
+        "Alexandre III",
+        "Pierre Ier"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "history",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle civilisation a développé l’écriture cunéiforme ?",
+      "options": [
+        "Maya",
+        "Chinoise",
+        "Sumérienne",
+        "Égyptienne"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "history",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel événement marque généralement le début du Moyen Âge ?",
+      "options": [
+        "Découverte de l’Amérique",
+        "Révolution française",
+        "Chute du mur de Berlin",
+        "Chute de l’Empire romain d’Occident"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "history",
+      "level": "hard",
+      "type": "text",
+      "prompt": "En quelle année la Bastille a-t-elle été prise ?",
+      "options": [
+        "1789",
+        "1792",
+        "1799",
+        "1815"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "movies",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel film met en scène un cow-boy nommé Woody ?",
+      "options": [
+        "Toy Story",
+        "Cars",
+        "Shrek",
+        "Ratatouille"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "movies",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Qui a créé la saga Star Wars ?",
+      "options": [
+        "Christopher Nolan",
+        "George Lucas",
+        "Steven Spielberg",
+        "Martin Scorsese"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "movies",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Dans quel film trouve-t-on le personnage de Jack Dawson ?",
+      "options": [
+        "Inception",
+        "Le Seigneur des anneaux",
+        "Titanic",
+        "Avatar"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "movies",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel studio est associé à Mickey Mouse ?",
+      "options": [
+        "Pixar",
+        "Warner Bros.",
+        "Universal",
+        "Disney"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "movies",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Comment s’appelle le magicien dans Le Magicien d’Oz ?",
+      "options": [
+        "Oz",
+        "Merlin",
+        "Gandalf",
+        "Dumbledore"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "movies",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui a réalisé Pulp Fiction ?",
+      "options": [
+        "Quentin Tarantino",
+        "Joel et Ethan Coen",
+        "Martin Scorsese",
+        "David Fincher"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "movies",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel film d’animation raconte l’histoire d’un rat cuisinier ?",
+      "options": [
+        "Coco",
+        "Ratatouille",
+        "Cars",
+        "Le Monde de Nemo"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "movies",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle actrice joue Wonder Woman dans le film de 2017 ?",
+      "options": [
+        "Margot Robbie",
+        "Zendaya",
+        "Gal Gadot",
+        "Scarlett Johansson"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "movies",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel réalisateur est connu pour Les Dents de la mer et E.T. ?",
+      "options": [
+        "George Lucas",
+        "James Cameron",
+        "Ridley Scott",
+        "Steven Spielberg"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "movies",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel acteur incarne Forrest Gump ?",
+      "options": [
+        "Tom Hanks",
+        "Tom Cruise",
+        "Johnny Depp",
+        "Leonardo DiCaprio"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "movies",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel film de 1941 met en scène Charles Foster Kane ?",
+      "options": [
+        "Citizen Kane",
+        "Casablanca",
+        "Les Chaussons rouges",
+        "Le Troisième Homme"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "movies",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Qui a composé la musique de Star Wars ?",
+      "options": [
+        "Danny Elfman",
+        "John Williams",
+        "Hans Zimmer",
+        "Ennio Morricone"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "movies",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel réalisateur a tourné 8½ ?",
+      "options": [
+        "Akira Kurosawa",
+        "Michelangelo Antonioni",
+        "Federico Fellini",
+        "Ingmar Bergman"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "movies",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel film a remporté la Palme d’or en 2019 ?",
+      "options": [
+        "Portrait de la jeune fille en feu",
+        "Douleur et gloire",
+        "Once Upon a Time in Hollywood",
+        "Parasite"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "movies",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Qui était le directeur de la photographie de Blade Runner 2049 ?",
+      "options": [
+        "Roger Deakins",
+        "Emmanuel Lubezki",
+        "Robert Richardson",
+        "Vittorio Storaro"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "music",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Combien de cordes compte un violon classique ?",
+      "options": [
+        "4",
+        "6",
+        "5",
+        "8"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "music",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel instrument possède des touches noires et blanches ?",
+      "options": [
+        "Batterie",
+        "Piano",
+        "Flûte",
+        "Violon"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "music",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Qui est surnommé le Roi du rock ?",
+      "options": [
+        "Mick Jagger",
+        "Chuck Berry",
+        "Elvis Presley",
+        "John Lennon"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "music",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel groupe britannique a chanté Hey Jude ?",
+      "options": [
+        "Queen",
+        "Oasis",
+        "Pink Floyd",
+        "The Beatles"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "music",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle voix est généralement la plus aiguë ?",
+      "options": [
+        "Soprano",
+        "Alto",
+        "Ténor",
+        "Basse"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "music",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel compositeur a écrit Les Quatre Saisons ?",
+      "options": [
+        "Antonio Vivaldi",
+        "Jean-Sébastien Bach",
+        "Wolfgang Amadeus Mozart",
+        "Joseph Haydn"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "music",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel instrument est un clavier électronique ?",
+      "options": [
+        "Contrebasse",
+        "Synthétiseur",
+        "Saxophone",
+        "Trompette"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "music",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Dans quel genre musical Bob Marley est-il notamment associé ?",
+      "options": [
+        "Blues",
+        "Country",
+        "Reggae",
+        "Jazz"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "music",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Comment appelle-t-on un groupe de quatre musiciens ?",
+      "options": [
+        "Trio",
+        "Duo",
+        "Orchestre",
+        "Quatuor"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "music",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle chanteuse a interprété Like a Prayer ?",
+      "options": [
+        "Madonna",
+        "Cher",
+        "Whitney Houston",
+        "Tina Turner"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "music",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel compositeur a écrit Le Clavier bien tempéré ?",
+      "options": [
+        "Jean-Sébastien Bach",
+        "Georg Friedrich Haendel",
+        "Wolfgang Amadeus Mozart",
+        "Ludwig van Beethoven"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "music",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel opéra de Verdi contient le chœur Va, pensiero ?",
+      "options": [
+        "Rigoletto",
+        "Nabucco",
+        "Aida",
+        "Otello"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "music",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel musicien est associé à la chanson Johnny B. Goode ?",
+      "options": [
+        "Jimi Hendrix",
+        "Eric Clapton",
+        "Chuck Berry",
+        "B.B. King"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "music",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Comment appelle-t-on une œuvre pour orchestre sans soliste ?",
+      "options": [
+        "Concerto",
+        "Sonate",
+        "Opéra",
+        "Symphonie"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "music",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel album des Beatles contient Here Comes the Sun ?",
+      "options": [
+        "Abbey Road",
+        "Revolver",
+        "Rubber Soul",
+        "Let It Be"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "sports",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Dans quel sport utilise-t-on une raquette et un volant ?",
+      "options": [
+        "Badminton",
+        "Tennis",
+        "Squash",
+        "Tennis de table"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "sports",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Combien de points rapporte un essai au rugby à XV ?",
+      "options": [
+        "2",
+        "5",
+        "3",
+        "7"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "sports",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel sport se pratique notamment sur une piste de 400 mètres ?",
+      "options": [
+        "Cyclisme",
+        "Aviron",
+        "Athlétisme",
+        "Natation"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "sports",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Dans quel sport marque-t-on des paniers ?",
+      "options": [
+        "Handball",
+        "Football",
+        "Rugby",
+        "Basket-ball"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "sports",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle équipe nationale a gagné la Coupe du monde de football en 2018 ?",
+      "options": [
+        "France",
+        "Croatie",
+        "Allemagne",
+        "Brésil"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "sports",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Combien de sets faut-il généralement gagner pour remporter un match masculin du Grand Chelem ?",
+      "options": [
+        "3",
+        "2",
+        "4",
+        "5"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "sports",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Dans quel sport pratique-t-on le saut en longueur ?",
+      "options": [
+        "Escrime",
+        "Athlétisme",
+        "Gymnastique",
+        "Natation"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "sports",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Comment appelle-t-on le terrain de baseball ?",
+      "options": [
+        "Ring",
+        "Piste",
+        "Diamant",
+        "Court"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "sports",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle équipe de NBA est basée à Los Angeles et porte des couleurs violettes et or ?",
+      "options": [
+        "Celtics",
+        "Bulls",
+        "Heat",
+        "Lakers"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "sports",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Combien de joueurs sont sur la glace par équipe au hockey sur glace ?",
+      "options": [
+        "6",
+        "5",
+        "7",
+        "11"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "sports",
+      "level": "hard",
+      "type": "text",
+      "prompt": "De quel pays est originaire la nageuse Katie Ledecky ?",
+      "options": [
+        "États-Unis",
+        "Australie",
+        "Canada",
+        "Grande-Bretagne"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "sports",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel athlète a remporté huit médailles d’or aux Jeux de Pékin 2008 ?",
+      "options": [
+        "Mark Spitz",
+        "Michael Phelps",
+        "Usain Bolt",
+        "Carl Lewis"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "sports",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel sport comprend les épreuves du saut à la perche et du décathlon ?",
+      "options": [
+        "Natation",
+        "Aviron",
+        "Athlétisme",
+        "Gymnastique"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "sports",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Comment surnomme-t-on le trophée de la Ligue des champions ?",
+      "options": [
+        "Trophée Jules Rimet",
+        "Coupe Stanley",
+        "Trophée Lombardi",
+        "Coupe aux grandes oreilles"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "sports",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle nation a remporté la première Coupe du monde de rugby en 1987 ?",
+      "options": [
+        "Nouvelle-Zélande",
+        "Australie",
+        "Afrique du Sud",
+        "Angleterre"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "food",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel fruit est utilisé pour faire du cidre ?",
+      "options": [
+        "Pomme",
+        "Poire",
+        "Raisin",
+        "Orange"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "food",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel ingrédient donne son parfum caractéristique au pesto ?",
+      "options": [
+        "Coriandre",
+        "Basilic",
+        "Menthe",
+        "Persil"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "food",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle boisson est préparée avec des grains torréfiés ?",
+      "options": [
+        "Infusion",
+        "Jus de pomme",
+        "Café",
+        "Thé"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "food",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel aliment est un produit laitier ?",
+      "options": [
+        "Pain",
+        "Riz",
+        "Pomme",
+        "Yaourt"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "food",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Dans quel pays le sushi est-il né ?",
+      "options": [
+        "Japon",
+        "Chine",
+        "Corée",
+        "Thaïlande"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "food",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle épice est extraite des stigmates du crocus ?",
+      "options": [
+        "Safran",
+        "Curcuma",
+        "Paprika",
+        "Cumin"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "food",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel fromage est à pâte persillée ?",
+      "options": [
+        "Emmental",
+        "Roquefort",
+        "Camembert",
+        "Chèvre"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "food",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle herbe est traditionnellement associée à la sauce béarnaise ?",
+      "options": [
+        "Thym",
+        "Romarin",
+        "Estragon",
+        "Basilic"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "food",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel pays est connu pour le plat feijoada ?",
+      "options": [
+        "Portugal",
+        "Mexique",
+        "Argentine",
+        "Brésil"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "food",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Comment appelle-t-on la cuisson d’un aliment dans un four ?",
+      "options": [
+        "Rôtissage",
+        "Pochage",
+        "Cuisson à la vapeur",
+        "Friture"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "food",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel est le principal ingrédient du thé matcha ?",
+      "options": [
+        "Thé vert en poudre",
+        "Café",
+        "Cacao",
+        "Camomille"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "food",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Comment appelle-t-on la transformation du sucre par la chaleur ?",
+      "options": [
+        "Émulsion",
+        "Caramélisation",
+        "Fermentation",
+        "Gélification"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "food",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel fromage italien est traditionnellement utilisé dans le tiramisu ?",
+      "options": [
+        "Gorgonzola",
+        "Pecorino",
+        "Mascarpone",
+        "Parmesan"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "food",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle technique consiste à cuire doucement un aliment dans un liquide frémissant ?",
+      "options": [
+        "Grillage",
+        "Sautage",
+        "Fumage",
+        "Pochage"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "food",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel alcool est distillé à partir de la canne à sucre ou de la mélasse ?",
+      "options": [
+        "Rhum",
+        "Whisky",
+        "Vodka",
+        "Gin"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "animals",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel mammifère terrestre est le plus grand ?",
+      "options": [
+        "Éléphant d’Afrique",
+        "Girafe",
+        "Rhinocéros",
+        "Hippopotame"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "animals",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Combien de pattes compte une araignée ?",
+      "options": [
+        "10",
+        "8",
+        "6",
+        "4"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "animals",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel animal pond des œufs et possède des plumes ?",
+      "options": [
+        "Dauphin",
+        "Grenouille",
+        "Oiseau",
+        "Chauve-souris"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "animals",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel animal peut modifier la couleur de sa peau ?",
+      "options": [
+        "Koala",
+        "Pingouin",
+        "Zèbre",
+        "Caméléon"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "animals",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel est le régime alimentaire d’un herbivore ?",
+      "options": [
+        "Plantes",
+        "Viande",
+        "Insectes",
+        "Uniquement des champignons"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "animals",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel est l’animal terrestre le plus rapide ?",
+      "options": [
+        "Guépard",
+        "Lion",
+        "Cheval",
+        "Autruche"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "animals",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Comment appelle-t-on un animal actif pendant la nuit ?",
+      "options": [
+        "Migrateur",
+        "Nocturne",
+        "Diurne",
+        "Aquatique"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "animals",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel animal marin respire avec des poumons ?",
+      "options": [
+        "Poulpe",
+        "Méduse",
+        "Dauphin",
+        "Requin"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "animals",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle est la particularité des monotrèmes ?",
+      "options": [
+        "Ils n’ont pas de cœur",
+        "Ils vivent uniquement dans l’eau",
+        "Ils sont tous venimeux",
+        "Ils pondent des œufs"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "animals",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel oiseau ne vole pas ?",
+      "options": [
+        "Pingouin",
+        "Aigle",
+        "Hirondelle",
+        "Colibri"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "animals",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel animal effectue l’une des plus longues migrations connues ?",
+      "options": [
+        "Sterne arctique",
+        "Baleine grise",
+        "Saumon",
+        "Papillon monarque"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "animals",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Comment appelle-t-on une relation dont deux espèces retirent un bénéfice réciproque ?",
+      "options": [
+        "Compétition",
+        "Mutualisme",
+        "Parasitisme",
+        "Commensalisme"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "animals",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel est le seul mammifère capable de vol battu ?",
+      "options": [
+        "Lémurien",
+        "Opossum",
+        "Chauve-souris",
+        "Écureuil volant"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "animals",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel organe permet aux poissons de détecter les vibrations dans l’eau ?",
+      "options": [
+        "Nageoire caudale",
+        "Branchies",
+        "Vessie natatoire",
+        "Ligne latérale"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "animals",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel animal est un marsupial ?",
+      "options": [
+        "Kangourou",
+        "Lynx",
+        "Castor",
+        "Taupe"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "arts",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Qui a peint La Joconde ?",
+      "options": [
+        "Léonard de Vinci",
+        "Michel-Ange",
+        "Raphaël",
+        "Vincent van Gogh"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "arts",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel artiste a peint Les Tournesols ?",
+      "options": [
+        "Henri Matisse",
+        "Vincent van Gogh",
+        "Claude Monet",
+        "Pablo Picasso"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "arts",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Comment appelle-t-on un poème de quatorze vers ?",
+      "options": [
+        "Ode",
+        "Ballade",
+        "Sonnet",
+        "Haïku"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "arts",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Qui a écrit Les Misérables ?",
+      "options": [
+        "Honoré de Balzac",
+        "Émile Zola",
+        "Gustave Flaubert",
+        "Victor Hugo"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "arts",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel outil est associé à la sculpture ?",
+      "options": [
+        "Ciseau",
+        "Pinceau",
+        "Clavier",
+        "Archet"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "arts",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui a écrit Roméo et Juliette ?",
+      "options": [
+        "William Shakespeare",
+        "Molière",
+        "Jean Racine",
+        "Dante"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "arts",
+      "level": "medium",
+      "type": "text",
+      "prompt": "À quel mouvement Claude Monet est-il rattaché ?",
+      "options": [
+        "Baroque",
+        "Impressionnisme",
+        "Cubisme",
+        "Surréalisme"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "arts",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui a sculpté Le Penseur ?",
+      "options": [
+        "Constantin Brancusi",
+        "Alberto Giacometti",
+        "Auguste Rodin",
+        "Michel-Ange"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "arts",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel écrivain est l’auteur de L’Étranger ?",
+      "options": [
+        "Jean-Paul Sartre",
+        "Simone de Beauvoir",
+        "André Malraux",
+        "Albert Camus"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "arts",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Comment appelle-t-on une œuvre littéraire longue racontant une histoire ?",
+      "options": [
+        "Roman",
+        "Partition",
+        "Fresque",
+        "Sonate"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "arts",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Qui a écrit La Divine Comédie ?",
+      "options": [
+        "Dante Alighieri",
+        "Pétrarque",
+        "Boccace",
+        "Virgile"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "arts",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel peintre a fondé le cubisme avec Georges Braque ?",
+      "options": [
+        "Piet Mondrian",
+        "Pablo Picasso",
+        "Salvador Dalí",
+        "Vassily Kandinsky"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "arts",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Comment appelle-t-on un poème japonais de trois vers ?",
+      "options": [
+        "Sonnet",
+        "Calligramme",
+        "Haïku",
+        "Tanka"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "arts",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel architecte a conçu la Sagrada Família ?",
+      "options": [
+        "Le Corbusier",
+        "Ludwig Mies van der Rohe",
+        "Frank Lloyd Wright",
+        "Antoni Gaudí"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "arts",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Qui est l’auteur des aventures de Sherlock Holmes ?",
+      "options": [
+        "Arthur Conan Doyle",
+        "Agatha Christie",
+        "Edgar Allan Poe",
+        "Jules Verne"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "space",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle planète orbite le plus près du Soleil ?",
+      "options": [
+        "Mercure",
+        "Vénus",
+        "Terre",
+        "Mars"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "space",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Comment appelle-t-on la Lune lorsqu’elle est entièrement illuminée ?",
+      "options": [
+        "Quartier",
+        "Pleine lune",
+        "Nouvelle lune",
+        "Croissant"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "space",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel objet céleste produit sa propre lumière ?",
+      "options": [
+        "Lune",
+        "Astéroïde",
+        "Étoile",
+        "Planète"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "space",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Sur quelle planète vivons-nous ?",
+      "options": [
+        "Mars",
+        "Vénus",
+        "Jupiter",
+        "Terre"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "space",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Comment appelle-t-on le phénomène lumineux produit par une roche entrant dans l’atmosphère ?",
+      "options": [
+        "Météore",
+        "Satellite",
+        "Galaxie",
+        "Nébuleuse"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "space",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle planète possède les anneaux les plus visibles ?",
+      "options": [
+        "Saturne",
+        "Jupiter",
+        "Uranus",
+        "Neptune"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "space",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel est le satellite naturel de la Terre ?",
+      "options": [
+        "Titan",
+        "Lune",
+        "Phobos",
+        "Europe"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "space",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Comment nomme-t-on l’explosion d’une étoile en fin de vie ?",
+      "options": [
+        "Pulsar",
+        "Quasar",
+        "Supernova",
+        "Nébuleuse"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "space",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle force retient les planètes autour du Soleil ?",
+      "options": [
+        "Magnétisme",
+        "Électricité",
+        "Friction",
+        "Gravitation"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "space",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel télescope spatial est entré en service après son lancement en 2021 ?",
+      "options": [
+        "James Webb",
+        "Hubble",
+        "Kepler",
+        "Spitzer"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "space",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle grande galaxie spirale est la plus proche de la Voie lactée ?",
+      "options": [
+        "Andromède",
+        "Triangle",
+        "Tourbillon",
+        "Sombrero"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "space",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Comment appelle-t-on la limite autour d’un trou noir ?",
+      "options": [
+        "Magnétosphère",
+        "Horizon des événements",
+        "Photosphère",
+        "Couronne"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "space",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle planète a une rotation rétrograde et une atmosphère très dense ?",
+      "options": [
+        "Mercure",
+        "Jupiter",
+        "Vénus",
+        "Mars"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "space",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel rover a commencé à explorer Mars en 2021 ?",
+      "options": [
+        "Curiosity",
+        "Opportunity",
+        "Spirit",
+        "Perseverance"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "space",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle distance correspond approximativement à celle parcourue par la lumière en un an ?",
+      "options": [
+        "Année-lumière",
+        "Année solaire",
+        "Unité astronomique",
+        "Parsec"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "computing",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Que désigne le sigle CPU en informatique ?",
+      "options": [
+        "Unité centrale de traitement",
+        "Mémoire vive",
+        "Disque dur",
+        "Carte graphique"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "computing",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel périphérique permet de saisir du texte ?",
+      "options": [
+        "Haut-parleur",
+        "Clavier",
+        "Écran",
+        "Imprimante"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "computing",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Comment appelle-t-on un programme qui affiche des pages web ?",
+      "options": [
+        "Compilateur",
+        "Antivirus",
+        "Navigateur",
+        "Tableur"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "computing",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel est le rôle principal d’une souris d’ordinateur ?",
+      "options": [
+        "Refroidir",
+        "Imprimer",
+        "Stocker",
+        "Pointer et sélectionner"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "computing",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Que signifie WWW ?",
+      "options": [
+        "World Wide Web",
+        "Wide World Web",
+        "Web World Wide",
+        "World Web Wide"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "computing",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle mémoire perd ses données lorsque l’ordinateur s’éteint ?",
+      "options": [
+        "RAM",
+        "ROM",
+        "SSD",
+        "Disque dur"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "computing",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Que fait un compilateur ?",
+      "options": [
+        "Il dessine des images",
+        "Il traduit du code source en programme exécutable",
+        "Il protège contre les virus",
+        "Il connecte l’ordinateur au Wi-Fi"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "computing",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel protocole sécurise habituellement les échanges web par chiffrement ?",
+      "options": [
+        "FTP",
+        "SMTP",
+        "HTTPS",
+        "HTTP"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "computing",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Comment appelle-t-on une erreur dans un programme ?",
+      "options": [
+        "Cache",
+        "Pixel",
+        "Pare-feu",
+        "Bug"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "computing",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel langage définit l’apparence d’une page web ?",
+      "options": [
+        "CSS",
+        "HTML",
+        "SQL",
+        "Python"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "computing",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle structure suit la règle « premier arrivé, premier servi » ?",
+      "options": [
+        "File",
+        "Pile",
+        "Arbre",
+        "Graphe"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "computing",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle complexité correspond à une recherche binaire dans un tableau trié ?",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n²)"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "computing",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Que signifie SQL ?",
+      "options": [
+        "Standard Quality Logic",
+        "Sequential Query Link",
+        "Structured Query Language",
+        "Simple Question Language"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "computing",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel mécanisme empêche plusieurs processus d’accéder simultanément à une ressource partagée ?",
+      "options": [
+        "Cache",
+        "Pixel",
+        "Routeur",
+        "Mutex"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "computing",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel est le rôle d’une adresse IP ?",
+      "options": [
+        "Identifier une interface sur un réseau",
+        "Chiffrer un fichier",
+        "Compiler un programme",
+        "Mesurer la bande passante"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "mythology",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel dieu grec règne sur les mers ?",
+      "options": [
+        "Poséidon",
+        "Zeus",
+        "Hadès",
+        "Apollon"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "mythology",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel dieu romain incarne la guerre ?",
+      "options": [
+        "Mercure",
+        "Mars",
+        "Vénus",
+        "Jupiter"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "mythology",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Comment appelle-t-on les dieux de la mythologie nordique ?",
+      "options": [
+        "Olympiens",
+        "Pharaons",
+        "Ases",
+        "Titans"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "mythology",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel héros grec a accompli douze travaux ?",
+      "options": [
+        "Persée",
+        "Thésée",
+        "Ulysse",
+        "Héraclès"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "mythology",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle déesse grecque est associée à la sagesse ?",
+      "options": [
+        "Athéna",
+        "Aphrodite",
+        "Héra",
+        "Artémis"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "mythology",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui est le roi des dieux dans la mythologie grecque ?",
+      "options": [
+        "Zeus",
+        "Poséidon",
+        "Hadès",
+        "Arès"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "mythology",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel objet magique est associé au dieu Thor ?",
+      "options": [
+        "Cape d’invisibilité",
+        "Marteau Mjöllnir",
+        "Épée Excalibur",
+        "Anneau des Nibelungen"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "mythology",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel dieu égyptien est représenté avec une tête de chacal ?",
+      "options": [
+        "Râ",
+        "Osiris",
+        "Anubis",
+        "Horus"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "mythology",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Comment appelle-t-on le cheval ailé de la mythologie grecque ?",
+      "options": [
+        "Licorne",
+        "Centaure",
+        "Minotaure",
+        "Pégase"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "mythology",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle déesse romaine de l’amour correspond à Aphrodite ?",
+      "options": [
+        "Vénus",
+        "Junon",
+        "Minerve",
+        "Diane"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "mythology",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Qui est le père de Zeus dans la mythologie grecque ?",
+      "options": [
+        "Cronos",
+        "Ouranos",
+        "Hypérion",
+        "Océan"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "mythology",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle créature mythologique combine lion, chèvre et serpent ?",
+      "options": [
+        "Cerbère",
+        "Chimère",
+        "Hydre",
+        "Sphinx"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "mythology",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Comment appelle-t-on le pont arc-en-ciel de la mythologie nordique ?",
+      "options": [
+        "Yggdrasil",
+        "Asgard",
+        "Bifröst",
+        "Valhalla"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "mythology",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Qui est la mère de Romulus et Rémus ?",
+      "options": [
+        "Vénus",
+        "Junon",
+        "Cérès",
+        "Rhéa Silvia"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "mythology",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel dieu mésopotamien est notamment associé à l’écriture ?",
+      "options": [
+        "Nabu",
+        "Marduk",
+        "Ishtar",
+        "Tiamat"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "video_games",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Dans quel jeu cherche-t-on à sauver la princesse Peach ?",
+      "options": [
+        "Super Mario",
+        "Sonic",
+        "Zelda",
+        "Tetris"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "video_games",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel personnage hérissé bleu court très vite ?",
+      "options": [
+        "Pikachu",
+        "Sonic",
+        "Mario",
+        "Kirby"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "video_games",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Comment appelle-t-on les pièces qui tombent dans Tetris ?",
+      "options": [
+        "Sprites",
+        "Jetons",
+        "Tétriminos",
+        "Pixels"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "video_games",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel jeu permet de bâtir des univers en blocs ?",
+      "options": [
+        "Fortnite",
+        "FIFA",
+        "Pac-Man",
+        "Minecraft"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "video_games",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel personnage jaune mange des pastilles dans un labyrinthe ?",
+      "options": [
+        "Pac-Man",
+        "Mario",
+        "Sonic",
+        "Donkey Kong"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "video_games",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel jeu met en scène Link et la princesse Zelda ?",
+      "options": [
+        "The Legend of Zelda",
+        "Metroid",
+        "Final Fantasy",
+        "Halo"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "video_games",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel fabricant est à l’origine de la PlayStation ?",
+      "options": [
+        "Sega",
+        "Sony",
+        "Nintendo",
+        "Microsoft"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "video_games",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel jeu de cartes à collectionner met en scène Pikachu ?",
+      "options": [
+        "Yu-Gi-Oh!",
+        "Hearthstone",
+        "Pokémon TCG",
+        "Magic: The Gathering"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "video_games",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Comment appelle-t-on un jeu où de nombreux joueurs évoluent dans un même monde en ligne ?",
+      "options": [
+        "RPG",
+        "FPS",
+        "Puzzle",
+        "MMORPG"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "video_games",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel jeu d’Epic Games propose un mode Battle Royale ?",
+      "options": [
+        "Fortnite",
+        "Overwatch",
+        "Valorant",
+        "Doom"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "video_games",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel jeu a popularisé le terme « Soulslike » ?",
+      "options": [
+        "Dark Souls",
+        "Bloodborne",
+        "Sekiro",
+        "Elden Ring"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "video_games",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Qui est le créateur de la série The Legend of Zelda ?",
+      "options": [
+        "Sid Meier",
+        "Shigeru Miyamoto",
+        "Hideo Kojima",
+        "Gabe Newell"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "video_games",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel jeu de Valve utilise un pistolet à portails ?",
+      "options": [
+        "Team Fortress 2",
+        "Left 4 Dead",
+        "Portal",
+        "Half-Life"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "video_games",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Comment appelle-t-on un mode où les joueurs s’affrontent jusqu’à ce qu’il n’en reste qu’un ?",
+      "options": [
+        "Coopération",
+        "Tutoriel",
+        "Speedrun",
+        "Battle royale"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "video_games",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel studio a développé The Witcher 3 ?",
+      "options": [
+        "CD Projekt Red",
+        "BioWare",
+        "Bethesda",
+        "Ubisoft Montréal"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "languages",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle langue possède le plus grand nombre de locuteurs natifs ?",
+      "options": [
+        "Mandarin",
+        "Espagnol",
+        "Anglais",
+        "Hindi"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "languages",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Dans quel pays parle-t-on principalement portugais ?",
+      "options": [
+        "Grèce",
+        "Brésil",
+        "Espagne",
+        "Italie"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "languages",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel mot espagnol signifie « bonjour » ?",
+      "options": [
+        "Hallo",
+        "Bonjour",
+        "Hola",
+        "Ciao"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "languages",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle langue utilise l’alphabet cyrillique ?",
+      "options": [
+        "Français",
+        "Allemand",
+        "Italien",
+        "Russe"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "languages",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel est le pluriel anglais de « book » ?",
+      "options": [
+        "Books",
+        "Bookes",
+        "Bookies",
+        "Book"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "languages",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle langue appartient à la famille germanique ?",
+      "options": [
+        "Allemand",
+        "Français",
+        "Espagnol",
+        "Italien"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "languages",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Comment dit-on « merci » en japonais ?",
+      "options": [
+        "Gracias",
+        "Arigatō",
+        "Danke",
+        "Grazie"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "languages",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel pays a l’arabe comme langue officielle ?",
+      "options": [
+        "Japon",
+        "Suède",
+        "Maroc",
+        "Brésil"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "languages",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle langue s’écrit de droite à gauche ?",
+      "options": [
+        "Anglais",
+        "Espagnol",
+        "Russe",
+        "Hébreu"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "languages",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Comment nomme-t-on quelqu’un qui maîtrise plusieurs langues ?",
+      "options": [
+        "Polyglotte",
+        "Monolingue",
+        "Analphabète",
+        "Interprète"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "languages",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle langue est un isolat, sans parenté linguistique établie ?",
+      "options": [
+        "Basque",
+        "Catalan",
+        "Espagnol",
+        "Français"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "languages",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel alphabet utilise-t-on pour écrire le grec moderne ?",
+      "options": [
+        "Alphabet arabe",
+        "Alphabet grec",
+        "Alphabet latin",
+        "Alphabet cyrillique"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "languages",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Comment appelle-t-on le passage d’un texte d’une langue à une autre ?",
+      "options": [
+        "Conjugaison",
+        "Déclinaison",
+        "Traduction",
+        "Transcription"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "languages",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle langue possède des tons lexicaux ?",
+      "options": [
+        "Français",
+        "Allemand",
+        "Italien",
+        "Mandarin"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "languages",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Qui est le linguiste à l’origine de la grammaire générative ?",
+      "options": [
+        "Noam Chomsky",
+        "Ferdinand de Saussure",
+        "Roman Jakobson",
+        "William Labov"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "inventions",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Qui est associé à la mise au point d’une ampoule électrique pratique ?",
+      "options": [
+        "Thomas Edison",
+        "Isaac Newton",
+        "Galilée",
+        "Louis Pasteur"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "inventions",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle invention diffuse des images animées à distance ?",
+      "options": [
+        "Boussole",
+        "Télévision",
+        "Téléphone",
+        "Imprimerie"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "inventions",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Qui a développé la presse à imprimer en Europe au XVe siècle ?",
+      "options": [
+        "Isaac Newton",
+        "James Watt",
+        "Gutenberg",
+        "Léonard de Vinci"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "inventions",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle invention de James Watt a transformé l’industrie ?",
+      "options": [
+        "Avion",
+        "Téléphone",
+        "Ordinateur",
+        "Machine à vapeur"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "inventions",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel instrument indique la direction du nord ?",
+      "options": [
+        "Boussole",
+        "Thermomètre",
+        "Balance",
+        "Règle"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "inventions",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui est considéré comme l’inventeur du World Wide Web ?",
+      "options": [
+        "Tim Berners-Lee",
+        "Bill Gates",
+        "Steve Jobs",
+        "Alan Turing"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "inventions",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle substance Alexander Fleming a-t-il découverte ?",
+      "options": [
+        "Stéthoscope",
+        "Pénicilline",
+        "Vaccin contre la rage",
+        "Radiographie"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "inventions",
+      "level": "medium",
+      "type": "text",
+      "prompt": "En quel siècle le téléphone a-t-il été inventé ?",
+      "options": [
+        "XVIIIe siècle",
+        "XXe siècle",
+        "XIXe siècle",
+        "XVIIe siècle"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "inventions",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel appareil maintient les aliments au froid ?",
+      "options": [
+        "Imprimante",
+        "Moteur",
+        "Télescope",
+        "Réfrigérateur"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "inventions",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui est l’inventeur de la dynamite ?",
+      "options": [
+        "Alfred Nobel",
+        "Thomas Edison",
+        "Louis Pasteur",
+        "Jules Verne"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "inventions",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle invention de Johannes Gutenberg utilise des caractères mobiles ?",
+      "options": [
+        "Imprimerie",
+        "Télégraphe",
+        "Photographie",
+        "Machine à coudre"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "inventions",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel composant électronique a progressivement remplacé les tubes à vide ?",
+      "options": [
+        "Diode",
+        "Transistor",
+        "Résistance",
+        "Condensateur"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "inventions",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle invention de 1895 est associée aux frères Lumière ?",
+      "options": [
+        "Radio",
+        "Radar",
+        "Cinématographe",
+        "Téléphone"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "inventions",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Comment appelle-t-on la machine de Charles Babbage conçue pour effectuer des calculs automatiques ?",
+      "options": [
+        "Machine à vapeur",
+        "Métier à tisser",
+        "Calculateur astronomique",
+        "Machine analytique"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "inventions",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel scientifique a découvert les rayons X ?",
+      "options": [
+        "Wilhelm Röntgen",
+        "Marie Curie",
+        "Henri Becquerel",
+        "Niels Bohr"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "canada",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle ville est la capitale du Canada ?",
+      "options": [
+        "Ottawa",
+        "Toronto",
+        "Vancouver",
+        "Montréal"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "canada",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel symbole figure sur le drapeau canadien ?",
+      "options": [
+        "Étoile",
+        "Feuille d’érable",
+        "Fleur de lys",
+        "Castor"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "canada",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Combien le Canada compte-t-il de provinces ?",
+      "options": [
+        "12",
+        "13",
+        "10",
+        "9"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "canada",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Dans quelle province se trouve Toronto ?",
+      "options": [
+        "Québec",
+        "Alberta",
+        "Manitoba",
+        "Ontario"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "canada",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle langue est principalement parlée au Québec ?",
+      "options": [
+        "Français",
+        "Anglais",
+        "Espagnol",
+        "Allemand"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "canada",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle est la capitale de l’Alberta ?",
+      "options": [
+        "Edmonton",
+        "Calgary",
+        "Vancouver",
+        "Winnipeg"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "canada",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel océan borde la Colombie-Britannique ?",
+      "options": [
+        "Indien",
+        "Pacifique",
+        "Atlantique",
+        "Arctique"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "canada",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel territoire canadien a pour capitale Iqaluit ?",
+      "options": [
+        "Territoires du Nord-Ouest",
+        "Québec",
+        "Nunavut",
+        "Yukon"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "canada",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Comment s’intitule l’hymne national canadien ?",
+      "options": [
+        "The Maple Leaf Forever",
+        "God Save the King",
+        "La Marseillaise",
+        "Ô Canada"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "canada",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle ville a accueilli les Jeux olympiques d’hiver de 2010 ?",
+      "options": [
+        "Vancouver",
+        "Calgary",
+        "Montréal",
+        "Toronto"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "canada",
+      "level": "hard",
+      "type": "text",
+      "prompt": "En quelle année le Canada est-il devenu une confédération ?",
+      "options": [
+        "1867",
+        "1776",
+        "1912",
+        "1931"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "canada",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Qui était le premier Premier ministre du Canada ?",
+      "options": [
+        "Lester B. Pearson",
+        "John A. Macdonald",
+        "Wilfrid Laurier",
+        "Pierre Trudeau"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "canada",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle province canadienne est la plus grande en superficie ?",
+      "options": [
+        "Colombie-Britannique",
+        "Alberta",
+        "Québec",
+        "Ontario"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "canada",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel accord a remplacé l’ALENA en 2020 ?",
+      "options": [
+        "OTAN",
+        "G7",
+        "MERCOSUR",
+        "ACEUM"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "canada",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle ville est la capitale des Territoires du Nord-Ouest ?",
+      "options": [
+        "Yellowknife",
+        "Whitehorse",
+        "Iqaluit",
+        "Edmonton"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "quebec",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle ville est la capitale du Québec ?",
+      "options": [
+        "Québec",
+        "Montréal",
+        "Laval",
+        "Sherbrooke"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "quebec",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel fleuve traverse la ville de Québec ?",
+      "options": [
+        "Nil",
+        "Saint-Laurent",
+        "Mississippi",
+        "Fraser"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "quebec",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle fête célèbre-t-on le 24 juin au Québec ?",
+      "options": [
+        "Action de grâce",
+        "Fête du Canada",
+        "Saint-Jean-Baptiste",
+        "Noël"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "quebec",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Dans quelle province parle-t-on principalement français ?",
+      "options": [
+        "Ontario",
+        "Alberta",
+        "Colombie-Britannique",
+        "Québec"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "quebec",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quelle ville québécoise est souvent appelée la métropole ?",
+      "options": [
+        "Montréal",
+        "Québec",
+        "Gatineau",
+        "Trois-Rivières"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "quebec",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui a fondé la ville de Québec en 1608 ?",
+      "options": [
+        "Samuel de Champlain",
+        "Jacques Cartier",
+        "John Cabot",
+        "Henry Hudson"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "quebec",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle loi de 1977 a fait du français la langue officielle du Québec ?",
+      "options": [
+        "Loi 22",
+        "Loi 101",
+        "Loi 21",
+        "Loi 64"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "quebec",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel événement international a eu lieu à Montréal en 1967 ?",
+      "options": [
+        "Coupe du monde",
+        "Sommet du G7",
+        "Exposition universelle",
+        "Jeux olympiques"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "quebec",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle chaîne de montagnes s’étend notamment au Québec ?",
+      "options": [
+        "Rocheuses",
+        "Andes",
+        "Alpes",
+        "Appalaches"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "quebec",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle ville est située à la confluence des rivières Saint-Maurice et Saint-Laurent ?",
+      "options": [
+        "Trois-Rivières",
+        "Sherbrooke",
+        "Gatineau",
+        "Saguenay"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "quebec",
+      "level": "hard",
+      "type": "text",
+      "prompt": "En quelle année la crise d’Octobre a-t-elle eu lieu ?",
+      "options": [
+        "1970",
+        "1960",
+        "1980",
+        "1995"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "quebec",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Qui était Premier ministre du Québec au début de la Révolution tranquille ?",
+      "options": [
+        "Robert Bourassa",
+        "Jean Lesage",
+        "Maurice Duplessis",
+        "René Lévesque"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "quebec",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel référendum sur la souveraineté du Québec a eu lieu en 1995 ?",
+      "options": [
+        "Le troisième",
+        "Le quatrième",
+        "Le deuxième",
+        "Le premier"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "quebec",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle ville a été fondée par Paul de Chomedey de Maisonneuve ?",
+      "options": [
+        "Québec",
+        "Laval",
+        "Sherbrooke",
+        "Montréal"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "quebec",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Comment appelle-t-on l’assemblée législative du Québec ?",
+      "options": [
+        "Assemblée nationale",
+        "Sénat",
+        "Chambre des communes",
+        "Parlement européen"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "harry_potter",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel est le nom de l’école de magie fréquentée par Harry ?",
+      "options": [
+        "Poudlard",
+        "Beauxbâtons",
+        "Durmstrang",
+        "Ilvermorny"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "harry_potter",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Comment appelle-t-on le sport pratiqué sur des balais volants ?",
+      "options": [
+        "Duel",
+        "Quidditch",
+        "Sortilège",
+        "Transplaning"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "harry_potter",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Qui est le meilleur ami de Harry aux côtés d’Hermione ?",
+      "options": [
+        "Neville",
+        "Cédric",
+        "Ron",
+        "Drago"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "harry_potter",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel animal symbolise la maison Gryffondor ?",
+      "options": [
+        "Serpent",
+        "Blaireau",
+        "Aigle",
+        "Lion"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "harry_potter",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Comment s’appelle le directeur de Poudlard au début de la série ?",
+      "options": [
+        "Albus Dumbledore",
+        "Severus Rogue",
+        "Minerva McGonagall",
+        "Gilderoy Lockhart"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "harry_potter",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel sort fait apparaître une lumière au bout d’une baguette ?",
+      "options": [
+        "Lumos",
+        "Expelliarmus",
+        "Wingardium Leviosa",
+        "Expecto Patronum"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "harry_potter",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Qui enseigne les potions au début de la série ?",
+      "options": [
+        "Horace Slughorn",
+        "Severus Rogue",
+        "Filius Flitwick",
+        "Pomona Chourave"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "harry_potter",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel objet permet de voyager dans le temps dans Le Prisonnier d’Azkaban ?",
+      "options": [
+        "Balai volant",
+        "Miroir",
+        "Retourneur de temps",
+        "Cape d’invisibilité"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "harry_potter",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Comment s’appelle la banque des sorciers ?",
+      "options": [
+        "Poudlard",
+        "Pré-au-Lard",
+        "Azkaban",
+        "Gringotts"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "harry_potter",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle maison est associée au serpent ?",
+      "options": [
+        "Serpentard",
+        "Gryffondor",
+        "Poufsouffle",
+        "Serdaigle"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "harry_potter",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Comment s’appelle le père de Harry ?",
+      "options": [
+        "James Potter",
+        "Sirius Black",
+        "Remus Lupin",
+        "Tom Jedusor"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "harry_potter",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Comment s’appelle la mère de Harry ?",
+      "options": [
+        "Bellatrix Lestrange",
+        "Lily Potter",
+        "Petunia Dursley",
+        "Molly Weasley"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "harry_potter",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel sortilège impardonnable provoque la mort ?",
+      "options": [
+        "Sectumsempra",
+        "Expecto Patronum",
+        "Avada Kedavra",
+        "Imperio"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "harry_potter",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Comment s’appelle la carte qui montre les passages secrets de Poudlard ?",
+      "options": [
+        "Carte de Gringotts",
+        "Carte de Durmstrang",
+        "Carte de Pré-au-Lard",
+        "Carte du Maraudeur"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "harry_potter",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel est le nom du fantôme de la maison Gryffondor ?",
+      "options": [
+        "Nick Quasi-Sans-Tête",
+        "La Dame grise",
+        "Le Baron sanglant",
+        "Myrtle Gémissante"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "news",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel média utilise principalement des images animées ?",
+      "options": [
+        "Télévision",
+        "Radio",
+        "Journal papier",
+        "Podcast"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "news",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Que signifie une information vérifiée ?",
+      "options": [
+        "Traduite sans contrôle",
+        "Contrôlée auprès de sources fiables",
+        "Inventée",
+        "Copiée sans source"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "news",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel professionnel rédige des articles d’actualité ?",
+      "options": [
+        "Chauffeur",
+        "Boulanger",
+        "Journaliste",
+        "Architecte"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "news",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Comment appelle-t-on un journal publié chaque jour ?",
+      "options": [
+        "Hebdomadaire",
+        "Mensuel",
+        "Annuel",
+        "Quotidien"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "news",
+      "level": "easy",
+      "type": "text",
+      "prompt": "Quel outil permet de rechercher une information sur le web ?",
+      "options": [
+        "Moteur de recherche",
+        "Imprimante",
+        "Tableur",
+        "Antivirus"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "news",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle institution française protège notamment les données personnelles ?",
+      "options": [
+        "CNIL",
+        "Arcom",
+        "Insee",
+        "BnF"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "news",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Comment appelle-t-on une information diffusée pour influencer l’opinion de façon partielle ?",
+      "options": [
+        "Interview",
+        "Propagande",
+        "Archive",
+        "Reportage"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "news",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Que signifie le sigle UNESCO ?",
+      "options": [
+        "Organisation universelle pour la santé et l’éducation",
+        "Union nationale pour l’éducation et la science",
+        "Organisation des Nations unies pour l’éducation, la science et la culture",
+        "Union mondiale pour la science et la culture"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "news",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quel type de source est un témoignage direct d’un événement ?",
+      "options": [
+        "Source secondaire",
+        "Éditorial",
+        "Rumeur",
+        "Source primaire"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "news",
+      "level": "medium",
+      "type": "text",
+      "prompt": "Quelle méthode consiste à interroger un échantillon de personnes ?",
+      "options": [
+        "Sondage",
+        "Archivage",
+        "Montage",
+        "Impression"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "news",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Dans quelle ville le Parlement européen tient-il ses sessions plénières officielles ?",
+      "options": [
+        "Strasbourg",
+        "Luxembourg",
+        "La Haye",
+        "Genève"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "news",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Que signifie le terme « fact-checking » ?",
+      "options": [
+        "Sondage d’opinion",
+        "Vérification des faits",
+        "Création de faits",
+        "Traduction automatique"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "news",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quel organisme international publie des rapports sur le climat ?",
+      "options": [
+        "OMS",
+        "UNESCO",
+        "GIEC",
+        "FMI"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "news",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Comment appelle-t-on la concentration de plusieurs médias entre les mains d’un même acteur ?",
+      "options": [
+        "Pluralisme",
+        "Décentralisation",
+        "Archivage",
+        "Concentration médiatique"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "news",
+      "level": "hard",
+      "type": "text",
+      "prompt": "Quelle loi française de 1881 concerne notamment la liberté de la presse ?",
+      "options": [
+        "Loi sur la liberté de la presse",
+        "Loi 101",
+        "Loi de 1901",
+        "Loi de 1905"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "easy",
+      "type": "spelling",
+      "prompt": "Complète : « Elle ___ au collège. »",
+      "options": [
+        "va",
+        "vas"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "easy",
+      "type": "spelling",
+      "prompt": "Complète : « Ils ___ leurs cahiers. »",
+      "options": [
+        "ouvre",
+        "ouvrent"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "spelling",
+      "level": "easy",
+      "type": "spelling",
+      "prompt": "Complète : « Nous ___ contents. »",
+      "options": [
+        "sommes",
+        "êtes"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "easy",
+      "type": "spelling",
+      "prompt": "Complète : « ___ est ma sœur. »",
+      "options": [
+        "S’est",
+        "C’est"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "spelling",
+      "level": "easy",
+      "type": "spelling",
+      "prompt": "Complète : « Ils ___ arrivés hier. »",
+      "options": [
+        "sont",
+        "son"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "easy",
+      "type": "spelling",
+      "prompt": "Complète : « Nous ___ au théâtre. »",
+      "options": [
+        "aller",
+        "allons"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "spelling",
+      "level": "easy",
+      "type": "spelling",
+      "prompt": "Complète : « Tu ___ très gentil. »",
+      "options": [
+        "es",
+        "est"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "easy",
+      "type": "spelling",
+      "prompt": "Complète : « Elle ___ dans le jardin. »",
+      "options": [
+        "joues",
+        "joue"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "spelling",
+      "level": "easy",
+      "type": "spelling",
+      "prompt": "Complète : « Les enfants ___ des histoires. »",
+      "options": [
+        "inventent",
+        "invente"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "easy",
+      "type": "spelling",
+      "prompt": "Complète : « Vous ___ vos devoirs. »",
+      "options": [
+        "finit",
+        "finissez"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "spelling",
+      "level": "medium",
+      "type": "spelling",
+      "prompt": "Complète : « Ils ___ au parc hier. »",
+      "options": [
+        "sont allés",
+        "sont allé"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "medium",
+      "type": "spelling",
+      "prompt": "Complète : « Il s’est ___ les dents. »",
+      "options": [
+        "lavée",
+        "lavé"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "spelling",
+      "level": "medium",
+      "type": "spelling",
+      "prompt": "Complète : « Nous avons ___ une belle journée. »",
+      "options": [
+        "passé",
+        "passés"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "medium",
+      "type": "spelling",
+      "prompt": "Complète : « Les roses que j’ai ___ sont magnifiques. »",
+      "options": [
+        "cueilli",
+        "cueillies"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "spelling",
+      "level": "medium",
+      "type": "spelling",
+      "prompt": "Complète : « Il faut que tu ___ à l’heure. »",
+      "options": [
+        "sois",
+        "soit"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "medium",
+      "type": "spelling",
+      "prompt": "Complète : « Bien qu’il ___ fatigué, il continue. »",
+      "options": [
+        "est",
+        "soit"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "spelling",
+      "level": "medium",
+      "type": "spelling",
+      "prompt": "Complète : « Je vais ___ chez mes amis. »",
+      "options": [
+        "aller",
+        "allé"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "medium",
+      "type": "spelling",
+      "prompt": "Complète : « Elle a ___ à nous. »",
+      "options": [
+        "ecrit",
+        "écrit"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "spelling",
+      "level": "medium",
+      "type": "spelling",
+      "prompt": "Complète : « Ils se sont ___ tôt. »",
+      "options": [
+        "levés",
+        "levé"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "medium",
+      "type": "spelling",
+      "prompt": "Complète : « Nous ___ partis à midi. »",
+      "options": [
+        "êtes",
+        "sommes"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "spelling",
+      "level": "hard",
+      "type": "spelling",
+      "prompt": "Complète : « Elle a une écriture ___ . »",
+      "options": [
+        "lisible",
+        "lisibile"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "hard",
+      "type": "spelling",
+      "prompt": "Complète : « Ce problème est très ___ . »",
+      "options": [
+        "complex",
+        "complexe"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "spelling",
+      "level": "hard",
+      "type": "spelling",
+      "prompt": "Complète : « Ils ont ___ une solution. »",
+      "options": [
+        "trouvé",
+        "trouvée"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "hard",
+      "type": "spelling",
+      "prompt": "Complète : « Nous sommes ___ arrivés. »",
+      "options": [
+        "en fin",
+        "enfin"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "spelling",
+      "level": "hard",
+      "type": "spelling",
+      "prompt": "Complète : « Il est ___ que vous veniez. »",
+      "options": [
+        "évident",
+        "évidant"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "hard",
+      "type": "spelling",
+      "prompt": "Complète : « Elle est ___ de ses erreurs. »",
+      "options": [
+        "conscience",
+        "consciente"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "spelling",
+      "level": "hard",
+      "type": "spelling",
+      "prompt": "Complète : « Ce texte est ___ à comprendre. »",
+      "options": [
+        "difficile",
+        "dificile"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "hard",
+      "type": "spelling",
+      "prompt": "Complète : « Ils ont ___ leurs affaires. »",
+      "options": [
+        "rangées",
+        "rangé"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "spelling",
+      "level": "hard",
+      "type": "spelling",
+      "prompt": "Complète : « Les décisions ___ prises hier. »",
+      "options": [
+        "ont été",
+        "ont étés"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "spelling",
+      "level": "hard",
+      "type": "spelling",
+      "prompt": "Complète : « Il s’agit d’une ___ situation. »",
+      "options": [
+        "etrange",
+        "étrange"
+      ],
+      "answer": 1
     }
   ]
 }
