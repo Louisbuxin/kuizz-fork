@@ -132,13 +132,13 @@ export default function TvScreen() {
           <>
             <span className="pill">{state.numQuestions} questions</span>
             <span className="pill">Niveau : {LEVELS[state.level] ?? LEVELS.medium}</span>
-            {state.killer && <span className="pill">Mode Killer : -50 pts si faux</span>}
+            {state.killer && <span className="pill">Mode Killer : -50 pts si faux ou sans réponse</span>}
           </>
         )}
         {inQuestion && (
           <>
             <span className="pill">Question {state.qIndex + 1} / {state.numQuestions}</span>
-            {state.killer && <span className="pill">Mode Killer : -50 pts si faux</span>}
+            {state.killer && <span className="pill">Mode Killer : -50 pts si faux ou sans réponse</span>}
             <span className="pill">
               {themeIcon(q.theme)} {themeName(q.theme)}
               {q.owner ? ` · choix de ${q.owner}` : ""}
@@ -236,7 +236,7 @@ export default function TvScreen() {
                     <div className="respondents">
                       {respondentsOf((r) => !r.correct).map((name) => (
                         <span key={name} className="pill">
-                          {name}
+                          {name}{state.results[name].passed ? " 🤷" : ""}
                           {state.results[name].gained !== 0 && <span className="gain"> {state.results[name].gained}</span>}
                         </span>
                       ))}
@@ -273,6 +273,16 @@ export default function TvScreen() {
                   </div>
                 );
               })}
+            </div>
+          )}
+          {revealed && !q.freeText && state.killer && (
+            <div className="respondents">
+              {respondentsOf((r) => r.passed || !r.answered).map((name) => (
+                <span key={name} className="pill">
+                  {name} : {state.results[name].passed ? "🤷 je ne sais pas" : "pas de réponse"}
+                  {state.results[name].gained !== 0 && <span className="gain"> {state.results[name].gained}</span>}
+                </span>
+              ))}
             </div>
           )}
           {revealed && q.source && (

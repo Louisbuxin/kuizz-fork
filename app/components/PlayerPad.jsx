@@ -9,6 +9,7 @@ import AuthCard from "./AuthCard.jsx";
 import Header from "./Header.jsx";
 import Podium from "./Podium.jsx";
 import Standings from "./Standings.jsx";
+import { PASS_ANSWER } from "../../lib/game/pass.js";
 
 const LEVELS = { easy: "Facile", medium: "Moyen", hard: "Difficile" };
 const LETTERS = ["A", "B", "C", "D"];
@@ -277,6 +278,7 @@ export default function PlayerPad() {
               : spectating ? "Entrée dans le lobby…" : "Choisis ton thème"}
           </h2>
           <p className="center">{state.numQuestions} questions · Niveau : {LEVELS[state.level] ?? LEVELS.medium}</p>
+          {state.killer && <p className="center">💀 Mode Killer : -50 points si tu te trompes ou si tu ne valides rien. « Je ne sais pas » : 0 point.</p>}
           {spectating && <p className="center">Si la partie ne s’ouvre pas automatiquement, réessaie depuis l’accueil.</p>}
           {!spectating && (
             <div className="theme-grid">
@@ -321,7 +323,7 @@ export default function PlayerPad() {
             <>
               <section className="card center">
                 <h2 className="title-l">
-                  {!result?.answered ? "Pas de réponse" : result.correct ? "Bravo ! 🎉" : "Presque ! 😅"}
+                  {result?.passed ? "Tu ne savais pas 🤷" : !result?.answered ? "Pas de réponse" : result.correct ? "Bravo ! 🎉" : "Presque ! 😅"}
                 </h2>
                 {result?.correct ? (
                   <p className="title-l">+{result.gained}</p>
@@ -329,7 +331,7 @@ export default function PlayerPad() {
                   <>
                     {result?.gained < 0 && <p className="title-l">{result.gained}</p>}
                     <p>
-                      {q.freeText && result?.answered ? `Ta réponse : ${result.answer} · ` : ""}
+                      {q.freeText && result?.answer ? `Ta réponse : ${result.answer} · ` : ""}
                       La bonne réponse était <b>{answerLabel}</b>
                     </p>
                   </>
@@ -402,6 +404,14 @@ export default function PlayerPad() {
                     );
                   })}
                 </div>
+              )}
+              {state.killer && !spectating && (!myAnswered || choice === PASS_ANSWER) && (
+                <button className="ghost" disabled={locked} aria-pressed={choice === PASS_ANSWER} onClick={() => submitAnswer(PASS_ANSWER)}>
+                  🤷 Je ne sais pas
+                </button>
+              )}
+              {state.killer && !spectating && !myAnswered && (
+                <p className="notice">💀 Mode Killer : -50 points si tu te trompes ou si tu ne valides rien. « Je ne sais pas » : 0 point.</p>
               )}
               {myAnswered ? (
                 <section className="card center">
