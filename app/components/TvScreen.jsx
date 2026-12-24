@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useRoomState } from "./useEvents.js";
+import useWakeLock from "./useWakeLock.js";
 import QuestionVisual from "./question/index.jsx";
 import { unlockAudioElement } from "./question/AudioVisual.jsx";
 import TimerBar from "./TimerBar.jsx";
@@ -49,6 +50,7 @@ export default function TvScreen() {
     question: state?.qIndex,
     deadline: state?.question?.deadline,
   });
+  useWakeLock(Boolean(state && (state.phase === "question" || state.phase === "reveal" || state.phase === "paused")));
 
   const run = async (key, action) => {
     if (busy) return;
