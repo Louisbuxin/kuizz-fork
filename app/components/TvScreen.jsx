@@ -96,6 +96,11 @@ export default function TvScreen() {
     run("cancel", () => api("/api/party/leave", { code: state.code }));
   };
 
+  const endParty = () => {
+    if (!window.confirm("Terminer la partie maintenant ? Le classement final s'affichera.")) return;
+    run("end", () => api("/api/party/end", { code: state.code }));
+  };
+
   const kickPlayer = (name) => {
     if (!window.confirm(`Expulser ${name} de la partie ?`)) return;
     run(`kick-${name}`, () => api("/api/party/kick", { code: state.code, username: name }));
@@ -125,7 +130,7 @@ export default function TvScreen() {
         {state.phase === "lobby" && (
           <>
             <span className="pill">{state.numQuestions} questions</span>
-            <span className="pill">Niveau : {LEVELS[state.level] ?? "Tous"}</span>
+            <span className="pill">Niveau : {LEVELS[state.level] ?? LEVELS.medium}</span>
           </>
         )}
         {inQuestion && (
@@ -273,6 +278,9 @@ export default function TvScreen() {
                     ⏸ Pause
                   </button>
                 )}
+                <button className="ghost" onClick={endParty} disabled={Boolean(busy)}>
+                  Terminer la partie
+                </button>
                 {state.phase === "reveal" && (
                   <button onClick={() => run("next", () => api("/api/party/next", { code: state.code }))} disabled={Boolean(busy)}>
                     Suivant ▶

@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { useEvents } from "./useEvents.js";
 import AuthCard from "./AuthCard.jsx";
-import NotifyToggle from "./NotifyToggle.jsx";
 import Header from "./Header.jsx";
 import Logo from "./Logo.jsx";
 import Modal from "./Modal.jsx";
@@ -23,7 +22,7 @@ const LEVELS = {
   hard: "Difficile",
 };
 
-const LEVEL_OPTIONS = [["all", "Tous"], ...Object.entries(LEVELS)];
+const LEVEL_OPTIONS = Object.entries(LEVELS);
 
 async function api(path, data) {
   const r = await fetch(path, {
@@ -42,7 +41,7 @@ export default function Home() {
   const [authLoading, setAuthLoading] = useState(true);
   const [numQ, setNumQ] = useState(10);
   const [qTimeout, setQTimeout] = useState(20);
-  const [partyLevel, setPartyLevel] = useState("all");
+  const [partyLevel, setPartyLevel] = useState("medium");
   const [partyCode, setPartyCode] = useState(null);
   const [live, setLive] = useState([]);
   const [joinCode, setJoinCode] = useState("");
@@ -51,7 +50,7 @@ export default function Home() {
   const [suggestOpen, setSuggestOpen] = useState(false);
   const [suggestActive, setSuggestActive] = useState(0);
   const [duelNum, setDuelNum] = useState(10);
-  const [duelLevel, setDuelLevel] = useState("all");
+  const [duelLevel, setDuelLevel] = useState("medium");
   const [incoming, setIncoming] = useState([]);
   const [activeDuels, setActiveDuels] = useState([]);
   const [notice, setNotice] = useState("");
@@ -176,7 +175,7 @@ export default function Home() {
     const d = await api("/api/party/create", {
       numQuestions: Number(numQ),
       questionMs: Number(qTimeout) * 1000,
-      level: partyLevel === "all" ? null : partyLevel,
+      level: partyLevel,
     });
     setPartyCode(d.code);
   });
@@ -199,7 +198,7 @@ export default function Home() {
     await api("/api/duel/challenge", {
       to: chosen.name,
       numQuestions: Number(duelNum),
-      level: duelLevel === "all" ? null : duelLevel,
+      level: duelLevel,
     });
     setNotice(`⚔️ Défi envoyé à ${chosen.name}`);
     setOpponent("");
@@ -283,24 +282,26 @@ export default function Home() {
         <section className="card">
           <h2>Rejoindre une partie</h2>
           <button onClick={() => { setNotice(""); setModal("party"); }}>+ Créer une partie</button>
-          <form
-            className="join-code"
-            onSubmit={(event) => {
-              event.preventDefault();
-              if (joinCode.trim().length === 6) joinParty();
-            }}
-          >
-            <input
-              value={joinCode}
-              onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
-              placeholder="CODE"
-              aria-label="Code de la soirée"
-              maxLength={6}
-            />
-            <button type="submit" className="ghost" disabled={Boolean(busy) || joinCode.trim().length !== 6}>Rejoindre</button>
-          </form>
+          {live.length > 0 && (
+            <form
+              className="join-code"
+              onSubmit={(event) => {
+                event.preventDefault();
+                if (joinCode.trim().length === 6) joinParty();
+              }}
+            >
+              <input
+                value={joinCode}
+                onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
+                placeholder="CODE"
+                aria-label="Code de la soirée"
+                maxLength={6}
+              />
+              <button type="submit" className="ghost" disabled={Boolean(busy) || joinCode.trim().length !== 6}>Rejoindre</button>
+            </form>
+          )}
           <div className="room-list">
-            {live.length === 0 && <p className="small">Aucune soirée en cours — crées-en une !</p>}
+            {live.length === 0 && <p className="small">Aucune partie en cours.</p>}
             {live.map((r) => (
               <div key={r.code} className="room-item">
                 <b className="code">{r.code}</b>
@@ -331,7 +332,7 @@ export default function Home() {
             <div key={challenge.from} className="room-item invite">
               <b className="code">{challenge.from} 👋</b>
               <span className="meta">
-                te défie · {challenge.config?.numQuestions ?? 10} questions · Niveau : {LEVELS[challenge.config?.level] ?? "Tous"}
+                te défie · {challenge.config?.numQuestions ?? 10} questions · Niveau : {LEVELS[challenge.config?.level] ?? LEVELS.medium}
               </span>
               <span className="actions">
                 <button onClick={() => respond(challenge, true)} disabled={Boolean(busy)}>Accepter</button>
@@ -359,7 +360,6 @@ export default function Home() {
       </section>
 
       <footer className="footer-links">
-        <NotifyToggle />
         <a href="/gallery">🧪 Galerie</a>
         {admin && <a href="/logs">🧾 Logs admin</a>}
       </footer>

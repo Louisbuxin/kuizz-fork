@@ -252,16 +252,6 @@ details.host-players { padding: 10px 14px; border: 1px solid var(--line); border
 .timer { flex: 1; height: 8px; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--well); }
 .timer > div { height: 100%; background: var(--pink); transition: width 0.1s linear; }
 .timer-seconds { font-family: var(--display); font-weight: 900; font-size: 1.25rem; min-width: 3.2em; text-align: right; }
-.hourglass { width: 30px; height: 38px; flex: none; }
-.hourglass .glass { fill: rgba(255, 255, 255, 0.12); stroke: #fff; stroke-width: 2.5; stroke-linejoin: round; }
-.hourglass .caps { stroke: #fff; stroke-width: 4; stroke-linecap: round; }
-.hourglass .sand-top { fill: var(--pink); transform-origin: 16px 19px; animation: sand-out 3s linear infinite; }
-.hourglass .sand-bottom { fill: var(--pink); transform-origin: 16px 34px; animation: sand-in 3s linear infinite; }
-.hourglass .sand-fall { stroke: var(--pink); stroke-width: 1.5; stroke-dasharray: 2 2; animation: sand-fall 3s linear infinite; }
-.timer-row.paused .hourglass * { animation-play-state: paused; }
-@keyframes sand-out { from { transform: scaleY(1); } 78%, to { transform: scaleY(0); } }
-@keyframes sand-in { from { transform: scaleY(0); } 78%, to { transform: scaleY(1); } }
-@keyframes sand-fall { from { stroke-dashoffset: 24; opacity: 1; } 76% { stroke-dashoffset: 0; opacity: 1; } 78%, to { opacity: 0; } }
 
 .opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .phone .opts { grid-template-columns: 1fr; gap: 16px; }
@@ -359,5 +349,5 @@ button.chip.picked { background: var(--lime); border-color: var(--lime); color: 
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .backdrop span, .hourglass *, .waveform svg + svg { animation: none !important; }
+  .backdrop span, .waveform svg + svg { animation: none !important; }
 }

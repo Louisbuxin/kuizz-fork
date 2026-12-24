@@ -2,9 +2,9 @@
 
 Multiplayer trivia game to play with friends, built with Next.js (App Router), React, SQLite/Postgres and Web Push.
 
-- **Party mode** — a host creates a quiz (number of questions + per-question timeout + difficulty), everyone joins with a room code on their phone, and the big screen goes on the TV. Each player picks a theme or random; questions alternate between players. The host can pause/resume, skip the reveal, kick a player from the lobby or an active game, or cancel a lobby. Guests can leave a lobby, and latecomers can follow as spectators.
+- **Party mode** — a host creates a quiz (number of questions + per-question timeout + difficulty: easy, medium or hard), everyone joins with a room code on their phone, and the big screen goes on the TV. Each player picks a theme or random; questions alternate between players. From the TV or from the phone's « Mode animateur », the host can pause/resume, skip ahead, end the game early (final ranking), kick a player from the lobby or an active game, or cancel a lobby. Guests can leave at any time (the host leaving closes the party), and latecomers can follow as spectators.
 - **Live parties** — signed-in players see ongoing parties (code, host, players, progress) on the home page. The room-list API also requires an account.
-- **Duel mode** — challenge a registered player from live autocomplete. Challenges have configurable question count/difficulty, expire after one hour by default, and persist across restarts. The home page restores incoming challenges and offers a Reprendre link for active duels, including after a push notification opened a closed app.
+- **Duel mode** — challenge a registered player from live autocomplete. Leaving a started duel counts as a defeat. Challenges have configurable question count/difficulty, expire after one hour by default, and persist across restarts. The home page restores incoming challenges and offers a Reprendre link for active duels, including after a push notification opened a closed app.
 - **Fair results** — options are shuffled server-side at draw time with the answer index remapped. Ties produce shared ranks and an explicit draw; Elo updates are zero-sum and transactional.
 - **Blindtest** — audio questions use 30-second Deezer previews. Players type either the track title or the artist; matching ignores case, accents and punctuation and accepts small typos using Levenshtein distance. Party phones direct players to the TV; duel phones can play the clip themselves. Pause/resume preserves the clip position. The TV host's Start action unlocks a persistent audio element, and blocked autoplay still offers a manual retry button.
 - **Image questions** — local photos appear on TVs and phones with the usual shuffled answer choices; image credits are revealed with the answer.
@@ -12,7 +12,7 @@ Multiplayer trivia game to play with friends, built with Next.js (App Router), R
 - **Spelling** — an Orthographe theme and question type ask players to choose the correct written form, with 20 questions at each difficulty.
 - **Public gallery** (`/gallery`) — the complete answer key, grouped by type and filtered by theme/level. Anyone can open it without an account and reveal answers.
 - **Accounts** — username + password sign-up/sign-in (scrypt hashes, 30-day HttpOnly cookie sessions). New passwords require at least 8 characters; login and signup resolve case-variant usernames to the existing account.
-- **PWA + notifications** — installable app, static-shell caching, and Web Push duel challenges. Notification opt-out survives reloads. Offline caching does not make live gameplay available without a server connection.
+- **PWA + notifications** — installable app, static-shell caching, and a Web Push server API for duel challenges (the app has no button to subscribe). Offline caching does not make live gameplay available without a server connection.
 
 ## Architecture
 
