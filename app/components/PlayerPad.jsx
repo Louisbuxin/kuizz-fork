@@ -10,9 +10,18 @@ import AuthCard from "./AuthCard.jsx";
 import Header from "./Header.jsx";
 import Podium from "./Podium.jsx";
 import Standings from "./Standings.jsx";
+import Highlights from "./Highlights.jsx";
+import { levelsLabel } from "../../lib/questions/types.js";
 import { PASS_ANSWER } from "../../lib/game/pass.js";
 
-const LEVELS = { easy: "Facile", medium: "Moyen", hard: "Difficile" };
+const SOURCE_ICONS = { audio: "🎵", sound: "🎵", video: "🎬" };
+const SOURCE_TYPES = ["image", "audio", "sound", "video"];
+const TV_HINTS = {
+  audio: "📺 Écoute l'extrait sur la TV",
+  sound: "📺 Écoute le son sur la TV",
+  image: "📺 L'image s'affiche sur la TV",
+  video: "📺 Regarde la vidéo sur la TV",
+};
 const LETTERS = ["A", "B", "C", "D"];
 
 async function api(path, data) {
@@ -191,7 +200,7 @@ export default function PlayerPad() {
       await api("/api/duel/challenge", {
         to: opponent.name,
         numQuestions: state.numQuestions,
-        level: state.level,
+        levels: state.levels,
       });
       setNotice(`⚔️ Revanche proposée à ${opponent.name}`);
     });
@@ -279,7 +288,7 @@ export default function PlayerPad() {
               ? `⚔️ Duel${state.players.find((p) => p.name !== user) ? ` contre ${state.players.find((p) => p.name !== user).name}` : ""}`
               : spectating ? "Entrée dans le lobby…" : "Choisis ton thème"}
           </h2>
-          <p className="center">{state.numQuestions} questions · Niveau : {LEVELS[state.level] ?? LEVELS.medium}</p>
+          <p className="center">{state.numQuestions} questions · Niveau : {levelsLabel(state.levels)}</p>
           {state.killer && <p className="center">💀 Mode Killer : -50 points si tu te trompes ou si tu ne valides rien. « Je ne sais pas » : 0 point.</p>}
           {spectating && <p className="center">Si la partie ne s’ouvre pas automatiquement, réessaie depuis l’accueil.</p>}
           {!spectating && (
@@ -347,8 +356,8 @@ export default function PlayerPad() {
                     </p>
                   </>
                 )}
-                {(q.type === "image" || q.type === "audio") && q.source && (
-                  <p className="small">{q.type === "audio" ? "🎵" : "📷"} {q.source}</p>
+                {SOURCE_TYPES.includes(q.type) && q.source && (
+                  <p className="small">{SOURCE_ICONS[q.type] ?? "📷"} {q.source}</p>
                 )}
               </section>
               <section className="card score-card">
@@ -365,7 +374,7 @@ export default function PlayerPad() {
               {state.mode === "party" ? (
                 <section className="card">
                   <p className="center"><b>
-                    {q.type === "audio" ? "📺 Écoute l'extrait sur la TV" : q.type === "image" ? "📺 L'image s'affiche sur la TV" : "📺 La question s'affiche sur la TV"}
+                    {TV_HINTS[q.type] ?? "📺 La question s'affiche sur la TV"}
                   </b></p>
                 </section>
               ) : (
@@ -494,6 +503,7 @@ export default function PlayerPad() {
             </div>
           )}
           <Standings players={state.final.ranking} me={user} />
+          <Highlights final={state.final} me={user} />
           {state.mode === "duel" && !spectating && <button onClick={rematch} disabled={Boolean(busy)}>⚔️ Proposer une revanche</button>}
           <a className="button ghost" href="/">Retour à l'accueil</a>
         </div>

@@ -141,7 +141,7 @@ test("je ne sais pas is free in killer mode and refused elsewhere", () => {
       assert.equal(submitAnswer(room, "alice", PASS_ANSWER), true);
       assert.equal(submitAnswer(room, "alice", freeText ? "Queen" : 2), false);
       reveal(room);
-      assert.deepEqual(room.results.alice, { correct: false, gained: 0, answered: true, passed: true, answer: null });
+      assert.deepEqual(room.results.alice, { correct: false, gained: 0, answered: true, passed: true, answer: null, ms: null });
       assert.equal(room.results.bob.gained, -50);
     } finally {
       clearTimers(room);
@@ -154,7 +154,7 @@ test("consecutive parties do not repeat questions while fresh ones remain", () =
   const seen = new Set();
   const pool = new Set(questionsByTheme("mythology").filter((q) => q.level === "easy").map(questionKey)).size;
   for (let game = 0; game < Math.floor(pool / 5); game++) {
-    const room = party.create({ username: "alice", numQuestions: 5, questionMs: 1000, level: "easy" });
+    const room = party.create({ username: "alice", numQuestions: 5, questionMs: 1000, levels: "easy" });
     try {
       party.actions.pickTheme(room, { username: "alice", theme: "mythology" });
       party.actions.start(room, { username: "alice" });
@@ -264,22 +264,22 @@ test("party killer mode is opt-in and exposed in public state", () => {
 
 test("party level filters every drawn question and defaults to medium", () => {
   for (const level of ["easy", "medium", "hard"]) {
-    const room = party.create({ username: "alice", numQuestions: 20, questionMs: 1000, level });
+    const room = party.create({ username: "alice", numQuestions: 20, questionMs: 1000, levels: level });
     try {
       party.actions.pickTheme(room, { username: "alice", theme: "arts" });
       assert.equal(party.actions.start(room, { username: "alice" }), true);
-      assert.equal(room.meta.level, level);
-      assert.equal(publicState(room).level, level);
+      assert.deepEqual(room.meta.levels, [level]);
+      assert.deepEqual(publicState(room).levels, [level]);
       assert.ok(room.queue.every((q) => q.level === level));
     } finally {
       clearTimers(room);
       rooms.delete(room.code);
     }
   }
-  const room = party.create({ username: "alice", numQuestions: 3, questionMs: 1000, level: "expert" });
+  const room = party.create({ username: "alice", numQuestions: 3, questionMs: 1000, levels: "expert" });
   try {
-    assert.equal(room.meta.level, "medium");
-    assert.equal(publicState(room).level, "medium");
+    assert.deepEqual(room.meta.levels, ["medium"]);
+    assert.deepEqual(publicState(room).levels, ["medium"]);
   } finally {
     clearTimers(room);
     rooms.delete(room.code);
@@ -320,7 +320,7 @@ test("a 50-question party draws unique questions and reveals answers only at rev
 });
 
 test("random party questions are drawn across themes", (t) => {
-  const room = party.create({ username: "alice", numQuestions: 3, questionMs: 1000, level: "medium" });
+  const room = party.create({ username: "alice", numQuestions: 3, questionMs: 1000, levels: "medium" });
   t.after(() => {
     clearTimers(room);
     rooms.delete(room.code);
@@ -361,7 +361,7 @@ test("random duel questions are drawn across themes without duplicates", (t) => 
     final: null,
     timers: [],
     config: { questionMs: 1000, revealMs: 1000 },
-    meta: { level: "medium" },
+    meta: { levels: ["medium"] },
   };
   t.after(() => clearTimers(room));
   const randomValues = [0, 0.5, 0, 0.5, 0.999999, 0.5];

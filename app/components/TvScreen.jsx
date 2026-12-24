@@ -11,6 +11,9 @@ import Header from "./Header.jsx";
 import Podium from "./Podium.jsx";
 import Standings from "./Standings.jsx";
 import Waveform from "./question/Waveform.jsx";
+import Highlights from "./Highlights.jsx";
+import { useJingle } from "./useJingle.js";
+import { NOISY_TYPES, levelsLabel } from "../../lib/questions/types.js";
 import JoinQrCode from "./JoinQrCode.jsx";
 
 async function api(path, data) {
@@ -28,7 +31,7 @@ function answerLabel(question) {
   return question.answerText ?? question.options?.[question.answer] ?? "";
 }
 
-const LEVELS = { easy: "Facile", medium: "Moyen", hard: "Difficile" };
+const SOURCE_ICONS = { audio: "🎵", sound: "🎵", video: "🎬" };
 const LETTERS = ["A", "B", "C", "D"];
 
 export default function TvScreen() {
@@ -42,6 +45,11 @@ export default function TvScreen() {
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState("");
   const { state, error: roomError, connected } = useRoomState(code);
+  const jingle = useJingle({
+    playing: state?.phase === "question" && !NOISY_TYPES.includes(state.question?.type),
+    question: state?.qIndex,
+    deadline: state?.question?.deadline,
+  });
   useWakeLock(Boolean(state && (state.phase === "question" || state.phase === "reveal" || state.phase === "paused")));
 
   const run = async (key, action) => {
@@ -133,7 +141,7 @@ export default function TvScreen() {
         {state.phase === "lobby" && (
           <>
             <span className="pill">{state.numQuestions} questions</span>
-            <span className="pill">Niveau : {LEVELS[state.level] ?? LEVELS.medium}</span>
+            <span className="pill">Niveau : {levelsLabel(state.levels)}</span>
             {state.killer && <span className="pill">Mode Killer : -50 pts si faux ou sans réponse</span>}
           </>
         )}
@@ -209,7 +217,7 @@ export default function TvScreen() {
           />
           <div className="prompt">{q.prompt}</div>
           {revealed && <p className="answer-intro">La réponse est...</p>}
-          {!revealed && q.type === "audio" && (
+          {!revealed && (q.type === "audio" || q.type === "sound") && (
             <section className="card">
               <Waveform playing={!state.paused} />
             </section>
@@ -288,13 +296,16 @@ export default function TvScreen() {
             </div>
           )}
           {revealed && q.source && (
-            <p className="notice">{q.type === "audio" ? "🎵" : "📷"} {q.source}</p>
+            <p className="notice">{SOURCE_ICONS[q.type] ?? "📷"} {q.source}</p>
           )}
           {state.paused && <div className="paused-banner">⏸ Pause</div>}
           {hostPlayerControls}
           <div className="row">
             <p>{q.answered.length}/{state.players.length} ont répondu</p>
             <span className="flex-spacer" />
+            <button className="ghost" onClick={jingle.toggle} aria-pressed={jingle.on}>
+              {jingle.on ? "🎶 Jingle activé" : "🔇 Activer le jingle"}
+            </button>
             {canControl && (
               <>
                 {state.paused ? (
@@ -341,6 +352,7 @@ export default function TvScreen() {
             </div>
           )}
           <Standings players={state.final.ranking} />
+          <Highlights final={state.final} />
           <a className="button ghost self-center" href="/">Retour à l'accueil</a>
         </div>
       )}
