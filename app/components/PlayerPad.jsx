@@ -87,14 +87,14 @@ export default function PlayerPad() {
     };
   }, [user, phase, mode, code, joined, kicked]);
 
-  if (!code) return <main><p>Code de salle manquant.</p></main>;
+  if (!code) return <main><p>Lien de partie incomplet.</p></main>;
   if (authLoading) return <main><p className="tagline">Chargement…</p></main>;
 
   if (!user) {
     return (
       <main className="auth-page">
         <Header />
-        <h2 className="title-l center">Rejoindre {code}</h2>
+        <h2 className="title-l center">Prépare-toi à jouer</h2>
         <p className="lead">Connecte-toi avec ton compte pour jouer dans cette salle.</p>
         <AuthCard onAuth={(p) => setUser(p.name)} />
       </main>
@@ -116,8 +116,8 @@ export default function PlayerPad() {
     return (
       <main>
         <div className="card">
-          <h1>🚫 Tu as été expulsé de {state.code}</h1>
-          <p className="tagline">L’hôte t’a retiré de cette partie. Tu ne peux plus y répondre ni la rejoindre.</p>
+          <h1>🚫 Tu as été expulsé de la partie</h1>
+          <p className="tagline">L’hôte t’a retiré de cette partie. Tu ne peux plus y répondre ni y retourner.</p>
           <a className="button ghost" href="/">Retour à l’accueil</a>
         </div>
       </main>
@@ -264,7 +264,7 @@ export default function PlayerPad() {
       <Header>
         {inQuestion && <span className="pill">{state.qIndex + 1} / {state.numQuestions}</span>}
       </Header>
-      <p className="who"><b>{state.code}</b> · {user}</p>
+      <p className="who"><b>{user}</b></p>
       {!connected && <p className="notice" role="status">Reconnexion au direct… les actions peuvent être refusées hors ligne.</p>}
       {roomError && state && <p className="notice" role="status">{roomError}</p>}
       <div className="notice" role="status" aria-live="polite">{notice}</div>
@@ -277,7 +277,7 @@ export default function PlayerPad() {
               : spectating ? "Entrée dans le lobby…" : "Choisis ton thème"}
           </h2>
           <p className="center">{state.numQuestions} questions · Niveau : {LEVELS[state.level] ?? LEVELS.medium}</p>
-          {spectating && <p className="center">Si la salle ne te rejoint pas automatiquement, vérifie le code ou réessaie.</p>}
+          {spectating && <p className="center">Si la partie ne s’ouvre pas automatiquement, réessaie depuis l’accueil.</p>}
           {!spectating && (
             <div className="theme-grid">
               {[...themes, { id: "random", icon: "🎲", name: "Aléatoire" }].map((t) => (
