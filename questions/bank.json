@@ -57315,6 +57315,1176 @@
         "Léonard de Vinci et Raphaël"
       ],
       "answer": 2
+    },
+    {
+      "theme": "arts",
+      "level": "easy",
+      "type": "image",
+      "prompt": "Quel est ce tableau ?",
+      "visual": "/images/questions/photo-000.jpg",
+      "source": "Leonardo da Vinci, Public domain, via Wikimedia Commons",
+      "options": [
+        "La Dame à l'hermine",
+        "La Jeune Fille à la perle",
+        "La Belle Ferronnière",
+        "La Joconde"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "arts",
+      "level": "easy",
+      "type": "image",
+      "prompt": "Quel est ce tableau ?",
+      "visual": "/images/questions/photo-001.jpg",
+      "source": "Vincent van Gogh, Public domain, via Wikimedia Commons",
+      "options": [
+        "Impression, soleil levant",
+        "La Nuit étoilée",
+        "Les Tournesols",
+        "Le Cri"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "arts",
+      "level": "easy",
+      "type": "image",
+      "prompt": "Quel est ce tableau ?",
+      "visual": "/images/questions/photo-002.jpg",
+      "source": "Edvard Munch, Public domain, via Wikimedia Commons",
+      "options": [
+        "Le Cri",
+        "Guernica",
+        "Le Désespéré",
+        "La Nuit étoilée"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "arts",
+      "level": "easy",
+      "type": "image",
+      "prompt": "Quel est ce tableau ?",
+      "visual": "/images/questions/photo-003.jpg",
+      "source": "Johannes Vermeer, Public domain, via Wikimedia Commons",
+      "options": [
+        "La Dame à l'hermine",
+        "La Jeune Fille à la perle",
+        "La Joconde",
+        "La Laitière"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "arts",
+      "level": "easy",
+      "type": "image",
+      "prompt": "Quel est ce tableau ?",
+      "visual": "/images/questions/photo-004.jpg",
+      "source": "Sandro Botticelli, Public domain, via Wikimedia Commons",
+      "options": [
+        "L'École d'Athènes",
+        "La Naissance du monde",
+        "Le Printemps",
+        "La Naissance de Vénus"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "arts",
+      "level": "easy",
+      "type": "image",
+      "prompt": "Quel est ce tableau ?",
+      "visual": "/images/questions/photo-005.jpg",
+      "source": "Eugène Delacroix, Public domain, via Wikimedia Commons",
+      "options": [
+        "Le Sacre de Napoléon",
+        "Le Serment du Jeu de paume",
+        "Le Radeau de la Méduse",
+        "La Liberté guidant le peuple"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "arts",
+      "level": "easy",
+      "type": "image",
+      "prompt": "Quel est ce tableau ?",
+      "visual": "/images/questions/photo-006.jpg",
+      "source": "Leonardo da Vinci, Public domain, via Wikimedia Commons",
+      "options": [
+        "La Cène",
+        "La Création d'Adam",
+        "Les Noces de Cana",
+        "L'École d'Athènes"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "arts",
+      "level": "easy",
+      "type": "image",
+      "prompt": "Qui a peint ces tournesols ?",
+      "visual": "/images/questions/photo-007.jpg",
+      "source": "Vincent van Gogh, Public domain, via Wikimedia Commons",
+      "options": [
+        "Vincent van Gogh",
+        "Claude Monet",
+        "Paul Gauguin",
+        "Paul Cézanne"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "arts",
+      "level": "easy",
+      "type": "image",
+      "prompt": "Quel est le nom de cette fresque ?",
+      "visual": "/images/questions/photo-008.jpg",
+      "source": "Michelangelo, Public domain, via Wikimedia Commons",
+      "options": [
+        "L'École d'Athènes",
+        "Le Jugement dernier",
+        "La Cène",
+        "La Création d'Adam"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "arts",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Quel est ce tableau ?",
+      "visual": "/images/questions/photo-009.jpg",
+      "source": "Claude Monet, Public domain, via Wikimedia Commons",
+      "options": [
+        "Les Nymphéas",
+        "Impression, soleil levant",
+        "La Gare Saint-Lazare",
+        "Régates à Argenteuil"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "arts",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Quel est ce tableau ?",
+      "visual": "/images/questions/photo-011.jpg",
+      "source": "Diego Velázquez, Public domain, via Wikimedia Commons",
+      "options": [
+        "La Famille de Charles IV",
+        "La Ronde de nuit",
+        "Les Époux Arnolfini",
+        "Les Ménines"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "arts",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Quel est ce tableau ?",
+      "visual": "/images/questions/photo-012.jpg",
+      "source": "Rembrandt, Public domain, via Wikimedia Commons",
+      "options": [
+        "Les Ménines",
+        "Les Syndics",
+        "La Ronde de nuit",
+        "La Leçon d'anatomie"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "arts",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Quel est ce tableau ?",
+      "visual": "/images/questions/photo-013.jpg",
+      "source": "Gustav Klimt, Public domain, via Wikimedia Commons",
+      "options": [
+        "L'Arbre de vie",
+        "Le Baiser",
+        "Judith",
+        "Les Amants"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "arts",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Quel est ce tableau ?",
+      "visual": "/images/questions/photo-014.jpg",
+      "source": "Johannes Vermeer, Public domain, via Wikimedia Commons",
+      "options": [
+        "La Jeune Fille à la perle",
+        "La Laitière",
+        "Les Glaneuses",
+        "La Dentellière"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "arts",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Quel est ce tableau ?",
+      "visual": "/images/questions/photo-015.jpg",
+      "source": "Jean-François Millet, Public domain, via Wikimedia Commons",
+      "options": [
+        "La Moisson",
+        "L'Angélus",
+        "Les Raboteurs de parquet",
+        "Les Glaneuses"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "arts",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Quel est ce tableau ?",
+      "visual": "/images/questions/photo-016.jpg",
+      "source": "Édouard Manet, Public domain, via Wikimedia Commons",
+      "options": [
+        "La Maja nue",
+        "La Grande Odalisque",
+        "Olympia",
+        "La Vénus d'Urbino"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "arts",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Quel est ce tableau ?",
+      "visual": "/images/questions/photo-017.jpg",
+      "source": "Jacques-Louis David / Georges Rouget, Public domain, via Wikimedia Commons",
+      "options": [
+        "La Mort de Marat",
+        "Le Sacre de Napoléon",
+        "Le Serment du Jeu de paume",
+        "Le Serment des Horaces"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "arts",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Quelle est cette œuvre ?",
+      "visual": "/images/questions/photo-018.jpg",
+      "source": "Katsushika Hokusai, Public domain, via Wikimedia Commons",
+      "options": [
+        "Le Pont sous la pluie",
+        "La Grande Vague de Kanagawa",
+        "Cent vues d'Edo",
+        "Le Mont Fuji rouge"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "arts",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Quel est ce tableau ?",
+      "visual": "/images/questions/photo-019.jpg",
+      "source": "Édouard Manet, Public domain, via Wikimedia Commons",
+      "options": [
+        "La Partie de campagne",
+        "Le Bal du moulin de la Galette",
+        "Le Déjeuner sur l'herbe",
+        "Les Baigneuses"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "arts",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Quel est ce tableau ?",
+      "visual": "/images/questions/photo-020.jpg",
+      "source": "Pierre-Auguste Renoir, Public domain, via Wikimedia Commons",
+      "options": [
+        "Un bar aux Folies Bergère",
+        "Un dimanche à la Grande Jatte",
+        "Bal du moulin de la Galette",
+        "Le Déjeuner des canotiers"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "arts",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Quel est ce tableau ?",
+      "visual": "/images/questions/photo-021.jpg",
+      "source": "Grant Wood, Public domain, via Wikimedia Commons",
+      "options": [
+        "American Gothic",
+        "Christina's World",
+        "L'Angélus",
+        "Nighthawks"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "arts",
+      "level": "hard",
+      "type": "image",
+      "prompt": "Quel est ce tableau ?",
+      "visual": "/images/questions/photo-022.jpg",
+      "source": "Jan van Eyck, Public domain, via Wikimedia Commons",
+      "options": [
+        "La Vierge du chancelier Rolin",
+        "Les Ambassadeurs",
+        "Les Époux Arnolfini",
+        "Le Prêteur et sa femme"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "arts",
+      "level": "hard",
+      "type": "image",
+      "prompt": "Quel est ce tableau ?",
+      "visual": "/images/questions/photo-023.jpg",
+      "source": "Hans Holbein the Younger, Public domain, via Wikimedia Commons",
+      "options": [
+        "Les Syndics",
+        "Le Géographe",
+        "Les Époux Arnolfini",
+        "Les Ambassadeurs"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "arts",
+      "level": "hard",
+      "type": "image",
+      "prompt": "Quel est ce tableau ?",
+      "visual": "/images/questions/photo-024.jpg",
+      "source": "Caspar David Friedrich, Public domain, via Wikimedia Commons",
+      "options": [
+        "Le Voyageur contemplant une mer de nuages",
+        "La Mer de glace",
+        "L'Abbaye dans une forêt de chênes",
+        "Le Moine au bord de la mer"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "arts",
+      "level": "hard",
+      "type": "image",
+      "prompt": "Quel est ce tableau ?",
+      "visual": "/images/questions/photo-025.jpg",
+      "source": "Francisco de Goya, Public domain, via Wikimedia Commons",
+      "options": [
+        "La Mort de Marat",
+        "Tres de mayo",
+        "Dos de mayo",
+        "L'Exécution de Maximilien"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "arts",
+      "level": "hard",
+      "type": "image",
+      "prompt": "Quel est ce tableau ?",
+      "visual": "/images/questions/photo-026.jpg",
+      "source": "Georges Seurat, Public domain, via Wikimedia Commons",
+      "options": [
+        "Le Cirque",
+        "Une baignade à Asnières",
+        "Un dimanche après-midi à l'île de la Grande Jatte",
+        "Les Poseuses"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "arts",
+      "level": "hard",
+      "type": "image",
+      "prompt": "Qui a peint « Le Jardin des délices » ?",
+      "visual": "/images/questions/photo-027.jpg",
+      "source": "Hieronymus Bosch, Public domain, via Wikimedia Commons",
+      "options": [
+        "Jérôme Bosch",
+        "Hans Memling",
+        "Jan van Eyck",
+        "Pieter Brueghel l'Ancien"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "arts",
+      "level": "hard",
+      "type": "image",
+      "prompt": "Quel est ce tableau ?",
+      "visual": "/images/questions/photo-028.jpg",
+      "source": "Gustave Caillebotte, Public domain, via Wikimedia Commons",
+      "options": [
+        "Les Raboteurs de parquet",
+        "Les Repasseuses",
+        "Les Glaneuses",
+        "Les Casseurs de pierres"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "arts",
+      "level": "hard",
+      "type": "image",
+      "prompt": "Quel est ce tableau ?",
+      "visual": "/images/questions/photo-029.jpg",
+      "source": "Jacques-Louis David, Public domain, via Wikimedia Commons",
+      "options": [
+        "Tres de mayo",
+        "La Mort de Socrate",
+        "La Mort de Marat",
+        "Le Serment des Horaces"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "arts",
+      "level": "hard",
+      "type": "image",
+      "prompt": "Quel est ce tableau ?",
+      "visual": "/images/questions/photo-030.jpg",
+      "source": "Raphael, Public domain, via Wikimedia Commons",
+      "options": [
+        "L'École d'Athènes",
+        "Les Noces de Cana",
+        "La Cène",
+        "La Dispute du Saint-Sacrement"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "arts",
+      "level": "hard",
+      "type": "image",
+      "prompt": "Quel est ce tableau ?",
+      "visual": "/images/questions/photo-031.jpg",
+      "source": "Pieter Bruegel the Elder, Public domain, via Wikimedia Commons",
+      "options": [
+        "La Chute d'Icare",
+        "Le Triomphe de la Mort",
+        "Les Chasseurs dans la neige",
+        "La Tour de Babel"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "arts",
+      "level": "hard",
+      "type": "image",
+      "prompt": "Quel est ce tableau ?",
+      "visual": "/images/questions/photo-032.jpg",
+      "source": "Pieter Bruegel the Elder, Public domain, via Wikimedia Commons",
+      "options": [
+        "Les Chasseurs dans la neige",
+        "La Tour de Babel",
+        "La Pie",
+        "Le Dénombrement de Bethléem"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "arts",
+      "level": "hard",
+      "type": "image",
+      "prompt": "Quel est ce tableau ?",
+      "visual": "/images/questions/photo-033.jpg",
+      "source": "Leonardo da Vinci, Public domain, via Wikimedia Commons",
+      "options": [
+        "La Joconde",
+        "La Belle Ferronnière",
+        "La Fornarina",
+        "La Dame à l'hermine"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "arts",
+      "level": "hard",
+      "type": "image",
+      "prompt": "Qui a peint cet autoportrait, « Le Désespéré » ?",
+      "visual": "/images/questions/photo-034.jpg",
+      "source": "Gustave Courbet, Public domain, via Wikimedia Commons",
+      "options": [
+        "Édouard Manet",
+        "Gustave Courbet",
+        "Théodore Géricault",
+        "Eugène Delacroix"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "arts",
+      "level": "hard",
+      "type": "image",
+      "prompt": "De quel peintre est cet autoportrait ?",
+      "visual": "/images/questions/photo-035.jpg",
+      "source": "Albrecht Dürer, Public domain, via Wikimedia Commons",
+      "options": [
+        "Hans Holbein",
+        "Albrecht Dürer",
+        "Rembrandt",
+        "Raphaël"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "arts",
+      "level": "hard",
+      "type": "image",
+      "prompt": "Quel est ce tableau ?",
+      "visual": "/images/questions/photo-036.jpg",
+      "source": "Jean-François Millet, Public domain, via Wikimedia Commons",
+      "options": [
+        "L'Angélus",
+        "Les Glaneuses",
+        "Le Semeur",
+        "La Moisson"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "arts",
+      "level": "easy",
+      "type": "image",
+      "prompt": "Quelle est cette sculpture ?",
+      "visual": "/images/questions/photo-037.jpg",
+      "source": "Livioandronico2013, CC BY-SA 4.0, via Wikimedia Commons",
+      "options": [
+        "La Victoire de Samothrace",
+        "Le Baiser",
+        "La Vénus de Milo",
+        "Le Discobole"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "arts",
+      "level": "easy",
+      "type": "image",
+      "prompt": "Quelle est cette sculpture d'Auguste Rodin ?",
+      "visual": "/images/questions/photo-038.jpg",
+      "source": "Douglas O'Brien from Canada, CC BY-SA 2.0, via Wikimedia Commons",
+      "options": [
+        "Balzac",
+        "Le Penseur",
+        "L'Âge d'airain",
+        "Le Baiser"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "arts",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Quelle est cette sculpture ?",
+      "visual": "/images/questions/photo-039.jpg",
+      "source": "Shonagon, CC0, via Wikimedia Commons",
+      "options": [
+        "La Victoire de Samothrace",
+        "Diane chasseresse",
+        "Laocoon",
+        "La Vénus de Milo"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "arts",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Qui a sculpté ce « David » ?",
+      "visual": "/images/questions/photo-040.jpg",
+      "source": "Jörg Bittner Unna, CC BY-SA 3.0, via Wikimedia Commons",
+      "options": [
+        "Rodin",
+        "Donatello",
+        "Le Bernin",
+        "Michel-Ange"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "geography",
+      "level": "easy",
+      "type": "image",
+      "prompt": "Dans quelle ville se trouve cette tour ?",
+      "visual": "/images/questions/photo-043.jpg",
+      "source": "Saffron Blaze, CC BY-SA 3.0, via Wikimedia Commons",
+      "options": [
+        "Sienne",
+        "Pise",
+        "Venise",
+        "Florence"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "easy",
+      "type": "image",
+      "prompt": "Quel est ce site ?",
+      "visual": "/images/questions/photo-044.jpg",
+      "source": "Severin.stalder, CC BY-SA 3.0, via Wikimedia Commons",
+      "options": [
+        "La Grande Muraille de Chine",
+        "Les remparts de Carcassonne",
+        "Le Machu Picchu",
+        "Le mur d'Hadrien"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "geography",
+      "level": "easy",
+      "type": "image",
+      "prompt": "Dans quel pays se trouvent ces pyramides ?",
+      "visual": "/images/questions/photo-045.jpg",
+      "source": "Ricardo Liberato, CC BY-SA 2.0, via Wikimedia Commons",
+      "options": [
+        "Égypte",
+        "Soudan",
+        "Mexique",
+        "Pérou"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "geography",
+      "level": "easy",
+      "type": "image",
+      "prompt": "Dans quelle ville se trouve cette statue ?",
+      "visual": "/images/questions/photo-046.jpg",
+      "source": "Arne Müseler, CC BY-SA 3.0 de, via Wikimedia Commons",
+      "options": [
+        "Lisbonne",
+        "Rio de Janeiro",
+        "Buenos Aires",
+        "São Paulo"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Quel est ce site ?",
+      "visual": "/images/questions/photo-048.jpg",
+      "source": "Pedro Szekely, CC BY-SA 2.0, via Wikimedia Commons",
+      "options": [
+        "Tikal",
+        "Teotihuacan",
+        "Machu Picchu",
+        "Chichén Itzá"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "geography",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Quel est ce site jordanien ?",
+      "visual": "/images/questions/photo-050.jpg",
+      "source": "Graham Racher, CC BY-SA 2.0, via Wikimedia Commons",
+      "options": [
+        "Palmyre",
+        "Pétra",
+        "Jerash",
+        "Baalbek"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Quel est ce monument d'Athènes ?",
+      "visual": "/images/questions/photo-051.jpg",
+      "source": "Steve Swayne, CC BY 2.0, via Wikimedia Commons",
+      "options": [
+        "Le Parthénon",
+        "L'Odéon d'Hérode",
+        "L'Érechthéion",
+        "Le temple de Zeus"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "geography",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Dans quelle ville se trouve ce pont ?",
+      "visual": "/images/questions/photo-052.jpg",
+      "source": "Rich Niewiroski Jr., CC BY 2.5, via Wikimedia Commons",
+      "options": [
+        "Vancouver",
+        "San Francisco",
+        "Seattle",
+        "New York"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Dans quelle ville se trouve cette cathédrale ?",
+      "visual": "/images/questions/photo-053.jpg",
+      "source": "Tsy1980, CC BY-SA 4.0, via Wikimedia Commons",
+      "options": [
+        "Varsovie",
+        "Kiev",
+        "Saint-Pétersbourg",
+        "Moscou"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "geography",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Sur quelle île se trouvent ces statues ?",
+      "visual": "/images/questions/photo-054.jpg",
+      "source": "Ian Sewell, CC BY 2.5, via Wikimedia Commons",
+      "options": [
+        "L'île de Pâques",
+        "Tahiti",
+        "Hawaï",
+        "Bali"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "geography",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Quelle est cette montagne ?",
+      "visual": "/images/questions/photo-055.jpg",
+      "source": "Suicasmo, CC BY-SA 4.0, via Wikimedia Commons",
+      "options": [
+        "Le Kilimandjaro",
+        "L'Etna",
+        "Le mont Rainier",
+        "Le mont Fuji"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "geography",
+      "level": "hard",
+      "type": "image",
+      "prompt": "Dans quel pays se trouve ce temple bouddhiste, Borobudur ?",
+      "visual": "/images/questions/photo-057.jpg",
+      "source": "Gunawan Kartapranata, Public domain, via Wikimedia Commons",
+      "options": [
+        "Sri Lanka",
+        "Indonésie",
+        "Cambodge",
+        "Birmanie"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "hard",
+      "type": "image",
+      "prompt": "Dans quelle ville se trouve cette ancienne basilique ?",
+      "visual": "/images/questions/photo-058.jpg",
+      "source": "Arild Vågen, CC BY-SA 3.0, via Wikimedia Commons",
+      "options": [
+        "Le Caire",
+        "Athènes",
+        "Istanbul",
+        "Jérusalem"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "geography",
+      "level": "hard",
+      "type": "image",
+      "prompt": "Quel est ce rocher australien ?",
+      "visual": "/images/questions/photo-059.jpg",
+      "source": "Corey Leopold, CC BY 2.0, via Wikimedia Commons",
+      "options": [
+        "La montagne de la Table",
+        "Kata Tjuta",
+        "Devils Tower",
+        "Uluru"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "geography",
+      "level": "hard",
+      "type": "image",
+      "prompt": "Quelle est cette pyramide mexicaine ?",
+      "visual": "/images/questions/photo-060.jpg",
+      "source": "Daniel Schwen, CC BY-SA 4.0, via Wikimedia Commons",
+      "options": [
+        "La pyramide du Soleil",
+        "El Castillo, à Chichén Itzá",
+        "Monte Albán",
+        "Le temple de Palenque"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "geography",
+      "level": "hard",
+      "type": "image",
+      "prompt": "Quel est ce château allemand ?",
+      "visual": "/images/questions/photo-061.jpg",
+      "source": "Thomas Wolf , www.foto-tw.de, CC BY-SA 3.0 de, via Wikimedia Commons",
+      "options": [
+        "Eltz",
+        "Hohenzollern",
+        "Heidelberg",
+        "Neuschwanstein"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "geography",
+      "level": "hard",
+      "type": "image",
+      "prompt": "Quelle est cette montagne des Alpes ?",
+      "visual": "/images/questions/photo-062.jpg",
+      "source": "Photo: chil, on Camptocamp.org Derivative work: Zacharie Grossen, CC BY-SA 3.0, via Wikimedia Commons",
+      "options": [
+        "Le mont Rose",
+        "Le Cervin",
+        "L'Eiger",
+        "Le mont Blanc"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "france",
+      "level": "easy",
+      "type": "image",
+      "prompt": "Quel est ce monument ?",
+      "visual": "/images/questions/photo-063.jpg",
+      "source": "Jiuguang Wang, CC BY-SA 2.0, via Wikimedia Commons",
+      "options": [
+        "L'Arc de triomphe",
+        "La porte Saint-Denis",
+        "La Grande Arche",
+        "L'arc du Carrousel"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "france",
+      "level": "easy",
+      "type": "image",
+      "prompt": "Quel est ce site normand ?",
+      "visual": "/images/questions/photo-064.jpg",
+      "source": "Amaustan, CC BY-SA 4.0, via Wikimedia Commons",
+      "options": [
+        "Le Mont-Saint-Michel",
+        "Honfleur",
+        "Saint-Malo",
+        "Étretat"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "france",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Quel est ce château ?",
+      "visual": "/images/questions/photo-065.jpg",
+      "source": "Benh LIEU SONG, CC BY-SA 3.0, via Wikimedia Commons",
+      "options": [
+        "Fontainebleau",
+        "Chambord",
+        "Chenonceau",
+        "Versailles"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "france",
+      "level": "hard",
+      "type": "image",
+      "prompt": "Quel est ce viaduc ?",
+      "visual": "/images/questions/photo-069.jpg",
+      "source": "Stefan Krause, Germany, CC BY-SA 3.0, via Wikimedia Commons",
+      "options": [
+        "Le viaduc de Garabit",
+        "Le pont de Normandie",
+        "Le pont de Tancarville",
+        "Le viaduc de Millau"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "france",
+      "level": "hard",
+      "type": "image",
+      "prompt": "Quelle est cette cité fortifiée ?",
+      "visual": "/images/questions/photo-070.jpg",
+      "source": "Chensiyuan, CC BY-SA 4.0, via Wikimedia Commons",
+      "options": [
+        "Provins",
+        "Avignon",
+        "Carcassonne",
+        "Aigues-Mortes"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "quebec",
+      "level": "easy",
+      "type": "image",
+      "prompt": "Quel est cet hôtel emblématique de Québec ?",
+      "visual": "/images/questions/photo-071.jpg",
+      "source": "Bernard Gagnon, CC BY-SA 4.0, via Wikimedia Commons",
+      "options": [
+        "Le Reine Elizabeth",
+        "Le Château Laurier",
+        "Le Château Frontenac",
+        "Le Manoir Richelieu"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "canada",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Dans quelle ville se trouve cette tour ?",
+      "visual": "/images/questions/photo-077.jpg",
+      "source": "Wladyslaw, CC BY-SA 3.0, via Wikimedia Commons",
+      "options": [
+        "Toronto",
+        "Vancouver",
+        "Montréal",
+        "Calgary"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "canada",
+      "level": "hard",
+      "type": "image",
+      "prompt": "Quel est ce lac des Rocheuses ?",
+      "visual": "/images/questions/photo-078.jpg",
+      "source": "Gorgo, Public domain, via Wikimedia Commons",
+      "options": [
+        "Le lac Peyto",
+        "Le lac Louise",
+        "Le lac Moraine",
+        "Le lac Maligne"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "animals",
+      "level": "easy",
+      "type": "image",
+      "prompt": "Quel est cet animal ?",
+      "visual": "/images/questions/photo-079.jpg",
+      "source": "Greg Hume, CC BY-SA 3.0, via Wikimedia Commons",
+      "options": [
+        "Un renard",
+        "Un panda roux",
+        "Un raton laveur",
+        "Un coati"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "animals",
+      "level": "easy",
+      "type": "image",
+      "prompt": "Quel est cet animal ?",
+      "visual": "/images/questions/photo-080.jpg",
+      "source": "Diliff, CC BY-SA 3.0, via Wikimedia Commons",
+      "options": [
+        "Un koala",
+        "Un panda",
+        "Un wombat",
+        "Un paresseux"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "animals",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Quel est cet animal ?",
+      "visual": "/images/questions/photo-082.jpg",
+      "source": "Ashleigh Thompson, CC BY 2.0, via Wikimedia Commons",
+      "options": [
+        "Un chien de prairie",
+        "Une mangouste",
+        "Un furet",
+        "Un suricate"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "animals",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Quel est cet oiseau ?",
+      "visual": "/images/questions/photo-083.jpg",
+      "source": "Charles J. Sharp, CC BY-SA 4.0, via Wikimedia Commons",
+      "options": [
+        "Un manchot",
+        "Un pingouin torda",
+        "Un toucan",
+        "Un macareux"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "animals",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Quel est cet animal ?",
+      "visual": "/images/questions/photo-086.jpg",
+      "source": "Charles J. Sharp, CC BY-SA 4.0, via Wikimedia Commons",
+      "options": [
+        "Un phacochère",
+        "Un tapir",
+        "Un capybara",
+        "Un fourmilier"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "animals",
+      "level": "hard",
+      "type": "image",
+      "prompt": "Quel est cet animal ?",
+      "visual": "/images/questions/photo-088.jpg",
+      "source": "Piekfrosch, CC BY-SA 3.0, via Wikimedia Commons",
+      "options": [
+        "Un fourmilier",
+        "Un échidné",
+        "Un tatou",
+        "Un pangolin"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "animals",
+      "level": "hard",
+      "type": "image",
+      "prompt": "Quel est cet oiseau ?",
+      "visual": "/images/questions/photo-090.jpg",
+      "source": "Summerdrought, CC BY-SA 4.0, via Wikimedia Commons",
+      "options": [
+        "Une autruche",
+        "Un nandou",
+        "Un émeu",
+        "Un casoar"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "animals",
+      "level": "hard",
+      "type": "image",
+      "prompt": "Quel est cet animal ?",
+      "visual": "/images/questions/photo-091.jpg",
+      "source": "th1098, CC BY-SA 3.0, via Wikimedia Commons",
+      "options": [
+        "Un protée",
+        "Un axolotl",
+        "Une salamandre tachetée",
+        "Un triton"
+      ],
+      "answer": 1
+    },
+    {
+      "theme": "food",
+      "level": "easy",
+      "type": "image",
+      "prompt": "Quel est ce plat ?",
+      "visual": "/images/questions/photo-092.jpg",
+      "source": "Jan Harenburg, CC BY-SA 4.0, via Wikimedia Commons",
+      "options": [
+        "Un jambalaya",
+        "Un risotto",
+        "Un couscous",
+        "Une paella"
+      ],
+      "answer": 3
+    },
+    {
+      "theme": "food",
+      "level": "easy",
+      "type": "image",
+      "prompt": "Quel est ce fruit ?",
+      "visual": "/images/questions/photo-093.jpg",
+      "source": "Jebulon, CC0, via Wikimedia Commons",
+      "options": [
+        "Un fruit de la passion",
+        "Un litchi",
+        "Une grenade",
+        "Une figue"
+      ],
+      "answer": 2
+    },
+    {
+      "theme": "food",
+      "level": "medium",
+      "type": "image",
+      "prompt": "Quel est ce fruit ?",
+      "visual": "/images/questions/photo-095.jpg",
+      "source": "Ivar Leidus, CC BY-SA 4.0, via Wikimedia Commons",
+      "options": [
+        "Un ramboutan",
+        "Un mangoustan",
+        "Un litchi",
+        "Un longane"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "food",
+      "level": "hard",
+      "type": "image",
+      "prompt": "Quel est ce fruit ?",
+      "visual": "/images/questions/photo-096.jpg",
+      "source": "Ivar Leidus, CC BY-SA 4.0, via Wikimedia Commons",
+      "options": [
+        "Un mangoustan",
+        "Une prune",
+        "Un ramboutan",
+        "Une figue"
+      ],
+      "answer": 0
+    },
+    {
+      "theme": "space",
+      "level": "easy",
+      "type": "image",
+      "prompt": "Quelle est cette planète ?",
+      "visual": "/images/questions/photo-115.jpg",
+      "source": "NASA / JPL / Space Science Institute, Public domain, via Wikimedia Commons",
+      "options": [
+        "Jupiter",
+        "Neptune",
+        "Uranus",
+        "Saturne"
+      ],
+      "answer": 3
     }
   ]
 }
