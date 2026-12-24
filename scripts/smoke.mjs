@@ -1,5 +1,5 @@
 import { spawn } from "node:child_process";
-import { existsSync, rmSync } from "node:fs";
+import { existsSync, readFileSync, rmSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -7,6 +7,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PORT = 4123;
 const base = `http://127.0.0.1:${PORT}`;
 const DATA_DIR = "data/test";
+const { version: appVersion } = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8"));
 rmSync(path.join(root, DATA_DIR), { recursive: true, force: true });
 
 let failures = 0;
@@ -123,6 +124,10 @@ try {
   }
   check("a password only opens its own account", Boolean((await api("/api/auth/login", { username: "bob", password: "alice-pass" }, "try3")).error));
   check("me does not mark a regular player as admin", (await api("/api/me", null, "bob")).admin === false);
+
+  const homePage = await fetch(base + "/");
+  const homeHtml = await homePage.text();
+  check("home page shows the package version", homePage.status === 200 && homeHtml.includes(`Version ${appVersion}`));
 
   const galleryPage = await fetch(base + "/gallery");
   check("gallery page served", galleryPage.status === 200);
