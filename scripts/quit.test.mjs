@@ -13,7 +13,7 @@ test("a guest can leave a running party without blocking the reveal", (t) => {
   });
   party.actions.join(room, { username: "bob" });
   party.actions.start(room, { username: "alice" });
-  submitAnswer(room, "alice", 0);
+  submitAnswer(room, "alice", room.current.freeText ? "?" : 0);
   assert.equal(party.actions.leave(room, { username: "bob" }), true);
   assert.deepEqual(room.order, ["alice"]);
   assert.deepEqual(room.kicked, []);
