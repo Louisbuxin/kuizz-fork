@@ -296,6 +296,44 @@ details.host-players { padding: 10px 14px; border: 1px solid var(--line); border
 .score-card { align-items: center; flex-direction: row !important; justify-content: center; }
 .paused-banner { font-family: var(--display); font-size: 1.4rem; color: var(--lime); text-transform: uppercase; }
 
+/* ---------- teams ---------- */
+.team-board { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 14px; text-align: left; }
+.team { --team: var(--line); padding: 14px 18px; border: 2px solid var(--team); border-radius: 18px; background: var(--well); overflow-wrap: anywhere; }
+.team.mine { box-shadow: 0 0 20px var(--team); }
+.team-red { --team: #ff5a6e; }
+.team-blue { --team: #5b9bff; }
+.team-green { --team: #4fdc8b; }
+.team-yellow { --team: #ffd84a; }
+.team-head { display: flex; align-items: center; gap: 10px; font-size: 1.125rem; }
+.team-score { font-family: var(--display); font-weight: 900; font-size: 1.5rem; }
+.team-picker { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.team-picker .theme-btn { border: 2px solid var(--team); }
+
+/* ---------- maillon faible ---------- */
+.weakest-bar { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.weakest-bar .card { flex: 1 1 90px; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 12px; text-align: center; }
+.weakest-stage { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 28px; align-items: start; }
+.chain { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.chain li { padding: 8px 6px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--well); text-align: center; font-weight: 700; font-size: 1.125rem; }
+.chain .done { border-color: var(--lime); }
+.chain .now { background: var(--lime); border-color: var(--lime); color: var(--ink); transform: scale(1.08); animation: pop 0.5s ease; }
+.chain .lost { background: var(--pink); border-color: var(--pink); color: var(--ink); animation: shake 0.4s ease; }
+.turn { margin: 0; font-size: clamp(1.25rem, 3vw, 2rem); }
+.turn .pill { vertical-align: middle; }
+.news { animation: award-in 0.5s both; }
+.verdict-text { text-transform: none; }
+.comeback-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.comeback-row .timer { min-width: 120px; }
+.question-wrap section.card > .timer { flex: none; width: 100%; height: 12px; }
+.final-board { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 12px; }
+.final-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.final-marks { display: flex; flex-wrap: wrap; gap: 8px; }
+.mark { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1.5px solid var(--line); border-radius: 50%; font-weight: 900; }
+.mark.good { background: var(--lime); color: var(--ink); }
+.mark.bad { background: var(--pink); color: var(--ink); }
+.vote-list { display: flex; flex-direction: column; gap: 12px; }
+.bank-button { min-height: 110px; font-size: 1.25rem; }
+
 /* ---------- podium, tables, duel recap ---------- */
 .podium-steps { list-style: none; margin: 0; padding: 0; display: flex; align-items: flex-end; justify-content: center; gap: 20px; width: 100%; max-width: 640px; align-self: center; }
 .podium-step { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; overflow-wrap: anywhere; }
@@ -363,6 +401,9 @@ button.chip.picked { background: var(--lime); border-color: var(--lime); color: 
   .opts { gap: 12px; }
   .opt, .tv .opt { font-size: 1.125rem; min-height: 72px; padding: 10px 12px; }
   .podium-steps { gap: 10px; }
+  .weakest-stage { grid-template-columns: 1fr; }
+  .chain { flex-flow: row-reverse wrap; justify-content: center; }
+  .chain li { font-size: 0.875rem; padding: 4px 10px; }
 }
 
 @media (prefers-reduced-transparency: reduce) {

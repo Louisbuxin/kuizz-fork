@@ -249,6 +249,53 @@ try {
   s = await waitPhase(audioParty.code, "reveal");
   check("blindtest scores both accepted answers", s.results.alice?.correct === true && s.results.bob?.correct === true && Boolean(s.question.answerText));
 
+  const teamParty = await api("/api/party/create", { numQuestions: 3, questionMs: 6000, teams: 2 }, "alice");
+  await api("/api/party/join", { code: teamParty.code }, "bob");
+  s = await state(teamParty.code);
+  check("team party spreads the players", s.teams?.length === 2 && s.teams.every((t) => t.players.length === 1));
+  check("players can change team", (await api("/api/party/pick-team", { code: teamParty.code, team: "blue" }, "alice")).ok);
+  check("a one-team game cannot start", Boolean((await api("/api/party/start", { code: teamParty.code }, "alice")).error));
+  check("only the host mixes the teams", Boolean((await api("/api/party/mix-teams", { code: teamParty.code }, "bob")).error));
+  check("the host mixes the teams", (await api("/api/party/mix-teams", { code: teamParty.code }, "alice")).ok);
+  check("team party starts", (await api("/api/party/start", { code: teamParty.code }, "alice")).ok);
+  await api("/api/party/end", { code: teamParty.code }, "alice");
+  s = await state(teamParty.code);
+  check("team party ends with a team ranking", s.final?.teams?.length === 2 && s.final.draw === true);
+
+  const chain = await api("/api/party/create", { mode: "weakest", questionMs: 3000, roundMs: 2000, rounds: 2, level: "easy" }, "alice");
+  await api("/api/party/join", { code: chain.code }, "bob");
+  check("maillon faible needs three players", Boolean((await api("/api/party/start", { code: chain.code }, "alice")).error));
+  await api("/api/party/join", { code: chain.code }, "carol");
+  check("maillon faible starts", (await api("/api/party/start", { code: chain.code }, "alice")).ok);
+  const rightAnswer = (q) => {
+    const original = catalogue.questions.find((o) => o.prompt === q.prompt && (o.visual ?? null) === (q.visual ?? null) && o.options.every((option) => q.options.includes(option)));
+    return q.options.indexOf(original.options[original.answer]);
+  };
+  s = await waitPhase(chain.code, "question");
+  let asked = s.weakest.question;
+  const others = ["alice", "bob", "carol"].filter((name) => name !== asked.player);
+  check("maillon faible hides the answer", asked.answer === undefined && asked.options.length >= 2);
+  check("only the player whose turn it is answers", Boolean((await api("/api/answer", { code: chain.code, answer: 0, question: asked.id }, others[0])).error));
+  check("the turn player answers", (await api("/api/answer", { code: chain.code, answer: rightAnswer(asked), question: asked.id }, asked.player)).ok);
+  s = await state(chain.code);
+  check("the next player banks the chain", s.weakest.chain === 1 && (await api("/api/party/bank", { code: chain.code }, s.weakest.next)).ok && (await state(chain.code)).weakest.pot === 20);
+  await waitPhase(chain.code, "vote");
+  for (const voter of ["alice", "bob"]) await api("/api/party/vote", { code: chain.code, target: "carol" }, voter);
+  await api("/api/party/vote", { code: chain.code, target: "bob" }, "carol");
+  s = await state(chain.code);
+  check("the group votes somebody out", s.phase === "verdict" && s.weakest.verdict.out === "carol" && s.weakest.out.includes("carol"));
+  check("an eliminated player can try to return", (await api("/api/party/comeback", { code: chain.code }, "carol")).ok);
+  for (let i = 0; i < 60 && (await state(chain.code)).weakest?.out.includes("carol"); i++) {
+    asked = (await state(chain.code)).weakest.comebacks.carol?.question;
+    if (asked) await api("/api/answer", { code: chain.code, answer: rightAnswer(asked), question: asked.id }, "carol");
+    else await api("/api/party/comeback", { code: chain.code }, "carol");
+    await new Promise((r) => setTimeout(r, 50));
+  }
+  check("a flawless run brings the player back", (await state(chain.code)).weakest?.active.includes("carol"));
+  await api("/api/party/end", { code: chain.code }, "alice");
+  s = await state(chain.code);
+  check("maillon faible ends with a winner and the pot", s.phase === "ended" && Boolean(s.final.winner) && s.final.pot >= 20 && s.final.awards.length >= 3);
+
   const kickParty = await api("/api/party/create", { numQuestions: 3 }, "alice");
   await api("/api/party/join", { code: kickParty.code }, "bob");
   await api("/api/party/join", { code: kickParty.code }, "erin");

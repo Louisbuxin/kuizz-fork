@@ -12,8 +12,11 @@ import Podium from "./Podium.jsx";
 import Standings from "./Standings.jsx";
 import Waveform from "./question/Waveform.jsx";
 import Highlights from "./Highlights.jsx";
+import { podiumEntries } from "./podium-entries.js";
 import { useJingle } from "./useJingle.js";
 import { NOISY_TYPES, levelsLabel } from "../../lib/questions/types.js";
+import TeamBoard from "./TeamBoard.jsx";
+import WeakestTv from "./WeakestTv.jsx";
 import JoinQrCode from "./JoinQrCode.jsx";
 
 async function api(path, data) {
@@ -45,12 +48,13 @@ export default function TvScreen() {
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState("");
   const { state, error: roomError, connected } = useRoomState(code);
+  const asked = state?.weakest?.question ?? state?.question;
   const jingle = useJingle({
-    playing: state?.phase === "question" && !NOISY_TYPES.includes(state.question?.type),
-    question: state?.qIndex,
-    deadline: state?.question?.deadline,
+    playing: state?.phase === "question" && !NOISY_TYPES.includes(asked?.type),
+    question: asked?.id ?? state?.qIndex,
+    deadline: state?.weakest?.deadline ?? asked?.deadline,
   });
-  useWakeLock(Boolean(state && (state.phase === "question" || state.phase === "reveal" || state.phase === "paused")));
+  useWakeLock(Boolean(state && state.phase !== "lobby" && state.phase !== "ended"));
 
   const run = async (key, action) => {
     if (busy) return;
@@ -88,10 +92,13 @@ export default function TvScreen() {
   }
 
   const isHost = Boolean(me && state.host === me);
-  const canControl = isHost && state.mode === "party";
+  const canControl = isHost && state.mode !== "duel";
   const themeName = (id) => themes.find((t) => t.id === id)?.name ?? id;
   const themeIcon = (id) => themes.find((t) => t.id === id)?.icon ?? "";
   const ready = state.players.filter((p) => p.theme).length;
+
+  const weakest = state.mode === "weakest";
+  const teamOf = (name) => state.teams?.find((team) => team.players.includes(name));
 
   const startParty = () => {
     if (ready < state.players.length && !window.confirm("Tous les thèmes ne sont pas choisis. Attribuer les thèmes manquants aléatoirement ?")) return;
@@ -122,12 +129,42 @@ export default function TvScreen() {
       <summary>Gérer les joueurs</summary>
       {state.players.filter((p) => p.name !== me).map((p) => (
         <div className="host-player-row" key={p.name}>
-          <span>{p.name} · {p.score} points</span>
+          <span>{p.name}{weakest ? "" : ` · ${p.score} points`}</span>
           <button className="ghost kick-button" onClick={() => kickPlayer(p.name)} disabled={Boolean(busy)}>Expulser</button>
         </div>
       ))}
     </details>
   ) : null;
+
+  const hostButtonList = (
+    <>
+      <button className="ghost" onClick={jingle.toggle} aria-pressed={jingle.on}>
+        {jingle.on ? "🎶 Jingle activé" : "🔇 Activer le jingle"}
+      </button>
+      {canControl && (
+        <>
+          {state.paused ? (
+            <button onClick={() => run("resume", () => api("/api/party/resume", { code: state.code }))} disabled={Boolean(busy)}>
+              ▶ Reprendre
+            </button>
+          ) : (
+            <button className="ghost" onClick={() => run("pause", () => api("/api/party/pause", { code: state.code }))} disabled={Boolean(busy)}>
+              ⏸ Pause
+            </button>
+          )}
+          <button className="ghost" onClick={endParty} disabled={Boolean(busy)}>
+            Terminer la partie
+          </button>
+          {(state.phase === "reveal" || weakest) && !state.paused && (
+            <button onClick={() => run("next", () => api("/api/party/next", { code: state.code }))} disabled={Boolean(busy)}>
+              {weakest && state.phase === "question" ? "Passer la question ▶" : "Suivant ▶"}
+            </button>
+          )}
+        </>
+      )}
+    </>
+  );
+  const hostButtons = <div className="row end">{hostButtonList}</div>;
 
   const q = state.question;
   const inQuestion = (state.phase === "question" || state.phase === "reveal" || state.phase === "paused") && Boolean(q);
@@ -140,7 +177,7 @@ export default function TvScreen() {
       <Header>
         {state.phase === "lobby" && (
           <>
-            <span className="pill">{state.numQuestions} questions</span>
+            <span className="pill">{weakest ? "🔗 Le maillon faible" : `${state.numQuestions} questions`}</span>
             <span className="pill">Niveau : {levelsLabel(state.levels)}</span>
             {state.killer && <span className="pill">Mode Killer : -50 pts si faux ou sans réponse</span>}
           </>
@@ -164,7 +201,7 @@ export default function TvScreen() {
       {state.phase === "lobby" && (
         <div className="stack center">
           <h2 className="title-l">{state.mode === "duel" ? "⚔️ Préparez votre duel" : "Chacun choisit son thème"}</h2>
-          {state.mode === "party" ? (
+          {state.mode !== "duel" ? (
             <div className="join-panel">
               {origin && <JoinQrCode value={`${origin}/play?code=${state.code}`} />}
               <div>
@@ -180,12 +217,23 @@ export default function TvScreen() {
             {state.players.map((p) => (
               <li key={p.name} className="card">
                 <span className="player-icon" aria-hidden="true">{p.theme === "random" ? "🎲" : p.theme ? themeIcon(p.theme) : "…"}</span>
-                <span className="player-name">{p.name}</span>
+                <span className="player-name">{teamOf(p.name)?.icon} {p.name}</span>
                 <b>{p.theme === "random" ? "Aléatoire" : p.theme ? themeName(p.theme) : "Choisit…"}</b>
               </li>
             ))}
           </ul>
-          {state.mode === "party" && <p>{ready}/{state.players.length} thèmes choisis</p>}
+          {state.teams && <TeamBoard teams={state.teams} />}
+          {state.teams && canControl && (
+            <button className="ghost self-center" onClick={() => run("mix", () => api("/api/party/mix-teams", { code: state.code }))} disabled={Boolean(busy)}>
+              🎲 Mélanger les équipes
+            </button>
+          )}
+          {weakest && (
+            <p className="lead">
+              Chacun son tour, faites monter la chaîne de gains. Avant de répondre, dites « banque » pour la mettre à l’abri. À la fin de chaque manche, le groupe élimine quelqu’un… qui peut revenir avec une minute sans faute. À partir de 3 joueurs.
+            </p>
+          )}
+          {state.mode !== "duel" && <p>{ready}/{state.players.length} thèmes choisis</p>}
           {hostPlayerControls}
           {canControl && (
             <div className="row end">
@@ -203,6 +251,14 @@ export default function TvScreen() {
             </p>
           )}
         </div>
+      )}
+
+      {state.weakest && (
+        <>
+          <WeakestTv state={state} audioRef={tvAudio} themeLabel={(id) => `${themeIcon(id)} ${themeName(id)}`} />
+          {hostPlayerControls}
+          {hostButtons}
+        </>
       )}
 
       {inQuestion && (
@@ -285,7 +341,7 @@ export default function TvScreen() {
               })}
             </div>
           )}
-          {revealed && !q.freeText && state.killer && (
+          {revealed && !q.freeText && (state.killer || state.teams) && (
             <div className="respondents">
               {respondentsOf((r) => r.passed || !r.answered).map((name) => (
                 <span key={name} className="pill">
@@ -303,36 +359,16 @@ export default function TvScreen() {
           <div className="row">
             <p>{q.answered.length}/{state.players.length} ont répondu</p>
             <span className="flex-spacer" />
-            <button className="ghost" onClick={jingle.toggle} aria-pressed={jingle.on}>
-              {jingle.on ? "🎶 Jingle activé" : "🔇 Activer le jingle"}
-            </button>
-            {canControl && (
-              <>
-                {state.paused ? (
-                  <button onClick={() => run("resume", () => api("/api/party/resume", { code: state.code }))} disabled={Boolean(busy)}>
-                    ▶ Reprendre
-                  </button>
-                ) : (
-                  <button className="ghost" onClick={() => run("pause", () => api("/api/party/pause", { code: state.code }))} disabled={Boolean(busy)}>
-                    ⏸ Pause
-                  </button>
-                )}
-                <button className="ghost" onClick={endParty} disabled={Boolean(busy)}>
-                  Terminer la partie
-                </button>
-                {state.phase === "reveal" && (
-                  <button onClick={() => run("next", () => api("/api/party/next", { code: state.code }))} disabled={Boolean(busy)}>
-                    Suivant ▶
-                  </button>
-                )}
-              </>
-            )}
+            {hostButtonList}
           </div>
         </div>
       )}
 
       {state.phase === "reveal" && state.results && (
-        <Standings players={state.ranking ?? state.players} results={state.results} horizontal />
+        <>
+          {state.teams && <TeamBoard teams={state.teams.filter((t) => t.players.length)} results={state.results} />}
+          <Standings players={state.ranking ?? state.players} results={state.results} horizontal />
+        </>
       )}
 
       {state.phase === "ended" && state.final && (
@@ -341,7 +377,8 @@ export default function TvScreen() {
           <p className="title-l">
             {state.final.draw ? `🤝 Égalité : ${state.final.winners.join(" et ")}` : `🏆 ${state.final.winner ?? "Partie terminée"}`}
           </p>
-          <Podium entries={state.final.ranking.map((r) => ({ name: r.name, rank: r.rank, value: `${r.score} PTS` }))} />
+          {weakest && <p className="lead">{state.final.winner ? `${state.final.winner} repart avec la cagnotte : ${state.final.pot} €` : `Cagnotte : ${state.final.pot} €`}</p>}
+          <Podium entries={podiumEntries(state)} />
           {state.final.eloPending && <p>Mise à jour du classement Elo…</p>}
           {state.final.eloError && <p className="notice">❌ Le classement Elo n'a pas pu être enregistré.</p>}
           {state.final.elo && (
@@ -351,7 +388,8 @@ export default function TvScreen() {
               ))}
             </div>
           )}
-          <Standings players={state.final.ranking} />
+          {state.final.teams && <TeamBoard teams={state.final.teams} />}
+          {!weakest && <Standings players={state.final.ranking} />}
           <Highlights final={state.final} />
           <a className="button ghost self-center" href="/">Retour à l'accueil</a>
         </div>

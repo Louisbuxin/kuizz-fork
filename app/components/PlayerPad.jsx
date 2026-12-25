@@ -11,6 +11,9 @@ import Header from "./Header.jsx";
 import Podium from "./Podium.jsx";
 import Standings from "./Standings.jsx";
 import Highlights from "./Highlights.jsx";
+import TeamBoard from "./TeamBoard.jsx";
+import WeakestPad from "./WeakestPad.jsx";
+import { podiumEntries } from "./podium-entries.js";
 import { levelsLabel } from "../../lib/questions/types.js";
 import { PASS_ANSWER } from "../../lib/game/pass.js";
 
@@ -53,7 +56,7 @@ export default function PlayerPad() {
   const kicked = Boolean(state?.kicked?.includes(user));
   const phase = state?.phase;
   const mode = state?.mode;
-  useWakeLock(Boolean(user && state && !kicked && (phase === "question" || phase === "reveal" || phase === "paused")));
+  useWakeLock(Boolean(user && state && !kicked && phase !== "lobby" && phase !== "ended"));
 
   const run = async (key, action) => {
     if (busy) return;
@@ -89,7 +92,7 @@ export default function PlayerPad() {
   }, [state?.qIndex, state?.question?.visual]);
 
   useEffect(() => {
-    if (!user || phase !== "lobby" || mode !== "party" || joined || kicked) return;
+    if (!user || phase !== "lobby" || mode === "duel" || joined || kicked) return;
     let cancelled = false;
     api("/api/party/join", { code }).catch((error) => {
       if (!cancelled) setNotice(`❌ ${error.message}`);
@@ -160,6 +163,20 @@ export default function PlayerPad() {
     }
   });
 
+  const pickTeam = (team) => run(`team-${team}`, () => api("/api/party/pick-team", { code, team }));
+
+  // Moves of the « Maillon faible »; resolves to true once the server took them.
+  const send = async (action, payload = {}) => {
+    setNotice("");
+    try {
+      await api(action === "answer" ? "/api/answer" : `/api/party/${action}`, { code, ...payload });
+      return true;
+    } catch {
+      setNotice("Trop tard, c’est déjà passé !");
+      return false;
+    }
+  };
+
   const startDuel = () => {
     if (state.players.some((p) => !p.theme) && !window.confirm("Des thèmes n'ont pas été choisis. Les attribuer aléatoirement et lancer ?")) return;
     run("start-duel", () => api("/api/duel/start", { code }));
@@ -225,7 +242,10 @@ export default function PlayerPad() {
     });
   };
 
-  const isHost = state.mode === "party" && state.host === user;
+  const weakest = state.mode === "weakest";
+  const myTeam = state.teams?.find((team) => team.players.includes(user));
+  const penalty = state.killer ? 50 : 25;
+  const isHost = state.mode !== "duel" && state.host === user;
   const hostControls = isHost ? (
     <>
       <button className="ghost" onClick={() => setAnimating((open) => !open)} aria-expanded={animating}>
@@ -245,7 +265,7 @@ export default function PlayerPad() {
                 {state.phase === "paused" ? "▶ Reprendre" : "⏸ Pause"}
               </button>
               <button onClick={() => control("next")} disabled={Boolean(busy) || state.phase === "paused"}>
-                {state.phase === "question" ? "Révéler la réponse" : "Question suivante ▶"}
+                {state.phase === "question" ? (weakest ? "Passer la question ▶" : "Révéler la réponse") : weakest ? "Continuer ▶" : "Question suivante ▶"}
               </button>
               <button className="pink" onClick={endGame} disabled={Boolean(busy)}>Terminer la partie</button>
             </>
@@ -276,7 +296,7 @@ export default function PlayerPad() {
       <Header>
         {inQuestion && <span className="pill">{state.qIndex + 1} / {state.numQuestions}</span>}
       </Header>
-      <p className="who"><b>{user}</b></p>
+      <p className="who">{myTeam ? `${myTeam.icon} ` : ""}<b>{user}</b>{myTeam ? ` · ${myTeam.name}` : ""}</p>
       {!connected && <p className="notice" role="status">Reconnexion au direct… les actions peuvent être refusées hors ligne.</p>}
       {roomError && state && <p className="notice" role="status">{roomError}</p>}
       <div className="notice" role="status" aria-live="polite">{notice}</div>
@@ -288,8 +308,33 @@ export default function PlayerPad() {
               ? `⚔️ Duel${state.players.find((p) => p.name !== user) ? ` contre ${state.players.find((p) => p.name !== user).name}` : ""}`
               : spectating ? "Entrée dans le lobby…" : "Choisis ton thème"}
           </h2>
-          <p className="center">{state.numQuestions} questions · Niveau : {levelsLabel(state.levels)}</p>
+          <p className="center">{weakest ? "🔗 Le maillon faible" : `${state.numQuestions} questions`} · Niveau : {levelsLabel(state.levels)}</p>
           {state.killer && <p className="center">💀 Mode Killer : -50 points si tu te trompes ou si tu ne valides rien. « Je ne sais pas » : 0 point.</p>}
+          {state.teams && !spectating && (
+            <>
+              <p className="center">Choisis ton équipe. Une erreur coûte {penalty} points, « Je ne sais pas » n’en coûte aucun.</p>
+              <div className="team-picker">
+                {[...state.teams].sort((a, b) => a.id.localeCompare(b.id)).map((team) => (
+                  <button
+                    key={team.id}
+                    className={`theme-btn team-${team.id} ${team === myTeam ? "picked" : ""}`}
+                    aria-pressed={team === myTeam}
+                    disabled={Boolean(busy)}
+                    onClick={() => pickTeam(team.id)}
+                  >
+                    <span className="icon" aria-hidden="true">{team.icon}</span>
+                    <span>{team === myTeam ? "✓ " : ""}{team.name}</span>
+                    <span className="small">{team.players.join(", ") || "Personne"}</span>
+                  </button>
+                ))}
+              </div>
+            </>
+          )}
+          {weakest && (
+            <p className="center">
+              Chacun son tour, vous faites monter une somme commune. Juste avant ta question, tu peux dire « banque » pour la mettre à l’abri. À chaque fin de manche, vous votez pour éliminer quelqu’un, ou personne. Éliminé ? Une minute sans faute sur ton téléphone et tu reviens.
+            </p>
+          )}
           {spectating && <p className="center">Si la partie ne s’ouvre pas automatiquement, réessaie depuis l’accueil.</p>}
           {!spectating && (
             <div className="theme-grid">
@@ -314,7 +359,7 @@ export default function PlayerPad() {
               <button onClick={startDuel} disabled={Boolean(busy)}>⚔️ Lancer le duel</button>
               <button className="ghost" onClick={leaveLobby} disabled={Boolean(busy)}>Annuler le duel</button>
             </>
-          ) : state.mode === "party" && !spectating ? (
+          ) : state.mode !== "duel" && !spectating ? (
             <>
               <p className="center">En attente de l'hôte…</p>
               <button className="ghost" onClick={leaveLobby} disabled={Boolean(busy)}>Quitter la partie</button>
@@ -322,6 +367,21 @@ export default function PlayerPad() {
           ) : null}
           {hostControls}
         </div>
+      )}
+
+      {state.weakest && (
+        <>
+          <WeakestPad
+            state={state}
+            user={user}
+            busy={Boolean(busy)}
+            send={send}
+            sendAnswer={(answer, question) => send("answer", { answer, question })}
+            themeLabel={(id) => `${themeIcon(id)} ${themeName(id)}`}
+          />
+          {hostControls}
+          <button className="ghost small-button self-center" onClick={quitGame} disabled={Boolean(busy)}>Quitter la partie</button>
+        </>
       )}
 
       {inQuestion && (
@@ -364,6 +424,7 @@ export default function PlayerPad() {
                 <b>Ton score</b>
                 <span className="title-l">{me.score}</span>
               </section>
+              {state.teams && <TeamBoard teams={state.teams.filter((t) => t.players.length)} results={state.results} me={user} />}
               <Standings players={state.ranking ?? state.players} results={state.results} me={user} />
             </>
           ) : (
@@ -371,7 +432,7 @@ export default function PlayerPad() {
               <p className="owner-tag">
                 {q.owner ? `Question de ${q.owner} · ` : ""}{themeName(q.theme)}
               </p>
-              {state.mode === "party" ? (
+              {state.mode !== "duel" ? (
                 <section className="card">
                   <p className="center"><b>
                     {TV_HINTS[q.type] ?? "📺 La question s'affiche sur la TV"}
@@ -425,13 +486,16 @@ export default function PlayerPad() {
                   })}
                 </div>
               )}
-              {state.killer && !spectating && (!myAnswered || choice === PASS_ANSWER) && (
+              {(state.killer || state.teams) && !spectating && (!myAnswered || choice === PASS_ANSWER) && (
                 <button className="ghost" disabled={locked} aria-pressed={choice === PASS_ANSWER} onClick={() => submitAnswer(PASS_ANSWER)}>
                   🤷 Je ne sais pas
                 </button>
               )}
               {state.killer && !spectating && !myAnswered && (
                 <p className="notice">💀 Mode Killer : -50 points si tu te trompes ou si tu ne valides rien. « Je ne sais pas » : 0 point.</p>
+              )}
+              {state.teams && !state.killer && !spectating && !myAnswered && (
+                <p className="small">Une erreur coûte {penalty} points à ton équipe. « Je ne sais pas » : 0 point.</p>
               )}
               {myAnswered ? (
                 <section className="card center">
@@ -455,9 +519,9 @@ export default function PlayerPad() {
           {state.final.draw ? (
             <p className="notice">🤝 Égalité : {state.final.winners.join(" et ")}</p>
           ) : state.final.winner ? (
-            <p className="notice">🏆 {state.final.winner} gagne !</p>
+            <p className="notice">🏆 {state.final.winner} {state.final.teams ? "gagnent" : "gagne"}{weakest ? ` ${state.final.pot} €` : ""} !</p>
           ) : null}
-          <Podium me={user} entries={state.final.ranking.map((r) => ({ name: r.name, rank: r.rank, value: `${r.score} PTS` }))} />
+          <Podium me={user} entries={podiumEntries(state)} />
           {state.mode === "duel" && state.players.length === 2 && (
             <section className="card">
               <div className="duel-score">
@@ -502,7 +566,8 @@ export default function PlayerPad() {
               ))}
             </div>
           )}
-          <Standings players={state.final.ranking} me={user} />
+          {state.final.teams && <TeamBoard teams={state.final.teams} me={user} />}
+          {!weakest && <Standings players={state.final.ranking} me={user} />}
           <Highlights final={state.final} me={user} />
           {state.mode === "duel" && !spectating && <button onClick={rematch} disabled={Boolean(busy)}>⚔️ Proposer une revanche</button>}
           <a className="button ghost" href="/">Retour à l'accueil</a>
