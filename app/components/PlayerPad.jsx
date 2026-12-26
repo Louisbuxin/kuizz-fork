@@ -16,6 +16,7 @@ import WeakestPad from "./WeakestPad.jsx";
 import { podiumEntries } from "./podium-entries.js";
 import { levelsLabel } from "../../lib/questions/types.js";
 import { PASS_ANSWER } from "../../lib/game/pass.js";
+import { ANSWER_SEPARATOR, BASE, BOTH_BONUS, REVEAL_SPEED } from "../../lib/game/points.js";
 
 const SOURCE_ICONS = { audio: "🎵", sound: "🎵", video: "🎬" };
 const SOURCE_TYPES = ["image", "audio", "sound", "video"];
@@ -47,7 +48,8 @@ export default function PlayerPad() {
   const [picked, setPicked] = useState(null);
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState("");
-  const [textAnswer, setTextAnswer] = useState("");
+  const [artist, setArtist] = useState("");
+  const [title, setTitle] = useState("");
   const [choice, setChoice] = useState(null);
   const [animating, setAnimating] = useState(false);
   const { state, error: roomError, connected } = useRoomState(code);
@@ -87,7 +89,8 @@ export default function PlayerPad() {
   }, [state, user]);
 
   useEffect(() => {
-    setTextAnswer("");
+    setArtist("");
+    setTitle("");
     setChoice(null);
   }, [state?.qIndex, state?.question?.visual]);
 
@@ -153,6 +156,7 @@ export default function PlayerPad() {
     setPicked(theme);
   });
 
+  const textAnswer = [artist, title].map((part) => part.trim()).filter(Boolean).join(ANSWER_SEPARATOR);
   const submitAnswer = (answer) => run(`answer-${answer}`, async () => {
     setChoice(answer);
     try {
@@ -406,7 +410,10 @@ export default function PlayerPad() {
                   {result?.passed ? "Tu ne savais pas 🤷" : !result?.answered ? "Pas de réponse" : result.correct ? "Bravo ! 🎉" : "Presque ! 😅"}
                 </h2>
                 {result?.correct ? (
-                  <p className="title-l">+{result.gained}</p>
+                  <>
+                    <p className="title-l">+{result.gained}</p>
+                    {result.both && <p><b>🎤 + 🎵 Artiste et titre : {BOTH_BONUS} points de bonus !</b></p>}
+                  </>
                 ) : (
                   <>
                     {result?.gained < 0 && <p className="title-l">{result.gained}</p>}
@@ -450,25 +457,39 @@ export default function PlayerPad() {
                   <div className="prompt">{q.prompt}</div>
                 </>
               )}
+              {q.revealing && !myAnswered && !spectating && (
+                <p className="notice">⚡ L’image apparaît petit à petit : jusqu’à {BASE + REVEAL_SPEED} points si tu réponds vite !</p>
+              )}
               {q.freeText ? (
                 <form
                   className="card free-answer"
                   onSubmit={(event) => {
                     event.preventDefault();
-                    if (textAnswer.trim()) submitAnswer(textAnswer);
+                    if (textAnswer) submitAnswer(textAnswer);
                   }}
                 >
-                  <label htmlFor="free-answer-input">Tape le titre ou l’artiste</label>
+                  <label htmlFor="free-answer-artist">🎤 Artiste</label>
                   <input
-                    id="free-answer-input"
-                    value={textAnswer}
-                    onChange={(event) => setTextAnswer(event.target.value)}
-                    placeholder="Ex. Daft Punk ou One More Time"
-                    maxLength={120}
+                    id="free-answer-artist"
+                    value={artist}
+                    onChange={(event) => setArtist(event.target.value)}
+                    placeholder="Ex. Daft Punk"
+                    maxLength={75}
                     autoComplete="off"
                     disabled={locked}
                   />
-                  <button type="submit" disabled={locked || !textAnswer.trim()}>Valider</button>
+                  <label htmlFor="free-answer-title">🎵 Titre{q.theme === "movies" ? " ou film" : ""}</label>
+                  <input
+                    id="free-answer-title"
+                    value={title}
+                    onChange={(event) => setTitle(event.target.value)}
+                    placeholder="Ex. One More Time"
+                    maxLength={75}
+                    autoComplete="off"
+                    disabled={locked}
+                  />
+                  <p><b>Un seul suffit. Les deux : +{BOTH_BONUS} points !</b></p>
+                  <button type="submit" disabled={locked || !textAnswer}>Valider</button>
                   <p className="small">Les petites fautes de frappe sont tolérées.</p>
                 </form>
               ) : (

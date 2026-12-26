@@ -25,7 +25,7 @@ function QuestionCard({ q, themeName, picked, revealed, onPick }) {
       <div className="prompt">{q.prompt}</div>
       {freeText ? (
         <div className="free-answer">
-          <p className="tagline">Dans une partie, le joueur tape le titre ou l’artiste ; les petites fautes sont tolérées.</p>
+          <p className="tagline">Dans une partie, le joueur tape l’artiste, le titre ou les deux ; les petites fautes sont tolérées.</p>
           {!revealed && <button className="ghost" onClick={() => onPick(q.answer)}>Révéler la réponse</button>}
         </div>
       ) : (
