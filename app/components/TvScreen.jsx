@@ -15,6 +15,7 @@ import Highlights from "./Highlights.jsx";
 import { podiumEntries } from "./podium-entries.js";
 import { useJingle } from "./useJingle.js";
 import { NOISY_TYPES, levelsLabel } from "../../lib/questions/types.js";
+import { BASE, BOTH_BONUS, REVEAL_SPEED } from "../../lib/game/points.js";
 import TeamBoard from "./TeamBoard.jsx";
 import WeakestTv from "./WeakestTv.jsx";
 import JoinQrCode from "./JoinQrCode.jsx";
@@ -272,6 +273,7 @@ export default function TvScreen() {
             paused={state.paused}
           />
           <div className="prompt">{q.prompt}</div>
+          {!revealed && q.revealing && <p className="lead center">⚡ Jusqu’à {BASE + REVEAL_SPEED} points pour les plus rapides</p>}
           {revealed && <p className="answer-intro">La réponse est...</p>}
           {!revealed && (q.type === "audio" || q.type === "sound") && (
             <section className="card">
@@ -285,7 +287,7 @@ export default function TvScreen() {
             revealed ? (
               <>
                 <section className="card center">
-                  <span className="small">Titre ou artiste attendu</span>
+                  <span className="small">C’était</span>
                   <strong className="title-l">{answerLabel(q)}</strong>
                 </section>
                 <div className="columns">
@@ -293,7 +295,7 @@ export default function TvScreen() {
                     <h3>✓ Trouvé</h3>
                     <div className="respondents">
                       {respondentsOf((r) => r.correct).map((name) => (
-                        <span key={name} className="pill answer-pill">{name} <span className="gain">+{state.results[name].gained}</span></span>
+                        <span key={name} className="pill answer-pill">{name}{state.results[name].both ? " 🎤🎵" : ""} <span className="gain">+{state.results[name].gained}</span></span>
                       ))}
                     </div>
                   </section>
@@ -311,7 +313,7 @@ export default function TvScreen() {
                 </div>
               </>
             ) : (
-              <p className="lead center">Tape le titre ou l’artiste sur ton téléphone. Les petites fautes de frappe sont tolérées.</p>
+              <p className="lead center">Tape l’artiste ou le titre sur ton téléphone. Les deux : +{BOTH_BONUS} points !</p>
             )
           ) : (
             <div className="opts">
