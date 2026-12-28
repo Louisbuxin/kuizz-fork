@@ -296,6 +296,22 @@ try {
   s = await state(chain.code);
   check("maillon faible ends with a winner and the pot", s.phase === "ended" && Boolean(s.final.winner) && s.final.pot >= 20 && s.final.awards.length >= 3);
 
+  const island = await api("/api/party/create", { mode: "brume", questionMs: 20000 }, "alice");
+  await api("/api/party/join", { code: island.code }, "bob");
+  check("nuit de brume starts", (await api("/api/party/start", { code: island.code }, "alice")).ok);
+  s = await state(island.code);
+  const secrets = Object.fromEntries(await Promise.all(["alice", "bob"].map(async (name) => [name, (await api(`/api/party/brume?code=${island.code}`, null, name)).secret])));
+  check("each phone gets its own cards", secrets.alice.hand.length + secrets.bob.hand.length === 17 && !secrets.alice.hand.some((id) => secrets.bob.hand.includes(id)));
+  check("the cards are not public", !JSON.stringify(s).includes("\"hand\"") && Boolean((await api(`/api/party/brume?code=${island.code}`, null, "carol")).error));
+  const waiting = s.brume.turn === "alice" ? "bob" : "alice";
+  check("only the player whose turn it is rolls", Boolean((await api("/api/party/brume", { code: island.code, move: "roll" }, waiting)).error));
+  check("the dice roll", (await api("/api/party/brume", { code: island.code, move: "roll" }, s.brume.turn)).ok);
+  check("the pawn moves", (await api("/api/party/brume", { code: island.code, move: "move", place: "port" }, s.brume.turn)).ok);
+  await api("/api/party/end", { code: island.code }, "alice");
+  s = await state(island.code);
+  const { suspect, tool, place } = s.final.solution;
+  check("the solution was dealt to nobody", [suspect, tool, place].every((id) => ![...secrets.alice.hand, ...secrets.bob.hand].includes(id)));
+
   const kickParty = await api("/api/party/create", { numQuestions: 3 }, "alice");
   await api("/api/party/join", { code: kickParty.code }, "bob");
   await api("/api/party/join", { code: kickParty.code }, "erin");

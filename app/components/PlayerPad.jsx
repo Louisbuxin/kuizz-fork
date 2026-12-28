@@ -13,6 +13,7 @@ import Standings from "./Standings.jsx";
 import Highlights from "./Highlights.jsx";
 import TeamBoard from "./TeamBoard.jsx";
 import WeakestPad from "./WeakestPad.jsx";
+import BrumePad from "./brume/BrumePad.jsx";
 import { podiumEntries } from "./podium-entries.js";
 import { levelsLabel } from "../../lib/questions/types.js";
 import { YOUR_TURN, buzz } from "./buzz.js";
@@ -252,6 +253,30 @@ export default function PlayerPad() {
       window.location.href = "/";
     });
   };
+
+  if (state.mode === "brume") {
+    return (
+      <BrumePad
+        state={state}
+        user={user}
+        connected={connected}
+        notice={notice || roomError}
+        busy={Boolean(busy)}
+        act={(move, payload = {}) => run(move, async () => {
+          try {
+            await api("/api/party/brume", { code, move, ...payload });
+          } catch {
+            throw new Error("Action impossible, ou trop tard !");
+          }
+        })}
+        control={control}
+        leave={state.host === user ? cancelParty : leaveLobby}
+        quit={quitGame}
+        end={endGame}
+        kick={kickPlayer}
+      />
+    );
+  }
 
   const weakest = state.mode === "weakest";
   const myTeam = state.teams?.find((team) => team.players.includes(user));

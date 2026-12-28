@@ -1,0 +1,157 @@
+/* « Nuit de Brume » has its own look: a lamp-lit chart of the island, at night. */
+.brume {
+  --sea: #0d3540; --deep: #08232b; --panel: #134551; --edge: #2b6b77; --lamp: #ffd25e; --coral: #ff7a52; --paper: #fbf0d2; --dark: #0c2229;
+  --muted: #a9ccd0; --lime: #ffd25e; --well: #08232b; --line: #2b6b77; --pink: #ffd25e;
+  --display: "Alfa Slab One", Rockwell, serif;
+}
+.brume::before { content: ""; position: fixed; inset: 0; z-index: -1; background: radial-gradient(circle at 50% 38%, #17535f, var(--sea) 45%, var(--deep)); }
+.brume h1, .brume h2, .brume h3 { font-family: var(--display); font-weight: 400; text-transform: none; line-height: 1.12; letter-spacing: 0; margin: 0; }
+.brume h2 { font-size: 1.35rem; }
+.brume h3 { font-size: 1rem; color: var(--lamp); }
+.brume p { margin: 0; }
+.brume button, .brume .button { background: var(--lamp); color: var(--dark); border-radius: 8px; font-family: "Space Grotesk", system-ui, sans-serif; font-weight: 700; font-size: 1rem; text-transform: none; }
+.brume button.ghost, .brume .button.ghost { background: transparent; color: #fff; border: 1.5px solid var(--edge); }
+.brume button.small-button { font-size: 0.85rem; }
+.brume button.br-danger { background: var(--coral); }
+.brume button:focus-visible, .brume a:focus-visible, .br-place:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.brume .timer-row { width: 100%; }
+.brume .timer-seconds { font-family: inherit; font-size: 1rem; }
+.br-title { font-size: clamp(2.1rem, 5.5vw, 4.4rem); color: var(--lamp); text-wrap: balance; }
+.br-pitch { font-size: 1.2rem; max-width: 56ch; text-wrap: pretty; }
+.br-portrait { display: block; width: 100%; height: auto; }
+.br-panel { background: var(--panel); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.br-urgent { box-shadow: inset 0 0 0 3px var(--lamp); }
+
+/* ---------- cards ---------- */
+.brume .br-card {
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 6px; position: relative;
+  width: 100%; min-height: 0; padding: 10px 6px; border: 0; border-top: 7px solid var(--kind); border-radius: 9px;
+  background: var(--paper); color: var(--dark); text-align: center; line-height: 1.15; font-size: 0.95rem;
+}
+.br-card b { font-weight: 700; overflow-wrap: anywhere; hyphens: auto; }
+.kind-suspect { --kind: #ff7a52; } .kind-tool { --kind: #35a99a; } .kind-place { --kind: #8f7bff; }
+.br-card-art { display: grid; place-items: center; width: 100%; height: 84px; font-size: 3.4rem; line-height: 1; }
+.br-card-art svg { width: auto; height: 100%; max-width: 100%; }
+.small-card .br-card-art { height: 50px; font-size: 2.1rem; }
+.brume .small-card { font-size: 0.8rem; padding: 6px 4px; }
+.br-card-note { position: absolute; top: 4px; right: 4px; padding: 1px 6px; border-radius: 5px; background: var(--dark); color: #fff; font-size: 0.7rem; }
+.brume .br-card.picked { background: var(--lamp); box-shadow: 0 0 0 3px #fff; }
+.br-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.br-picker { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+
+/* ---------- board ---------- */
+.br-board { display: block; width: 100%; height: 100%; }
+.br-place text { font: 700 19px "Space Grotesk", sans-serif; fill: var(--paper); }
+.br-place rect { fill: var(--dark); }
+.br-halo { fill: transparent; }
+.br-place.reach { cursor: pointer; } .br-place.far { cursor: pointer; opacity: 0.62; }
+.br-place.reach .br-halo { fill: rgba(255, 210, 94, 0.4); stroke: var(--lamp); stroke-width: 5; }
+.br-pawn { transition: transform 0.28s linear; }
+.br-pulse { fill: none; stroke-width: 5; animation: br-pulse 1.4s ease-out infinite; }
+@keyframes br-pulse { from { transform: scale(0.8); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
+.br-beam { animation: br-turn 16s linear infinite; }
+.br-sails g, .br-wheel g:first-child { animation: br-turn 24s linear infinite; }
+@keyframes br-turn { to { transform: rotate(360deg); } }
+.br-fog { opacity: 0.32; animation: br-fog 20s ease-in-out infinite alternate; }
+@keyframes br-fog { from { transform: translateX(-40px); } to { transform: translateX(50px); } }
+
+/* ---------- dice ---------- */
+.br-dice { --s: 46px; display: flex; gap: 20px; justify-content: center; perspective: 600px; padding: 8px; }
+.br-dice.idle { opacity: 0.55; }
+.br-die { position: relative; width: var(--s); height: var(--s); transform-style: preserve-3d; transition: transform 1.3s cubic-bezier(0.2, 0.8, 0.3, 1); }
+.br-face { position: absolute; inset: 0; display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); padding: 14%; background: var(--paper); border-radius: 16%; box-shadow: inset 0 0 0 1.5px #cdb98a; backface-visibility: hidden; }
+.br-face i { width: 82%; height: 82%; margin: auto; border-radius: 50%; background: #b3341d; }
+.br-face-1 { transform: translateZ(calc(var(--s) / 2)); }
+.br-face-2 { transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); }
+.br-face-3 { transform: rotateX(90deg) translateZ(calc(var(--s) / 2)); }
+.br-face-4 { transform: rotateX(-90deg) translateZ(calc(var(--s) / 2)); }
+.br-face-5 { transform: rotateY(-90deg) translateZ(calc(var(--s) / 2)); }
+.br-face-6 { transform: rotateY(180deg) translateZ(calc(var(--s) / 2)); }
+
+/* ---------- TV ---------- */
+main.br-tv { max-width: 1500px; }
+.br-lobby { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 48px; align-items: center; }
+.br-join { display: flex; gap: 20px; align-items: center; }
+.br-join .join-qr { width: 170px; }
+.br-join .join-url { margin: 6px 0; }
+.br-cast { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.br-cast li { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; padding: 16px 10px; border-radius: 12px; background: rgba(19, 69, 81, 0.5); }
+.br-cast li > .br-portrait { width: 100px; opacity: 0.55; }
+.br-cast li.taken { background: var(--panel); box-shadow: inset 0 0 0 3px var(--role); } .br-cast li.taken > .br-portrait { opacity: 1; }
+.br-seat { margin-top: 4px; font-weight: 700; color: var(--muted); } .taken .br-seat { color: var(--role); font-size: 1.2rem; }
+
+main.br-tv.br-game { max-width: none; width: 100%; height: 100vh; height: 100dvh; margin: 0; padding: 14px; display: grid; grid-template-columns: minmax(0, 1fr) clamp(300px, 27vw, 440px); gap: 14px; overflow: hidden; }
+.br-table { position: relative; min-width: 0; min-height: 0; }
+.br-side { display: flex; flex-direction: column; gap: 12px; min-height: 0; overflow: hidden auto; }
+.br-side > * { flex: none; }
+.br-turn { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 8px 14px; align-items: center; padding: 14px; border-radius: 12px; background: var(--panel); box-shadow: inset 0 0 0 4px var(--role); }
+.br-turn .br-dice, .br-turn .timer-row { grid-column: 1 / -1; }
+.br-name { font-family: var(--display); font-weight: 400; font-size: 1.6rem; overflow-wrap: anywhere; }
+.br-side .br-log { flex: 1 1 0; min-height: 90px; overflow: hidden; }
+.br-log ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; line-height: 1.3; }
+.br-log li:not(:first-child) { color: var(--muted); }
+.br-players { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+.br-players li { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 3px 10px 3px 4px; border-radius: 20px; }
+.br-players li.now { background: var(--panel); font-weight: 700; } .br-players li.out { opacity: 0.5; }
+.br-host { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: auto; }
+.brume .br-host button { min-height: 38px; padding: 4px 12px; }
+.br-host .host-players { width: 100%; }
+.br-moment { position: absolute; inset: 0; margin: auto; width: min(640px, 90%); height: fit-content; padding: 26px; display: flex; flex-direction: column; gap: 18px; align-items: center; text-align: center; border-radius: 14px; background: var(--dark); box-shadow: 0 20px 70px rgba(0, 0, 0, 0.6); font-family: var(--display); font-size: 1.7rem; }
+.br-moment b { font-weight: 400; } .br-moment .br-trio { width: 100%; font-family: "Space Grotesk", sans-serif; }
+.br-moment.flash { background: var(--lamp); color: var(--dark); animation: br-strike 0.6s steps(2) 1; }
+.br-bolt { font-size: 4rem; line-height: 1; }
+@keyframes br-strike { 0%, 60% { opacity: 1; } 30%, 80% { opacity: 0.2; } }
+.br-solution { align-items: center; text-align: center; width: 100%; max-width: 760px; margin-inline: auto; }
+.br-solution .br-trio, .br-solution .br-players { width: 100%; text-align: left; }
+.br-tv .br-solution .br-card-art { height: 150px; font-size: 6rem; }
+.br-solution .br-players li { grid-template-columns: 40px minmax(0, 1fr) minmax(0, 1.2fr); }
+.br-solution .br-players .small { text-align: right; }
+
+/* ---------- phone ---------- */
+.br-pad.stack { gap: 14px; }
+.br-me { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 12px; align-items: center; }
+.br-me p { display: flex; flex-direction: column; grid-column: 2; }
+.br-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; border-radius: 10px; background: var(--deep); position: sticky; top: 6px; z-index: 3; }
+.brume .br-tabs button { min-height: 44px; padding: 4px; background: transparent; color: var(--muted); font-size: 0.95rem; }
+.brume .br-tabs button.picked { background: var(--panel); color: #fff; }
+.br-roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.brume .br-roles button { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 0 10px; align-items: center; justify-items: start; text-align: left; padding: 10px; background: var(--panel); color: #fff; line-height: 1.2; }
+.br-roles .br-portrait { grid-row: 1 / 3; }
+.brume .br-roles button.picked { opacity: 1; box-shadow: inset 0 0 0 3px var(--role); }
+.br-rules { margin: 12px 0 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 8px; }
+.br-panel summary { cursor: pointer; font-weight: 700; }
+.brume .br-roll { min-height: 68px; font-size: 1.3rem; }
+.br-ferry { display: flex; flex-direction: column; gap: 8px; text-align: center; }
+.br-rolled { display: flex; align-items: center; justify-content: center; gap: 18px; }
+.br-panel > .br-board { height: auto; }
+.br-targets { display: grid; gap: 7px; }
+.brume .br-targets button { display: flex; justify-content: space-between; align-items: center; gap: 10px; text-align: left; min-height: 48px; }
+.br-targets small { font-weight: 500; text-align: right; }
+.brume .br-back { min-height: 150px; flex-direction: column; background: repeating-linear-gradient(135deg, #2a5f86 0 12px, #234f73 12px 24px); color: #fff; padding: 18px; }
+.br-back span { display: block; font-size: 2.6rem; }
+.br-reveal { width: 190px; margin: 0 auto; display: grid; gap: 10px; }
+.br-hand { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.br-notebook { display: flex; flex-direction: column; gap: 16px; padding: 18px 16px; border-radius: 12px; background: var(--paper); color: var(--dark); }
+.brume .br-notebook h3 { color: #a83d1f; margin-bottom: 4px; }
+.br-notebook ul { list-style: none; margin: 0; padding: 0; }
+.br-notebook li + li { border-top: 1px solid #d9c894; }
+.brume .br-notebook button { display: flex; justify-content: space-between; gap: 12px; width: 100%; min-height: 44px; padding: 4px 2px; background: none; color: inherit; opacity: 1; border-radius: 0; text-align: left; }
+.br-notebook .crossed .br-line { text-decoration: line-through 2px; opacity: 0.55; }
+.br-notebook .star { color: #a83d1f; }
+.br-mark { font-weight: 700; white-space: nowrap; }
+
+@media (max-width: 900px) {
+  .br-lobby { grid-template-columns: minmax(0, 1fr); }
+  main.br-tv.br-game { height: auto; grid-template-columns: minmax(0, 1fr); overflow: visible; }
+}
+@media (max-width: 420px) { .br-cast { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-height: 800px) and (min-width: 901px) {
+  .br-game .br-turn { padding: 9px 12px; grid-template-columns: 54px minmax(0, 1fr); }
+  .br-game .br-dice { --s: 32px; padding: 3px; }
+  .br-game .br-name { font-size: 1.25rem; }
+  .br-game .br-panel { padding: 11px; gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .br-beam, .br-sails g, .br-wheel g, .br-fog, .br-pulse, .br-moment.flash { animation: none; }
+  .br-die, .br-pawn { transition: none; }
+}
