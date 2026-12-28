@@ -18,6 +18,7 @@ import { NOISY_TYPES, levelsLabel } from "../../lib/questions/types.js";
 import { BASE, BOTH_BONUS, REVEAL_SPEED } from "../../lib/game/points.js";
 import TeamBoard from "./TeamBoard.jsx";
 import WeakestTv from "./WeakestTv.jsx";
+import BrumeTv from "./brume/BrumeTv.jsx";
 import JoinQrCode from "./JoinQrCode.jsx";
 
 async function api(path, data) {
@@ -124,6 +125,23 @@ export default function TvScreen() {
     if (!window.confirm(`Expulser ${name} de la partie ?`)) return;
     run(`kick-${name}`, () => api("/api/party/kick", { code: state.code, username: name }));
   };
+
+  if (state.mode === "brume") {
+    return (
+      <BrumeTv
+        state={state}
+        me={me}
+        origin={origin}
+        connected={connected}
+        notice={notice || roomError}
+        busy={Boolean(busy)}
+        control={(action) => run(action, () => api(`/api/party/${action}`, { code: state.code }))}
+        cancel={cancelParty}
+        end={endParty}
+        kick={kickPlayer}
+      />
+    );
+  }
 
   const hostPlayerControls = canControl && state.players.length > 1 ? (
     <details className="host-players">

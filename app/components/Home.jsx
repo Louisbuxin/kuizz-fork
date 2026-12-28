@@ -18,12 +18,18 @@ const PHASES = {
   vote: "Vote",
   verdict: "Verdict",
   paused: "Pause",
+  roll: "Enquête",
+  move: "Enquête",
+  ask: "Enquête",
+  show: "Enquête",
+  wrap: "Enquête",
 };
 
 const MODE_HELP = {
   classic: "Tout le monde répond à chaque question, le plus rapide marque le plus.",
   killer: "-50 points pour une erreur, 0 sans réponse.",
   weakest: "À partir de 3 joueurs. Chacun son tour, vous faites monter une cagnotte commune, puis le groupe vote pour éliminer quelqu’un. Une minute sans faute sur son téléphone, et l’éliminé revient.",
+  brume: "Jeu de plateau et d’enquête, de 2 à 6 joueurs. L’île s’affiche sur la TV, tes cartes et ton carnet restent secrets sur ton téléphone.",
 };
 
 const LEVEL_OPTIONS = Object.entries(LEVELS).map(([id, { label }]) => [id, label]);
@@ -189,7 +195,7 @@ export default function Home() {
 
   const createParty = () => run("create-party", async () => {
     const d = await api("/api/party/create", {
-      mode: partyMode === "weakest" ? "weakest" : "party",
+      mode: ["weakest", "brume"].includes(partyMode) ? partyMode : "party",
       teams: Number(teams),
       roundMs: Number(roundMin) * 60_000,
       rounds: Number(rounds),
@@ -309,8 +315,9 @@ export default function Home() {
                 <b className="room-name">🎁 {r.host}</b>
                 <span className="meta">
                   {r.players} {r.players > 1 ? "joueurs" : "joueur"} · {PHASES[r.phase] ?? r.phase}
-                  {r.phase !== "lobby" && r.mode !== "weakest" && ` · Q${Math.max(1, r.qIndex + 1)}/${r.numQuestions}`}
+                  {r.phase !== "lobby" && !["weakest", "brume"].includes(r.mode) && ` · Q${Math.max(1, r.qIndex + 1)}/${r.numQuestions}`}
                   {r.mode === "weakest" ? ` · 🔗 Maillon faible${r.round ? `, manche ${r.round}` : ""}` : ""}
+                  {r.mode === "brume" ? " · 🌫️ Nuit de Brume" : ""}
                   {r.killer ? " · Mode Killer" : ""}
                   {r.teams ? ` · ${r.teams} équipes` : ""}
                 </span>
@@ -399,9 +406,9 @@ export default function Home() {
                 onChange={(mode) => {
                   setPartyMode(mode);
                   // Turn by turn, everybody waits for one player: keep it short.
-                  setQTimeout(mode === "weakest" ? 15 : 20);
+                  setQTimeout(mode === "brume" ? 90 : mode === "weakest" ? 15 : 20);
                 }}
-                options={[["classic", "Classique"], ["killer", "💀 Killer"], ["weakest", "🔗 Maillon faible"]]}
+                options={[["classic", "Classique"], ["killer", "💀 Killer"], ["weakest", "🔗 Maillon faible"], ["brume", "🌫️ Nuit de Brume"]]}
               />
               <p className="small">{MODE_HELP[partyMode]}</p>
               {partyMode === "weakest" ? (
@@ -409,15 +416,21 @@ export default function Home() {
                   <ChipGroup legend="Un vote toutes les" name="manche" value={roundMin} onChange={setRoundMin} options={[2, 3, 4, 5].map((n) => [n, `${n} min`])} />
                   <ChipGroup legend="Manches avant la finale (au maximum)" name="manches" value={rounds} onChange={setRounds} options={[3, 4, 6, 8, 10].map((n) => [n, n])} />
                 </>
-              ) : (
+              ) : partyMode === "brume" ? null : (
                 <>
                   <ChipGroup legend="Équipes" name="equipes" value={teams} onChange={setTeams} options={[[0, "Chacun pour soi"], [2, "2 équipes"], [3, "3 équipes"], [4, "4 équipes"]]} />
                   {Number(teams) > 0 && <p className="small">Chacun répond pour son équipe, dont le score est la moyenne de ses joueurs. Une erreur coûte {partyMode === "killer" ? 50 : 25} points, « Je ne sais pas » n’en coûte aucun.</p>}
                   <ChipGroup legend="Nombre de questions" name="nb" value={numQ} onChange={setNumQ} options={[10, 20, 30, 40, 50].map((n) => [n, n])} />
                 </>
               )}
-              <ChipGroup legend="Temps par question" name="temps" value={qTimeout} onChange={setQTimeout} options={[10, 15, 20, 30, 45, 60].map((n) => [n, `${n} s`])} />
-              <ChipGroup legend="Niveaux (plusieurs choix possibles)" name="niveau" multiple value={partyLevels} onChange={setPartyLevels} options={LEVEL_OPTIONS} />
+              {partyMode === "brume" ? (
+                <ChipGroup legend="Temps par étape" name="temps" value={qTimeout} onChange={setQTimeout} options={[60, 90, 120, 180].map((n) => [n, `${n} s`])} />
+              ) : (
+                <>
+                  <ChipGroup legend="Temps par question" name="temps" value={qTimeout} onChange={setQTimeout} options={[10, 15, 20, 30, 45, 60].map((n) => [n, `${n} s`])} />
+                  <ChipGroup legend="Niveaux (plusieurs choix possibles)" name="niveau" multiple value={partyLevels} onChange={setPartyLevels} options={LEVEL_OPTIONS} />
+                </>
+              )}
               <p className="small">La partie apparaîtra automatiquement dans la liste des parties en cours.</p>
               <div className="notice" role="alert">{notice}</div>
               <button onClick={createParty} disabled={Boolean(busy)}>{busy === "create-party" ? "Création…" : "Créer la partie"}</button>
